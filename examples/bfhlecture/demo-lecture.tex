@@ -1,0 +1,166 @@
+% ====================
+% Preamble
+% ====================
+
+\title{Some fancy title: followed by some more text}
+
+\author{Prof. Dr. S. Smart}
+
+\institute[shortinst]{Bern University of Applied Sciences}
+
+\subject{Course: BTF0000}
+
+\lecture[SAMPLE]{LaTex Sample Lecture}
+
+\revision{1.0.0}
+
+% ====================
+% Body
+% ====================
+
+\begin{document}
+
+%%%---------------------------------------
+\begin{frame}[plain]
+  \maketitle
+\end{frame}
+%%%---------------------------------------
+
+
+%%%---------------------------------------
+\section{Some Section Title}
+%%%---------------------------------------
+\begin{frame} \frametitle{Some Slide Title}
+  \framesubtitle{Examine some basic code. Take a look at the (very) basic program below to get a good idea about how some of the various aspects of the language work together, and to get an idea of how programs function.}
+  \only<2>{
+  \begin{itemize}
+    \item The \texttt{\#include} command occurs before the program starts, and loads libraries that contain the functions you need. In this example, \texttt{stdio.h} lets us use the \texttt{printf()} and \texttt{getchar()} functions.
+    \item The \texttt{int main()} command tells the compiler that the program is running the function called ``main'' and that it will return an integer when it is finished. All-most all C programs run a ``main'' function.
+    \item The \texttt{\{\}} indicate that everything inside them is part of the function. In this case, they denote that everything inside is a part of the ``main'' function.
+    \item The \texttt{printf()} function displays the contents of the parentheses on the user's screen. The quotes ensure that the string inside is printed literally. The \textbackslash~n sequence tells the compiler to move the cursor to the next line.
+  \end{itemize}
+  }
+  \only<3-|handout:0>{
+  \begin{itemize}
+    \item The ``;'' denotes the end of a line. Most lines of C code need to end with a semicolon.
+    \item The \texttt{getchar()} command tells the compiler to wait for a keystroke input before moving on. This is useful because many compilers will run the program and immediately close the window. This keeps the program from finishing until a key is pressed.
+    \item The \texttt{return 0 } command indicates the end of the function. This means that it will need an integer to be returned once the program is finished.\footnote{A ``0'' indicates that the program has performed correctly; any other number will mean that the program ran into an error.}
+  \end{itemize}
+  }
+\end{frame}
+\note{
+
+}
+%%%---------------------------------------
+\subsection[Short Sub-Title]{A very very very heavy exercise }
+%%%---------------------------------------
+\begin{frame}
+  \begin{block}{Exercise}
+    Some meaningful exercise!! 
+  \end{block}
+  \noindent
+  \textbf{Solution.}\nopagebreak\vspace{2in}
+\end{frame}
+%%%---------------------------------------
+\section{An other section}
+\sectionpage
+%%%---------------------------------------
+\begin{frame}\frametitle{The box env }
+    \begin{block}{Blocktitel}
+        Blocktext
+    \end{block}
+    \begin{exampleblock}{Beispielblocktitel}
+        Beispielblocktext
+    \end{exampleblock}
+    \begin{alertblock}{Warnungsblocktitel}
+        Warnungsblocktext
+    \end{alertblock}
+\end{frame}
+\note{
+
+}
+%%%---------------------------------------
+\begin{frame}\frametitle{Shell examples}
+  \begin{itemize}
+    \item An ordinary user shell command.
+    \item A command on a \alert{root shell}.
+    \item A user shell where a command with super user perm.
+  \end{itemize}
+\end{frame}
+\note{
+
+}
+%%%---------------------------------------
+\begin{frame}\frametitle{A Theorem on Infinite Sets}
+  \begin{theorem}<1->
+    There exists an infinite set.
+  \end{theorem}
+  \begin{proof}<2->
+    This follows from the axiom of infinity.
+  \end{proof}
+  \begin{example}<3->[Natural Numbers]
+    The set of natural numbers is infinite.
+  \end{example}
+\end{frame}
+
+%%%---------------------------------------
+\section{An other section}
+\sectionpage
+%%%---------------------------------------
+\begin{frame}\frametitle{The box env }
+    \begin{block}{Blocktitel}
+        Blocktext
+    \end{block}
+    \begin{exampleblock}{Beispielblocktitel}
+        Beispielblocktext
+    \end{exampleblock}
+    \begin{alertblock}{Warnungsblocktitel}
+        Warnungsblocktext
+    \end{alertblock}
+\end{frame}
+\note{
+
+}
+%%%---------------------------------------
+\begin{frame}\frametitle{Shell examples}
+  \begin{itemize}
+    \item An ordinary user shell command.
+    \item A command on a root shell.
+    \item A user shell where a command with super user perm.
+  \end{itemize}
+\end{frame}
+\note{
+
+}
+%%%---------------------------------------
+\section{An other section}
+\sectionpage
+%%%---------------------------------------
+\begin{frame}\frametitle{The box env }
+    \begin{block}{Blocktitel}
+        Blocktext
+    \end{block}
+    \begin{exampleblock}{Beispielblocktitel}
+        Beispielblocktext
+    \end{exampleblock}
+    \begin{alertblock}{Warnungsblocktitel}
+        Warnungsblocktext
+    \end{alertblock}
+\end{frame}
+\note{
+
+}
+%%%---------------------------------------
+\begin{frame}\frametitle{Shell examples}
+  \begin{itemize}
+    \item An ordinary user shell command.
+    \item A command on a root shell.
+    \item A user shell where a command with super user perm.
+  \end{itemize}
+\end{frame}
+\note{
+
+}
+%%%---------------------------------------
+
+\end{document}
