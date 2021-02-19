@@ -1,0 +1,42 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bfhboxes}[2021/02/06 -- v1.0.0 BFH decorator package (boxes)]
+%%
+%%
+\RequirePackage{bfhcolors}
+\RequirePackage[most]{tcolorbox}
+%%
+%% Usage of "bfh_vbox" :
+%% \begin{bfh_vbox}{TITLE} Some Text \end{bfh_vbox}
+%% \begin{bfh_vbox}[SOME_COLOR]{TITLE} Some Text \end{bfh_vbox}
+%%
+\newtcolorbox{bfh_vbox}[2][BFHMediumGreen]{%
+  enhanced,
+  boxsep=3pt,
+  arc=.75ex,
+  colback=#1!30,
+  colframe=#1!50,
+  boxrule=1.5pt,
+  leftrule=25pt,
+  overlay unbroken and first ={%
+    \node[rotate=90,
+          minimum width=24mm,
+          anchor=south,
+          font=\normalsize\sffamily\bfseries,
+          yshift=-18pt,
+          white]
+    at (frame.west) {#2}; }%
+ }%
+%%
+%% Usage of "bfh_hbox" :
+%% \begin{bfh_hbox}{TITLE} Some Text \end{bfh_hbox}
+%% \begin{bfh_hbox}[SOME_COLOR]{TITLE} Some Text \end{bfh_hbox}
+%%
+\newtcolorbox{bfh_hbox}[2][BFHMediumGreen]{%
+  enhanced,
+  boxsep=3pt,
+  arc=.75ex,
+  colback=#1!30,
+  colframe=#1!50,
+  boxrule=1.5pt,
+  title={\normalsize\sffamily\bfseries#2}
+}%

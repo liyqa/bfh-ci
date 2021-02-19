@@ -1,0 +1,466 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bfhlayout}[2021/02/07 -- v1.0.0 BFH style package (layout)]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Process Options created for bfharticle
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\DeclareOption*{\PassOptionsToPackage{\CurrentOption}{enumitem}}
+
+\DeclareOption*{\PassOptionsToPackage{\CurrentOption}{scrlayer-scrpage}}
+\ProcessOptions\relax
+%%
+%% Loading necessary packages
+%% For Colors
+\RequirePackage{bfhcolors}
+%% Helper macros
+\RequirePackage{bfhhelpers}
+%% For page references
+\RequirePackage[lastpage,user]{zref}
+%% For internationalization
+\RequirePackage{translations}
+\LoadDictionary{bfhtranslations}
+
+%% For item, enum, desciption, etc. customisation
+\RequirePackage{enumitem}
+
+%% For Math Symbols such as blackdriangle
+\RequirePackage{amssymb}
+
+%%For drawing pictures
+%% (Here used for the lines with rounded edges, e.g.)
+\RequirePackage{tikz}
+%% For Pagestyles
+%\RequirePackage[footsepline,automark]{scrlayer-scrpage}
+\RequirePackage[automark]{scrlayer-scrpage}
+
+%%
+%% ================== BFH CI/CD Manual ==============
+%% Size of borders as suggested in the CI-Manual:
+%% For DIN A4
+%% Ränder
+%% Oben: 12 mm
+%% Unten: 13 mm
+%% Innen: 16 mm
+%% Aussen: 12 mm
+%% Spalten
+%% Spaltenanzahl: 12
+%% Spaltenabstand: 4 mm
+%% Grundlinienraster
+%% Beginn: 12 mm
+%% Abstand: 4 mm
+%% Schulterhöhe
+%% Höhe: 48 mm
+%% ===============================================================================
+%\setlength{\topmargin}{0pt}
+%\setlength{\headheight}{44pt}
+\KOMAoptions{DIV=12,paper=a4,paper=portrait,headinclude=false}
+
+\setlength{\topmargin}{12mm}
+\setlength{\headsep}{4mm}
+
+
+
+\newcommand{\titleborder@left}{25mm}
+\newcommand{\@defaultbannercolor}{BFHGrayPrimary}
+\newcommand{\@defaultrulercolor}{BFHOrangePrimary}
+\newcommand{\@defaultdecoratorcolor}{BFHGrayPrimary}
+\newcommand{\@defaultheadingcolor}{white}
+\newcommand{\@defaultitemcolor}{BFHOrangePrimary}
+%
+%% Bars, lines, etc  %% To be removed
+%% bfhbar{width} draws a line with rouded edges and thickness 2mm which is the
+%% suggested one for DIN A4
+%\newcommand{\@bfhbar}[2][BFHGray]{\tikz \draw[rounded corners=0.5mm,color=#1,fill] (0,0) rectangle (#2,2mm);}
+%\newcommand{\bfhGraybar}[1]{\@bfhbar[GrayPrimaryGray]{#1}}
+%\newcommand{\bfhOrangebar}[1]{\@bfhbar[GrayPrimaryOrange]{#1}}
+
+
+%% White lines for tabulars:
+\newcommand{\bfhmidline}{\arrayrulecolor{white}\specialrule{1pt}{0pt}{0pt}%
+            \arrayrulecolor{black}}
+
+%%
+%% ====================== In Package Translations ================================
+%% -----------------------
+%% page-of-pages
+%% -----------------------
+\DeclareTranslationFallback{page-of-pages}{page~\thepage\ of~\zpageref{LastPage}}
+%% DE
+\DeclareTranslation{German}{page-of-pages}{Seite~\thepage\ von~\zpageref{LastPage}}
+%% FR
+\DeclareTranslation{French}{page-of-pages}{page~\thepage\ sur~\zpageref{LastPage}}
+%% EN
+\DeclareTranslation{English}{page-of-pages}{page~\thepage\ of~\zpageref{LastPage}}
+%% -----------------------
+%% version-of-date
+%% -----------------------
+\DeclareTranslationFallback{version-of-date}{%
+  \@ifauthorvariable{version}{%
+      Version~\vars@version\ from~\@date
+    }{\@date}% ENDIF
+  }%
+%% DE
+\DeclareTranslation{German}{version-of-date}{%
+  \@ifauthorvariable{version}{%
+      Version~\vars@version\ vom~\@date
+    }{\@date}% ENDIF
+  }%
+%% FR
+\DeclareTranslation{French}{version-of-date}{%
+  \@ifauthorvariable{version}{%
+      Version~\vars@version\ de~\@date
+    }{\@date}% ENDIF
+  }%
+%% EN
+\DeclareTranslation{English}{version-of-date}{%
+  \@ifauthorvariable{version}{%
+      Version~\vars@version\ from~\@date
+    }{\@date}% ENDIF
+  }%
+%% -----------------------
+%%
+%% BFH Logos
+%%
+\graphicspath{{logos/}}
+\DeclareTranslationFallback{monolingual-logo}{BFH_Logo_C_en_100_4CU}
+\DeclareTranslation{German}{monolingual-logo}{BFH_Logo_C_de_100_4CU}
+\DeclareTranslation{French}{monolingual-logo}{BFH_Logo_C_fr_100_4CU}
+\DeclareTranslation{English}{monolingual-logo}{BFH_Logo_C_en_100_4CU}
+%% -----------------------
+\providecommand{\@logodefr}{BFH_Logo_C_de_fr_100_4CU}
+\providecommand{\@logodefren}{BFH_Logo_C_de_fr_en_100_4CU}
+%%
+%% Set Logo according to language
+%%
+\providecommand{\Logo}{\@logodefren}
+\providecommand{\Logoplain}{BFH_Logo_plain}
+%%
+%% Package properties
+%%
+\DeclareOption{bilingual}{%
+  \renewcommand{\Logo}{\@logodefr}
+  }%
+\DeclareOption{monolingual}{%
+  \renewcommand{\Logo}{\GetTranslation{monolingual-logo}}
+  }%
+\DeclareOption*{\PackageWarning{bfhlayout}{Unknown '\CurrentOption'}}
+\ProcessOptions\relax
+%%
+%% Variables for titlepages other than the standard ones (like \title, \date, \author, etc)
+%%
+%%
+%% AuthorVariable declarations
+%%
+%%   This class exposes the following variables to authors for use in the template.
+%%	All variables are optional.
+%%
+%%  \institution{}             --- The company name i.e. Bern University of Applied Sciences
+%%  \department{}              --- The department i.e. Engineering and Information Technology
+%%  \institute{}               --- The instidute or faculty i.e. Micro and Medical Technology
+%%  \subtitle{}                --- A document Subtitle used for some document types
+%%  \version{}                 --- (optional) Document version used on some documents when supplied
+%%  \titleimage{}              --- (optional) Document titel page image used on some documents when supplied
+%%  \advisor{}                 --- (optional) Project advisor used on some documents when supplied
+%%  \coadvisor{}               --- (optional) Project co-advisor used on some documents when supplied
+%%  \projectpartner{}          --- (optional) Project partner used on some documents when supplied
+%%  \expert{}                  --- (optional) Project expert used on some documents when supplied
+%%  \degreeprogramme{}         --- (optional) Degreeprorgam used for thesis documents when supplied i.e. Bachelor of ...
+%%  \semester{}                --- (optional) TODO
+%%  \classes{}                 --- (optional) TODO
+%%  \modulename{}              --- (optional) TODO
+%%  \lecturers{}               --- (optional) TODO
+%%  \assistants{}              --- (optional) TODO
+%%  \sheetname{}               --- (optional) Exercise, Repetition, Working Sheet, semestral Exam, final Exam, etc.
+%%
+%%  \titlepicture{}            --- (optional) TODO
+%%  \bannercolor{}             --- (optional) TODO 
+%%  \titlerulercolor{}         --- (optional) TODO
+%%  \titleheadingcolor{}       --- (optional) TODO
+%%  \decoratorcolor{}          --- (optional) TODO
+%%  \itemcolor{}               --- (optional) TODO
+
+%%%%%%%%%%%%%%%%%%%%%%%
+%% General Variable Definitions
+%%%%%%%%%%%%%%%%%%%%%%%
+\DeclareAuthorVariable*{institution}
+\DeclareAuthorVariable*{department}
+\DeclareAuthorVariable*{institute}
+\DeclareAuthorVariable{subtitle}
+\DeclareAuthorVariable{version}
+\DeclareAuthorVariable{titleimage}
+%%%%%%%%%%%%%%%%%%%%%%%
+%% Variable Definition Thesis Titlepage
+%%%%%%%%%%%%%%%%%%%%%%%
+\DeclareAuthorVariable{advisor}
+\DeclareAuthorVariable{coadvisor}
+\DeclareAuthorVariable{projectpartner}
+\DeclareAuthorVariable{expert}
+\DeclareAuthorVariable{degreeprogramme}
+%%%%%%%%%%%%%%%%%%%%%%%
+%% Variables for Lecture Notes, Excercise Sheets, Exams, etc.
+%%%%%%%%%%%%%%%%%%%%%%%
+\DeclareAuthorVariable{semester}
+\DeclareAuthorVariable{classes}
+\DeclareAuthorVariable{modulename}
+\DeclareAuthorVariable{lecturers}
+\DeclareAuthorVariable{assistants}
+\DeclareAuthorVariable{sheetname}
+%%%%%%%%%%%%%%%%%%%%%%%
+%% Format Definitions
+%%%%%%%%%%%%%%%%%%%%%%%
+\DeclareAuthorVariable{titlepicture}
+\DeclareAuthorVariable{bannercolor}
+\DeclareAuthorVariable{titlerulercolor}
+\DeclareAuthorVariable{titleheadingcolor}
+\DeclareAuthorVariable{decoratorcolor}
+\DeclareAuthorVariable{itemcolor}
+%%
+%%
+\AtBeginDocument{\@ifauthorvariable{decoratorcolor}{
+  \renewcommand{\@defaultdecoratorcolor}{\vars@decoratorcolor}
+} { }
+}
+
+\AtBeginDocument{\@ifauthorvariable{itemcolor}{
+  \renewcommand{\@defaultitemcolor}{\vars@itemcolor}
+} { }
+}
+%%
+%% ============================== BFH Item List ==============================
+%%
+\AtBeginDocument{
+  \setlist{noitemsep}
+  \setlist[1]{labelindent=\parindent} % < Usually a good idea
+  \setlist[itemize]{leftmargin=*,font=\normalsize\color{\@defaultitemcolor},label=$\blacktriangleright$}
+  \setlist[itemize,2]{font=\small\color{\@defaultitemcolor}}
+  \setlist[itemize,3]{font=\footnotesize\color{\@defaultitemcolor}}
+  \setlist[enumerate]{labelsep=*, leftmargin=1.5pc}
+%  \setlist[enumerate,1]{label = \arabic*.,ref   = \arabic*}
+%  \setlist[enumerate,2]{label = \emph{\alph*}),ref   = \theenumi.\emph{\alph*}}
+%  \setlist[enumerate,3]{label = \roman*),ref   = \theenumii.\roman*}
+  \setlist[description]{font=\sffamily\bfseries\color{\@defaultdecoratorcolor},style=nextline}
+}
+
+%%
+%% ============================== BFH Titelpages ==============================
+%%
+% Titlepicture
+% Command draws lines in BFHGray above and below the included picture, too
+%\newcommand*{\@titlepicture}{}%
+%\newcommand{\titlepicture}[1]{\gdef\@titlepicture{%
+%  \@bfhbar{150mm}\\[-0.6mm]%
+%  \includegraphics[width=15cm,height=10cm]{#1}\\[-2.5mm]%
+%  \@bfhbar{150mm}%
+%}}%
+%% -----------------------
+%\newcommand*{\@titlepicture}{}%
+%\newcommand{\titlepicture}[1]{\gdef\@titlepicture{%
+%\ifthenelse{ \equal{#1}{} } { % no argument
+%  \@ifauthorvariable{titleimage}{ % titel image set
+%    {\makebox[\paperwidth]{\includegraphics[trim= 1 2 3 4,width=1\paperwidth,height=0.35\paperheight]{\vars@titleimage}}}
+%  } { % else
+%    {\makebox[\paperwidth]{\includegraphics[trim= 1 2 3 4,width=1\paperwidth,height=0.35\paperheight]{placeholder}}}
+%  }
+%} { % with argument
+%  {\makebox[\paperwidth]{\includegraphics[trim= 1 2 3 4,width=1\paperwidth,height=0.35\paperheight]{#1}}}
+%}
+%  \par
+%  {\vspace{-1.5em}\noindent\makebox[\paperwidth]{\bfhOrangebar{\paperwidth}}}
+%  {\vspace{-1.5em}\noindent\makebox[\paperwidth]{ \tikz \draw[rounded corners=0.5mm, color=BFHOrange,fill] (-1,0) rectangle (\paperwidth,2mm);}}
+%}}%
+%% -----------------------
+\newcommand*{\@titlesplendid}{}%
+\newcommand{\titlesplendid}{%\gdef\@titlesplendid{%
+
+  \@ifauthorvariable{titleimage}{ % true
+    {\makebox[\paperwidth]{\includegraphics[trim= 1 2 3 4,width=1\paperwidth,height=0.35\paperheight]{\vars@titleimage}}}
+    }{ % false
+    \@ifauthorvariable{bannercolor}{ % true
+      {\makebox[\paperwidth]{\tikz \draw[color=\vars@bannercolor,fill] (0,0) rectangle (\paperwidth,0.35\paperheight);}}
+    }{ % false
+      {\makebox[\paperwidth]{\tikz \draw[color=\@defaultbannercolor,fill] (0,0) rectangle (\paperwidth,0.35\paperheight);}}
+  }} % fi fi 
+ \par\vspace*{-2.2em}
+  \@ifauthorvariable{titlerulercolor}{ % true
+     {\makebox[\paperwidth]{\tikz \draw[rounded corners=0.5mm,color=\vars@titlerulercolor,fill] (0,-2pt) rectangle (\paperwidth,2mm);}}
+  }{ % false
+     {\makebox[\paperwidth]{\tikz \draw[rounded corners=0.5mm,color=\@defaultrulercolor,fill] (0,-2pt) rectangle (\paperwidth,2mm);}}
+  }
+
+}%}%
+%% -----------------------
+\newcommand*{\@titlebanner}{}%
+\newcommand{\titlebanner}{%\gdef\@titlebanner{%
+
+  \begin{tikzpicture}
+  \@ifauthorvariable{bannercolor}{ % true
+    \draw[color=\vars@bannercolor,fill] (0,0) rectangle (\paperwidth,0.25\paperheight);
+  }{ % false
+    \draw[color=\@defaultbannercolor,fill] (0,0) rectangle (\paperwidth,0.25\paperheight);
+  } % fi
+  \@ifauthorvariable{titleheadingcolor}{ % true
+   \node (rect) at(0,3) [text=\vars@titleheadingcolor, font=\Huge\bfseries, right=\titleborder@left] {\@title};
+   \@ifauthorvariable{subtitle}{\node (rect) at(0,1.85) [text=\vars@titleheadingcolor, font=\large\bfseries, right=\titleborder@left] {\vars@subtitle};}{}
+  }{ % false
+   \node (rect) at(0,3) [text=\@defaultheadingcolor, font=\Huge\bfseries, right=\titleborder@left] {\@title};
+   \@ifauthorvariable{subtitle}{\node (rect) at(0,1.85) [text=\@defaultheadingcolor, font=\large\bfseries, right=\titleborder@left] {\vars@subtitle};}{}  
+  }
+  \@ifauthorvariable{titlerulercolor}{ % true
+    \draw[rounded corners=0.5mm,color=\vars@titlerulercolor,fill] (0,-2pt) rectangle (\paperwidth,2mm);
+  }{ % false
+      \draw[rounded corners=0.5mm,color=\@defaultrulercolor,fill] (0,-2pt) rectangle (\paperwidth,2mm);
+  }
+  \end{tikzpicture}%
+}%}%
+%% -----------------------
+\newcommand*{\@titlefooter}{}%
+\newcommand{\titlefooter}{%\gdef\@titlefooter{%
+
+  \hspace*{\titleborder@left}\begin{minipage}[b]{.35\textwidth}
+     \includegraphics[height=17mm]{\Logo}
+  \end{minipage}
+  \hspace*{\titleborder@left}\begin{minipage}[b]{.65\textwidth}
+    \@ifauthorvariable{decoratorcolor}{ % true 
+      \textcolor{\vars@decoratorcolor}{\footnotesize\vars@department}\par\vskip-5pt
+      \textcolor{\vars@decoratorcolor}{\footnotesize\vars@institute}
+    }{ % false
+      \textcolor{\@defaultdecoratorcolor}{\footnotesize\vars@department}\par\vskip-5pt
+      \textcolor{\@defaultdecoratorcolor}{\footnotesize\vars@institute}
+    } % fi
+  \end{minipage}
+  
+}%}%
+%% -----------------------
+\newcommand*{\@titlebox}[1]{}%
+\newcommand{\titlebox}[1]{%\gdef\@titlefooter{%
+
+%  \par\vskip15pt
+  \begin{center}
+    \@ifauthorvariable{decoratorcolor}{ % true
+      \textcolor{\vars@decoratorcolor}{\rule{.75\textwidth}{2pt}}
+    }{ % false
+     \textcolor{\@defaultdecoratorcolor}{\rule{.75\textwidth}{2pt}}
+    }
+    \par\vskip15pt
+    \begin{minipage}{.7\textwidth}
+      #1
+    \end{minipage}
+    \par\vskip15pt
+    \@ifauthorvariable{decoratorcolor}{ % true
+      \textcolor{\vars@decoratorcolor}{\rule{.75\textwidth}{2pt}}
+    }{ % false
+     \textcolor{\@defaultdecoratorcolor}{\rule{.75\textwidth}{2pt}}
+    }
+  \end{center}
+%  \par\vskip15pt
+  
+}%}%
+
+
+%%
+%% ============================== BFH TOC Style ==============================
+%%
+\makeatletter
+\BeforeStartingTOC[toc]{\textcolor{\@defaultdecoratorcolor}{\rule{\textwidth}{2pt}}}
+\AfterStartingTOC[toc]{\textcolor{\@defaultdecoratorcolor}{\rule{\textwidth}{2pt}}}
+\makeatother
+
+\makeatletter
+%\def\@dotsep{1.72}
+\newcommand*\skillmon@pagenumberbox[1]{\makebox{#1}}
+\newcommand*\skillmon@numsep{2pt}
+
+\RedeclareSectionCommands[%
+    ,tocnumwidth=1.38em%
+    ,tocdynnumwidth=true%
+    ,tocnumsep=\skillmon@numsep%
+    ,tocpagenumberbox=\skillmon@pagenumberbox%
+]{section,subsection,subsubsection}
+
+\RedeclareSectionCommand[%
+    ,beforeskip=1.15em plus 1pt%
+    ,tocentryformat=\bfseries%
+%    ,toclinefill={\TOCLineLeaderFill[\textbf{:}]}%
+]{section}
+
+\RedeclareSectionCommand[%
+  ,tocindent=1.38em%
+  ,tocnumwidth=2.38em%
+%  ,tocentryformat=\bfseries%
+%  ,toclinefill={\TOCLineLeaderFill[.~]}%
+]{subsection}
+
+\DeclareTOCStyleEntry[%
+    ,dynnumwidth=true%
+    ,numwidth=1.38em
+    ,numsep=\skillmon@numsep%
+    ,pagenumberbox=\skillmon@pagenumberbox%
+%    ,linefill={\TOCLineLeaderFill[.~]}%
+]{tocline}{table}
+
+\DeclareTOCStyleEntry[%
+    ,dynnumwidth=true%
+    ,numwidth=1.38em%
+    ,numsep=\skillmon@numsep%
+    ,pagenumberbox=\skillmon@pagenumberbox%
+%    ,linefill={\TOCLineLeaderFill[.~]}%
+]{tocline}{figure}
+
+\let\l@lstlisting\l@figure
+
+\makeatother
+
+%%
+%% ===================== Set fonts for caption, chapter etc. ==================
+%%
+%\addtokomafont{chapter}{\normalfont\normalsize\rmfamily\bfseries}
+%\addtokomafont{section}{\normalfont\large\rmfamily\bfseries}
+%\addtokomafont{subsection}{\normalfont\normalsize\rmfamily\bfseries}
+%\addtokomafont{subsubsection}{\normalfont\normalsize\rmfamily\bfseries}
+
+\makeatletter
+\addtokomafont{caption}{\color{\@defaultdecoratorcolor}} 
+\setkomafont{captionlabel}{\usekomafont{caption}}
+\addtokomafont{footnote}{\color{\@defaultdecoratorcolor}}
+\KOMAoption{captions}{belowfigure,abovetable,oneline}
+\makeatother
+
+%%
+%% ============================== BFH Pagestyles ==============================
+%%
+\renewcommand\sectionmarkformat{\thesection\autodot\quad}
+
+\makeatletter
+\setkomafont{pageheadfoot}{\footnotesize\textcolor{\@defaultdecoratorcolor}}
+\setkomafont{pagenumber}{\footnotesize\normalfont\textcolor{\@defaultdecoratorcolor}}
+\makeatother
+
+%\ModifyLayer[
+%    addvoffset=-1pt% Linie über Fußzeile nach oben schieben
+%]{scrheadings.foot.above.line}
+
+%\ModifyLayer[
+%    addvoffset=2em% Linie über Fußzeile nach oben schieben
+%]{scrheadings.foot.below.line}
+
+
+%% ----------------------- Default style
+\makeatletter
+\ihead*{\includegraphics[height=14mm]{\Logoplain}}
+\ohead*{}  % clear the outer head
+\chead*{}
+\ofoot*{\GetTranslation{page-of-pages}}  % the pagenumber in the outer part of the foot, also on plain pages
+\cfoot*{}%
+\ifoot*{\GetTranslation{Bern University of Applied Sciences}} % Name and title beneath each other in the inner part of the
+\makeatother
+%% -----------------------
+%% -------------------------------------------------------------------------
+%% Keine "Schusterjungen"
+%% -------------------------------------------------------------------------
+\clubpenalty = 10000
+%% -------------------------------------------------------------------------
+%% Keine "Hurenkinder"
+%% -------------------------------------------------------------------------
+\widowpenalty = 10000
+\displaywidowpenalty = 10000
+%% -------------------------------------------------------------------------

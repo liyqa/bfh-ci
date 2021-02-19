@@ -1,0 +1,349 @@
+\ProvidesPackage{bfhtitlepages}[2021/02/03 BFH titlepage package]
+\NeedsTeXFormat{LaTeX2e}
+
+\RequirePackage{bfhcolors}
+\RequirePackage{bfhhelpers}
+\RequirePackage{epstopdf}
+\RequirePackage{graphicx}       % integration of images
+\RequirePackage[french,ngerman,english]{babel}  % https://www.namsu.de/Extra/pakete/Babel.html
+\RequirePackage{translations}
+\RequirePackage{ifthen}
+
+%
+% AuthorVariable declarations
+%
+%   This class exposes the following variables to authors for use in the template.
+%	All variables are optional.
+%
+%  \institution{}             ---
+%  \department{}              ---
+%  \institute{}               ---
+%  \subtitle{}                ---
+%  \bfhversion{}              ---
+%  \bfhtitleimage{}           ---
+%  \advisor{}                 ---
+%  \coadvisor{}               ---
+%  \projectpartner{}          ---
+%  \expert{}                  ---
+%  \degreeprogramme{}         ---
+%
+
+\DeclareAuthorVariable*{subtitle}
+\DeclareAuthorVariable*{institution}
+\DeclareAuthorVariable*{department}
+\DeclareAuthorVariable*{institute}
+\DeclareAuthorVariable{bfhversion}
+\DeclareAuthorVariable{bfhtitleimage}
+\DeclareAuthorVariable{advisor}
+\DeclareAuthorVariable{coadvisor}
+\DeclareAuthorVariable{projectpartner}
+\DeclareAuthorVariable{expert}
+\DeclareAuthorVariable{degreeprogramme}
+
+
+
+\newcommand{\bfhTitleHOffset}{25mm}
+
+%====================== In Package Translations ================================
+%% -----------------------
+%% bfh_version-of-date
+\DeclareTranslationFallback{bfh_version-of-date}
+{Version~\vars@bfhversion\ from~\@date}
+%% DE
+\DeclareTranslation{German}{bfh_version-of-date}
+{Version~\vars@bfhversion\ vom~\@date}
+%% FR
+\DeclareTranslation{French}{bfh_version-of-date}
+{Version~\vars@bfhversion\ de~\@date}
+%% EN
+\DeclareTranslation{English}{bfh_version-of-date}
+{Version~\vars@bfhversion\ from~\@date}
+%% -----------------------
+%% bfh_thesis-author
+\DeclareTranslationFallback{bfh_thesis-author}
+{Author}
+%% DE
+\DeclareTranslation{German}{bfh_thesis-author}
+{Autor}
+%% FR
+\DeclareTranslation{French}{bfh_thesis-author}
+{Auteur}
+%% EN
+\DeclareTranslation{English}{bfh_thesis-author}
+{Author}
+%% -----------------------
+%% bfh_thesis-advisor
+\DeclareTranslationFallback{bfh_thesis-advisor}
+{Advisor}
+%% DE
+\DeclareTranslation{German}{bfh_thesis-advisor}
+{Betreuer}
+%% FR
+\DeclareTranslation{French}{bfh_thesis-advisor}
+{Conseiller}
+%% EN
+\DeclareTranslation{English}{bfh_thesis-advisor}
+{Advisor}
+%% -----------------------
+%% bfh_thesis-co-advisor
+\DeclareTranslationFallback{bfh_thesis-co-advisor}
+{Co-Advisor}
+%% DE
+\DeclareTranslation{German}{bfh_thesis-co-advisor}
+{Co-Betreuer}
+%% FR
+\DeclareTranslation{French}{bfh_thesis-co-advisor}
+{Co-Conseiller}
+%% EN
+\DeclareTranslation{English}{bfh_thesis-co-advisor}
+{Co-Advisor}
+%%% -----------------------
+%% bfh_expert
+\DeclareTranslationFallback{bfh_expert}
+{Expert}
+%% DE
+\DeclareTranslation{German}{bfh_expert}
+{Experte}
+%% FR
+\DeclareTranslation{French}{bfh_expert}
+{Expert}
+%% EN
+\DeclareTranslation{English}{bfh_expert}
+{Expert}
+%%% -----------------------
+%% bfh_projectpartner
+\DeclareTranslationFallback{bfh_projectpartner}
+{Project partner}
+%% DE
+\DeclareTranslation{German}{bfh_projectpartner}
+{Projektpartner}
+%% FR
+\DeclareTranslation{French}{bfh_projectpartner}
+{Partenaire du projet}
+%% EN
+\DeclareTranslation{English}{bfh_projectpartner}
+{Project partner}
+%%% -----------------------
+%% bfh_degreeprogramme
+\DeclareTranslationFallback{bfh_degreeprogramme}
+{Cours of study}
+%% DE
+\DeclareTranslation{German}{bfh_degreeprogramme}
+{Studiengang}
+%% FR
+\DeclareTranslation{French}{bfh_degreeprogramme}
+{Cours d'études}
+%% EN
+\DeclareTranslation{English}{bfh_degreeprogramme}
+{Cours of study}
+%%% -----------------------
+%====================== TITLE with Image ===================================
+
+\newcommand\bfhTitlepageImage[1][]{%
+\clearpage
+\begin{titlepage}
+\thispagestyle{empty}
+\newgeometry{left=0pt,top=0pt,bottom=30pt}
+\thispagestyle{empty}
+
+\ifthenelse{ \equal{#1}{} }
+  {{\makebox[\paperwidth]{\includegraphics[trim= 1 2 3 4,width=1\paperwidth,height=0.35\paperheight]{\vars@bfhtitleimage}}}} %% no argument
+  {{\makebox[\paperwidth]{\includegraphics[trim= 1 2 3 4,width=1\paperwidth,height=0.35\paperheight]{#1}}}} %% with argument
+
+
+\par
+{\vspace{-1.5em}\noindent\makebox[\paperwidth]{ \tikz \draw[rounded corners=0.5mm, color=BFHOrange,fill] (-1,0) rectangle (\paperwidth,2mm);}}
+\par
+{\hspace*{\bfhTitleHOffset}\Huge{\bfseries\@title}\par
+\hspace*{\bfhTitleHOffset}\large\vars@subtitle\par}
+%\vfill
+\par\vskip100pt
+
+{\hspace*{\bfhTitleHOffset}\textcolor{BFHGray}{\large\@author}\par}
+
+{\hspace*{\bfhTitleHOffset}\textcolor{BFHGray}{\large \GetTranslation{bfh_version-of-date}}\par}
+
+
+\vfill
+
+\hspace*{\bfhTitleHOffset}\begin{minipage}{.35\textwidth}
+\includegraphics[width=.8\textwidth]{BFH_Logo}
+\end{minipage}
+\hspace*{\bfhTitleHOffset}\begin{minipage}{.65\textwidth}
+  \vfill
+  \textcolor{BFHGray}{\footnotesize\vars@department}\par\vskip-5pt
+  \textcolor{BFHGray}{\footnotesize\vars@institute}
+\end{minipage}
+
+\end{titlepage}
+\clearpage
+}
+
+
+%====================== TITLE with Color ===================================
+\newcommand\bfhTitlepageColor[1][]{%
+\clearpage
+\begin{titlepage}
+\thispagestyle{empty}
+\newgeometry{left=0pt,top=0pt,bottom=30pt}
+\thispagestyle{empty}
+
+\ifthenelse{ \equal{#1}{} }
+  {{\makebox[\paperwidth]{\tikz \draw[rounded corners=0.5mm, color=BFHGray5,fill] (0,0) rectangle (\paperwidth,0.35\paperheight);}}} %% no argument
+  {{\makebox[\paperwidth]{\tikz \draw[rounded corners=0.5mm, color=#1,fill] (0,0) rectangle (\paperwidth,0.35\paperheight);}}} %% with argument
+
+
+\par
+{\vspace{-1.5em}\noindent\makebox[\paperwidth]{ \tikz \draw[rounded corners=0.5mm, color=BFHOrange,fill] (-1,0) rectangle (\paperwidth,2mm);}}
+\par
+{\hspace*{\bfhTitleHOffset}\Huge{\bfseries\@title}\par
+\hspace*{\bfhTitleHOffset}\large\vars@subtitle\par}
+%\vfill
+\par\vskip100pt
+
+{\hspace*{\bfhTitleHOffset}\textcolor{BFHGray}{\large\@author}\par}
+
+{\hspace*{\bfhTitleHOffset}\textcolor{BFHGray}{\large \GetTranslation{bfh_version-of-date}}\par}
+
+
+\vfill
+
+\hspace*{\bfhTitleHOffset}\begin{minipage}{.35\textwidth}
+\includegraphics[width=.8\textwidth]{BFH_Logo}
+\end{minipage}
+\hspace*{\bfhTitleHOffset}\begin{minipage}{.65\textwidth}
+  \vfill
+  \textcolor{BFHGray}{\footnotesize\vars@department}\par\vskip-5pt
+  \textcolor{BFHGray}{\footnotesize\vars@institute}
+\end{minipage}
+
+\end{titlepage}
+\clearpage
+}
+
+%====================== TITLE for Thesis ===================================
+\newcommand\bfhTitlepageThesis[1][]{%
+\clearpage
+\begin{titlepage}
+\thispagestyle{empty}
+\newgeometry{left=0pt,top=0pt,bottom=30pt}
+\thispagestyle{empty}
+
+\ifthenelse{ \equal{#1}{} }
+  {{\makebox[\paperwidth]{\tikz \draw[rounded corners=0.5mm, color=BFHGray4,fill] (0,0) rectangle (\paperwidth,0.35\paperheight);}}} %% no argument
+  {{\makebox[\paperwidth]{\includegraphics[trim= 1 2 3 4,width=1\paperwidth,height=0.35\paperheight]{#1}}}} %% with argument
+
+
+\par
+{\vspace{-1.5em}\noindent\makebox[\paperwidth]{ \tikz \draw[rounded corners=0.5mm, color=BFHOrange,fill] (-1,0) rectangle (\paperwidth,2mm);}}
+\par
+{\hspace*{\bfhTitleHOffset}\Huge{\bfseries\@title}\par
+\hspace*{\bfhTitleHOffset}\large\vars@subtitle\par}
+
+\par\vskip100pt
+
+{\hspace*{\bfhTitleHOffset}
+%\begin{minipage}{.35\textwidth}
+  \textcolor{BFHGray}{\large
+    \begin{tabular}{@{}p{0.3\textwidth}|p{0.01\textwidth}p{0.6\textwidth}}%
+    \@ifauthorvariable{degreeprogramme}{%
+      \GetTranslation{bfh_degreeprogramme} & &\vars@degreeprogramme\\
+    }{}% ENDIF
+		\GetTranslation{bfh_thesis-author}  & & \@author \\
+		\GetTranslation{bfh_thesis-advisor}  &  & \vars@advisor \\
+    \@ifauthorvariable{coadvisor}{%	
+      \GetTranslation{bfh_thesis-co-advisor} & &\vars@coadvisor\\
+    }{}% ENDIF
+		\@ifauthorvariable{projectpartner}{%
+      \GetTranslation{bfh_projectpartner} & & \vars@projectpartner\\
+    }{}% ENDIF
+    \@ifauthorvariable{expert}{%
+      \GetTranslation{bfh_expert} & & \vars@expert\\
+    }{}% ENDIF
+		\multicolumn{3}{l}{}\\ [2em]
+		\multicolumn{3}{l}{\GetTranslation{bfh_version-of-date}}\\
+    \end{tabular}
+}
+%\end{minipage}
+}
+
+\vfill
+
+\hspace*{\bfhTitleHOffset}\begin{minipage}{.35\textwidth}
+\includegraphics[width=.8\textwidth]{BFH_Logo}
+\end{minipage}
+\hspace*{\bfhTitleHOffset}\begin{minipage}{.65\textwidth}
+  \vfill
+  \textcolor{BFHGray}{\footnotesize\vars@department}\par\vskip-5pt
+  \textcolor{BFHGray}{\footnotesize\vars@institute}
+\end{minipage}
+
+\end{titlepage}
+\clearpage
+}
+
+%====================== TITLE for Report ===================================
+\newcommand\bfhTitlepageReport[1][]{%
+\clearpage
+\begin{titlepage}
+\thispagestyle{empty}
+\newgeometry{left=0pt,top=0pt,bottom=30pt}
+\thispagestyle{empty}
+
+%\ifthenelse{ \equal{#1}{} }
+%  {{\makebox[\paperwidth]{\tikz \draw[rounded corners=0.5mm, color=BFHGray5,fill, remember picture] (0,0) rectangle (\paperwidth,0.15\paperheight);}}} %% no argument
+%  {{\makebox[\paperwidth]{\tikz \draw[rounded corners=0.5mm, color=#1,fill] (0,0) rectangle (\paperwidth,0.35\paperheight);}}} %% with argument
+
+
+
+% Define box and box title style
+%\tikzstyle{header} = [color=BFHGray!70,fill,rectangle,inner sep=10pt,inner ysep=20pt]
+
+\begin{tikzpicture}
+
+ \draw[color=BFHGray!70,fill] (-1,0) rectangle (\paperwidth,0.25\paperheight);
+ \node (rect) at(-1,3) [text=white, font=\Huge\bfseries, right=\bfhTitleHOffset] {\@title};
+ \node (rect) at(-1,1.75) [text=white, font=\large\bfseries, right=\bfhTitleHOffset] {\vars@subtitle};
+
+ \draw[color=BFHOrange,fill]  (-1,0) rectangle (\paperwidth,2mm);
+\end{tikzpicture}%
+
+\par\vskip50pt
+
+{\hspace*{\bfhTitleHOffset}\textcolor{BFHGray}{\large\@author}\par}
+
+{\hspace*{\bfhTitleHOffset}\textcolor{BFHGray}{\large \GetTranslation{bfh_version-of-date}}\par}
+
+\vfill
+
+
+\par\vskip20pt\par\hspace*{\bfhTitleHOffset}\textcolor{BFHGrayPrimary}{\rule{.9\textwidth}{2pt}}
+\par\vskip20pt
+
+\hspace*{\bfhTitleHOffset}\begin{minipage}{.9\textwidth}
+  \begin{center}
+  \begin{abstract}
+    \blindtext
+  \end{abstract}
+  \end{center}
+\end{minipage}
+
+
+\par\vskip20pt\par\hspace*{\bfhTitleHOffset}\textcolor{BFHGrayPrimary}{\rule{.9\textwidth}{2pt}}
+
+
+
+\par\vskip50pt
+
+\hspace*{\bfhTitleHOffset}\begin{minipage}{.35\textwidth}
+\includegraphics[width=.8\textwidth]{BFH_Logo}
+\end{minipage}
+\hspace*{\bfhTitleHOffset}\begin{minipage}{.65\textwidth}
+  \vfill
+  \textcolor{BFHGray}{\footnotesize\vars@department}\par\vskip-5pt
+  \textcolor{BFHGray}{\footnotesize\vars@institute}
+\end{minipage}
+
+\end{titlepage}
+\clearpage
+}

@@ -1,0 +1,58 @@
+% This is file bfhtranslations-french.trsl
+\ProvideDictionaryFor{French}{bfhtranslations}[2021.02.06]
+%%
+%% ==== Translations for 
+\ProvideDictTranslation{Learning Objectives}{Objectifs}
+\ProvideDictTranslation{learning objectives}{objectifs}
+\ProvideDictTranslation{topic of study}{sujet d'étude}
+\ProvideDictTranslation{Topic of study}{Sujet d'étude}
+\ProvideDictTranslation{Module name}{Nom du module}
+\ProvideDictTranslation{module name}{nom du module}
+\ProvideDictTranslation{author}{Author}
+\ProvideDictTranslation{Author}{Author}
+\ProvideDictTranslation{authors}{Authors}
+\ProvideDictTranslation{Authors}{Authors}
+\ProvideDictTranslation{advisor}{conseiller}
+\ProvideDictTranslation{Advisor}{Conseiller}
+\ProvideDictTranslation{advisors}{conseillers}
+\ProvideDictTranslation{Advisors}{Conseillers}
+\ProvideDictTranslation{co-advisor}{co-conseiller}
+\ProvideDictTranslation{Co-advisor}{Co-Conseiller}
+\ProvideDictTranslation{co-advisors}{co-conseiller}
+\ProvideDictTranslation{Co-advisors}{Co-Conseillers}
+\ProvideDictTranslation{expert}{expert}
+\ProvideDictTranslation{Expert}{Expert}
+\ProvideDictTranslation{experts}{experts}
+\ProvideDictTranslation{Experts}{Experts}
+\ProvideDictTranslation{project partner}{partenaire du projet}
+\ProvideDictTranslation{Project partner}{Partenaire du projet}
+\ProvideDictTranslation{project partners}{partenaires du projet}
+\ProvideDictTranslation{Project partners}{Partenaires du projet}
+\ProvideDictTranslation{degreeprogramme}{cours d'études}
+\ProvideDictTranslation{Degreeprogramme}{Cours d'études}
+\ProvideDictTranslation{Date}{Date}
+\ProvideDictTranslation{date}{date}
+\ProvideDictTranslation{Bern University of Applied Sciences}{Haute \'ecole sp\'ecialis\'ee bernoise}
+\ProvideDictTranslation{bfh}{HESB}
+\ProvideDictTranslation{bfhti}{Technique et informatique} % Departement TI
+%%
+%% ==== Translations for Exams
+\ProvideDictTranslation{bfhproblem}{Probèm} % Problem, question or exercise?
+\ProvideDictTranslation{bfhexamid}{Exam-ID} % Student-ID
+\ProvideDictTranslation{bfhpoints}{Points} % Points for a problem
+\ProvideDictTranslation{bfhreachedpoints}{Points atteints} % Points reached by the student
+\ProvideDictTranslation{bfhexperiencegrade}{Note d'expérience} % Grade of the experience part
+\ProvideDictTranslation{bfhmaxpoints}{Points Max} % Maximum of points
+\ProvideDictTranslation{bfhexamgrade}{\'Echelon} % Grade for the exam
+\ProvideDictTranslation{bfhweightedaverage}{moyen pondéré} % Average for exam and experience
+\ProvideDictTranslation{bfhmodulegrade}{note de cours} % Final Grade
+\ProvideDictTranslation{bfhproblemshortcut}{P} % shortcut for the execise number
+\ProvideDictTranslation{bfhadvice}{Conseils} % Title for the Advice Section
+\ProvideDictTranslation{bfhcontinued}{suite} % Subtitle the backside of the exercise sheets
+\ProvideDictTranslation{name}{nom}
+\ProvideDictTranslation{Name}{Nom} 
+%%
+%% ==== Translations for ....
+%\ProvideDictTranslation{key}{value}
+%%
+%%

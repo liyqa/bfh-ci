@@ -1,0 +1,237 @@
+% Gemini theme
+% https://github.com/anishathalye/gemini
+
+% ====================
+% Dependencies
+% ====================
+
+\RequirePackage{bfhcolors}
+
+
+\RequirePackage{exscale}
+\RequirePackage{ragged2e}
+\RequirePackage{changepage}
+\RequirePackage{fontspec}
+\RequirePackage{calc}
+
+\RequirePackage{tikz}
+\usetikzlibrary{trees}
+\usetikzlibrary{mindmap}
+
+\useoutertheme[height=0pt,width=20mm,right]{sidebar}
+\usecolortheme{bfh}
+
+\useinnertheme{default}
+
+\usefonttheme{BFH}
+\usecolortheme{BFH}
+
+\newcommand\insertrevision{}  % Empty by default.
+\newcommand\revision[1]{\renewcommand\insertrevision{#1}}
+
+
+% ====================
+% Elements
+% ====================
+
+%% % List
+%% \makeatletter
+%% \def\@listi{\leftmargin\leftmarginii
+%% \topsep 1ex % spacing before
+%% \parsep 0\p@ \@plus\p@
+%% \itemsep 0.5ex} % spacing between
+%% \makeatother
+
+\newcommand{\logoLine}{%
+  \begin{beamercolorbox}[wd=\paperwidth]{headline}
+    \smash{\hskip13.5pt\vrule height 0pt depth \paperheight width 1.5pt}
+  \end{beamercolorbox}
+}
+
+\setbeamertemplate{section in toc}{{\normalsize\color{BFHOrange}$\blacktriangleright$}~\inserttocsection}
+%\setbeamertemplate{subsection in toc}{\hskip5pt{\small\color{BFHOrangePrimary}$\blacktriangleright$}~~\inserttocsubsection\\}
+\setbeamertemplate{itemize items}{{\footnotesize\color{BFHOrange}$\blacktriangleright$}~}
+%\setbeamertemplate{enumerate items}[default]
+
+\setbeamertemplate{blocks}[rounded]
+
+%\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}[text]
+
+
+% Itemize
+
+%% \setbeamertemplate{itemize item}{\raise0.5ex \hbox{\vrule width 0.5ex height 0.5ex}}
+%% \setbeamertemplate{itemize subitem}{\raise0.3ex \hbox{\vrule width 0.5ex height 0.5ex}}
+%% \setbeamertemplate{itemize subsubitem}{\raise0.2ex \hbox{\vrule width 0.5ex height 0.5ex}}
+
+% Enumerate
+
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertsubenumlabel.}
+\setbeamertemplate{enumerate subsubitem}{\insertsubsubenumlabel.}
+
+% Equation
+\setlength\belowdisplayshortskip{2ex}
+
+% Caption
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}[period]
+\setlength{\abovecaptionskip}{2ex}
+\setlength{\belowcaptionskip}{1ex}
+
+% Bibliography
+\setbeamertemplate{bibliography item}[text]
+
+% Navigation
+\beamertemplatenavigationsymbolsempty
+
+% ====================
+% Components
+% ====================
+
+\setbeamertemplate{sidebar right}
+{
+  \logoLine
+  {\usebeamerfont{title in sidebar}%
+    \vskip1.5em%
+    \hskip3pt%
+    \usebeamercolor[fg]{title in sidebar}%
+    \insertshortlecture[width=18mm,center,respectlinebreaks]\par%
+    \vskip1.25em%
+  }%
+  {%
+    \hskip3pt%
+    \usebeamercolor[fg]{author in sidebar}%
+    \usebeamerfont{author in sidebar}%
+    \insertshortauthor[width=18mm,center,respectlinebreaks]\par%
+    \vskip1.25em%
+  }%
+  \hbox to15mm{\hss\insertlogo\hss}
+  \vskip20pt%
+  \insertverticalnavigation{15mm}%
+  \vfill
+  \hskip3pt%
+  \hbox to20mm{
+    \hfill\usebeamerfont{subsection in sidebar}
+    \strut\usebeamercolor[fg]{subsection in sidebar}
+    V.~\insertrevision\hskip4pt -- \hskip4pt\insertframenumber\hskip5pt
+  }%
+  \vskip3pt%
+}%
+
+\newcommand{\topline}{%
+  \tikz[remember picture,overlay] {%
+    \draw[BFHOrange,line width=3pt]([yshift=-46pt]current page.north west)
+             -- ([yshift=-46pt,xshift=\paperwidth-20mm]current page.north west);}}
+\newcommand{\bottomline}{%
+  \tikz[remember picture,overlay] {%
+    \draw[BFHOrange,line width=3pt]([yshift=-190pt]current page.north west)
+             -- ([yshift=-190pt,xshift=\paperwidth-20mm]current page.north west);}}
+
+\setbeamertemplate{title page}
+{
+  \vskip3.6em
+
+  \topline
+  \ifdefined\beamerTitlepageMode
+    %% mode handout
+    \put(-14.2,-150){\tikz[remember picture,overlay]\fill[BFHGray]
+                      (0mm,50mm)rectangle(\paperwidth-20mm,0mm);
+                  }
+    \vskip-12.5em
+  \else
+    %% mode slide
+    \put(-14.3,-153.5){\tikz[remember picture,overlay]\fill[BFHGray]
+                      (0mm,50mm)rectangle(\paperwidth-20mm,0mm);
+                  }
+    \vskip-13em
+  \fi
+
+  {\textcolor{white}{\usebeamerfont{title}\inserttitle}\par}%
+  \vskip1em  
+  \ifx\insertsubtitle\@empty%
+  \else%
+    \vskip0.5em%
+    {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+  \fi%
+  \vskip0pt plus1filll
+  \emph{\textcolor{white}{\subject \\ \vfill\insertdate} }\par
+  \vskip0pt plus1filll
+  \bottomline
+
+  \leftskip=0pt plus1fill\insertauthor\par
+  \insertinstitute\vskip1em
+}
+
+
+\newcommand{\sectiontopline}{%
+  \tikz[remember picture,overlay] {%
+    \draw[BFHGray,line width=3pt]([yshift=-46pt]current page.north west)
+             -- ([yshift=-46pt,xshift=\paperwidth-20.25mm]current page.north west);}}
+\newcommand{\sectionbottomline}{%
+  \tikz[remember picture,overlay] {%
+    \draw[BFHGray,line width=3pt]([yshift=-190pt]current page.north west)
+             -- ([yshift=-190pt,xshift=\paperwidth-20.25mm]current page.north west);}}
+
+\setbeamertemplate{section page}
+{
+  \vskip3.6em
+
+  \sectiontopline
+  \ifdefined\beamerTitlepageMode
+    %% mode handout
+    \put(-14.2,-178.5){\tikz[remember picture,overlay]\fill[BFHOrange]
+                      (0mm,50mm)rectangle(\paperwidth-20mm,0mm);
+                  }
+    \vskip-12.5em
+  \else
+    %% mode slide
+    \put(-14.3,-179.5){\tikz[remember picture,overlay]\fill[BFHOrange]
+                      (0mm,50mm)rectangle(\paperwidth-20mm,0mm);
+                  }
+    \vskip-13em
+  \fi
+
+  {\textcolor{white}{\usebeamerfont{title}\insertsection}\par}%
+
+  \sectionbottomline
+}
+
+
+\logo{\includegraphics[width=10mm]{logos/BFH_Logo_A_en_100_4CU}}
+
+\mode<presenation>{
+\def\@maketitle{\makechapter}
+
+\def\makechapter{
+  \newpage
+  \null
+  \vskip 2em%
+  {%
+    \parindent=0pt
+    \raggedright
+    \sffamily
+    \vskip8pt
+    {\fontsize{36pt}{36pt}\selectfont \color{BFHOrange}  Lecture \insertshortlecture \par\vskip10pt}
+    {\fontsize{24pt}{28pt}\selectfont \color{BFHGrayPrimary} \insertsubject\par\vskip4pt}
+    {\Large\selectfont \color{black} \insertsubtitle\par}
+    \vskip10pt
+
+    \normalsize\selectfont  Print version of the lecture in \emph{\subject} \par\vskip1em
+    Presented on \@date \par
+    Document version~\insertrevision\par\vskip1em
+  }
+  \begin{minipage}{\textwidth}
+  by \lecturername ~ \lectureremail ~ from \departmentname\\ at \universityname \par
+  \vskip1em
+  \end{minipage}
+  \vskip 1.5em%
+  }
+} %% end presentation
+
+\let\origstartsection=\@startsection
+\def\@startsection#1#2#3#4#5#6{%
+  \origstartsection{#1}{#2}{#3}{#4}{#5}{#6\normalfont\sffamily\color{BFHGrayPrimary}\selectfont}}
+
+\makeatother

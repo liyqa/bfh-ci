@@ -1,0 +1,182 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{bfhthesis}[2021/02/07 BFH thesis class]
+
+%% The package provides hooks for the execution of commands before or after loading files, classes or packages.
+\RequirePackage{scrlfile}
+% For if clauses
+\RequirePackage{ifthen}
+%% Option Processing START
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Process Options created for bfharticle
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% bfhcolors
+\DeclareOption{coated}{\PassOptionsToClass{coated}{bfhcolors}}
+% Pass all other Options to scrartcl
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{scrreprt}}
+\ProcessOptions\relax
+%% Option Processing END
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\AfterClass{scrreprt}{\renewcommand{\maketitle}{\@titleWithSplendit}%
+  % \ATEndOf.. is necessary in order to make scrbook commands like \maketitle
+  % visible
+}% End ``AfterClass''
+
+\LoadClass{scrreprt}
+%% Pass DIV-Value here, not in the template!
+%\KOMAoptions{DIV=20,footinclude=on,headinclude=on}
+%% Include header and footer into the typearea.
+%% Otherwise header or footer could be outside paper
+%\KOMAoptions{footinclude=on,headinclude=on}
+
+%% Loading BFH specific packages
+\RequirePackage{bfhhelpers}
+\RequirePackage{bfhcolors}
+\RequirePackage{bfhfonts}
+\RequirePackage{bfhlayout}
+\RequirePackage{bfhenvironments}
+
+%% Loading packages for internationalization
+\RequirePackage{translations}
+\LoadDictionary{bfhtranslations}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% General Variable Definitions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% General Command Definitions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Colors
+%% Secondary Color for Graphics, Tables etc.
+%% Naming: BFH*Color*light|middle|dark, e.g. BFHGreenDark, BFHBlueLight, etc.
+%% Possible Color Values: Green, Blue, Purple, Ocher  -- see bfhcolors.sty
+\providecommand{\seccolor}{BFHLightGreen}  % -- default value
+%\providecommand{\declarationOfAuthorship}{\@declarationOfAuthorship} 
+%%
+%% Set proper default heading color
+%%
+\renewcommand{\@defaultheadingcolor}{BFHGrayPrimary}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Begin class style definitions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%
+%\renewcommand*\sectionpagestyle{bfhArticle-body} 
+%\renewcommand*\titlepagestyle{plain}
+\setlength{\parindent}{0pt}
+%\setlength{\parskip}{2pt}
+\renewcommand{\baselinestretch}{1.15}
+
+%\pagestyle{scrheadings}
+\setkomafont{pagehead}{\normalfont\sffamily}
+\setkomafont{pagefoot}{\normalfont\sffamily\scriptsize}
+\setlength{\topmargin}{1em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\automark*{chapter}
+%% ----------------------- TOC Style
+\RedeclareSectionCommand[%
+    ,beforeskip=1.15em plus 1pt%
+    ,tocentryformat=\normalfont%
+]{section}
+
+\RedeclareSectionCommand[%
+  ,tocindent=2.38em%
+  ,tocnumwidth=3.38em%
+]{subsection}
+
+\DeclareTOCStyleEntry[%
+    ,dynnumwidth=true%
+    ,numwidth=2.38em
+    ,numsep=\skillmon@numsep%
+    ,pagenumberbox=\skillmon@pagenumberbox%
+]{tocline}{table}
+
+\DeclareTOCStyleEntry[%
+    ,dynnumwidth=true%
+    ,numwidth=2.38em%
+    ,numsep=\skillmon@numsep%
+    ,pagenumberbox=\skillmon@pagenumberbox%
+]{tocline}{figure}
+
+
+%% ----------------------- Default style
+% \makeatletter
+ \ihead*{\includegraphics[height=14mm]{\Logoplain}}
+% \ohead{}  % clear the outer head
+% \chead{}
+%% \pagemark
+\ofoot*{\GetTranslation{page-of-pages}}  % the pagenumber in the outer part of the foot, also on plain pages
+% \ofoot{}  % the pagenumber in the outer part of the foot, also on plain pages
+% \cfoot{}%
+% \ifoot{} % Name and title beneath each other in the inner part of the foot
+% \makeatother
+%% -----------------------
+
+%====================== TITLE for BFH Thesis ===================================
+\makeatletter%
+\newcommand{\@titleWithSplendit}{%
+\cleardoublepage
+\begin{titlepage}
+
+  \clearscrheadings
+  \areaset{\paperwidth}{\paperheight}
+
+  \titlesplendid
+
+  \@ifauthorvariable{titleheadingcolor}{ % true
+    \hspace*{\titleborder@left}\textcolor{\vars@titleheadingcolor}{\Huge\bfseries\@title} 
+  }{ % false
+    \hspace*{\titleborder@left}\textcolor{\@defaultheadingcolor}{\Huge\bfseries\@title} 
+  }
+
+  \@ifauthorvariable{subtitle}{
+    \par\medskip
+    \@ifauthorvariable{titleheadingcolor}{ % true
+      \hspace*{\titleborder@left}\textcolor{\vars@titleheadingcolor}{\Large\bfseries\vars@subtitle}
+    }{ % false
+      \hspace*{\titleborder@left}\textcolor{\@defaultheadingcolor}{\Large\bfseries\vars@subtitle}
+    }
+  }{ }
+  \par\vskip100pt
+  
+  {\hspace*{\titleborder@left}
+
+ {\hspace*{\titleborder@left}\begin{minipage}{\textwidth}
+   \textcolor{BFHGray}{\large
+     \begin{tabular}{@{}p{0.2\textwidth}|p{0.01\textwidth}l}%
+     \@ifauthorvariable{degreeprogramme}{%
+       \GetTranslation{Degreeprogramme} & &\vars@degreeprogramme\\
+     }{}% ENDIF
+ 		\GetTranslation{Author}  & & \@author \\
+ 		\GetTranslation{Advisor}  &  & \vars@advisor \\
+     \@ifauthorvariable{coadvisor}{%	
+       \GetTranslation{Co-advisor} & &\vars@coadvisor\\
+     }{}% ENDIF
+ 		\@ifauthorvariable{projectpartner}{%
+       \GetTranslation{Project partner} & & \vars@projectpartner\\
+     }{}% ENDIF
+     \@ifauthorvariable{expert}{%
+       \GetTranslation{Expert} & & \vars@expert\\
+     }{}% ENDIF
+ 		\multicolumn{3}{l}{}\\ [2em]
+ 		\multicolumn{3}{l}{\GetTranslation{version-of-date}}\\
+     \end{tabular}
+ }
+ \end{minipage}
+ }
+ }
+
+ \vfill
+
+ \titlefooter
+ \par\vskip70pt
+ \end{titlepage}
+
+  \cleardoublepage
+
+}
+\makeatother

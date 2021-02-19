@@ -1,0 +1,81 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bfhterminal}[2021/02/03 -- v1.0.0 BFH decorator package (terminal)]
+%%
+%%
+\RequirePackage{bfhcolors}
+\RequirePackage{graphicx}
+%% Hack to fix issue with float env used in listings package
+%% ref. : https://tex.stackexchange.com/questions/51867/koma-warning-about-toc
+\RequirePackage{scrhack}
+\RequirePackage{listings}
+\RequirePackage{tikz}
+%%
+%%
+\newcommand{\backgroundcolor@terminal}{BFHGrayPrimary!50}
+\newcommand{\bordercolor@terminal}{BFHGrayPrimary}
+\newcommand{\headercolor@terminal}{BFHOrangePrimary}
+\newcommand{\textcolor@terminal}{white}
+%%
+%%
+\DeclareOption{unified}{%
+  \renewcommand{\backgroundcolor@terminal}{BFHGrayPrimary!50}
+  \renewcommand{\bordercolor@terminal}{BFHGrayPrimary}
+  \renewcommand{\headercolor@terminal}{BFHGrayPrimary}
+  \renewcommand{\textcolor@terminal}{white}
+  }%
+\DeclareOption{green}{%
+  \renewcommand{\backgroundcolor@terminal}{BFHMediumGreen!20}
+  \renewcommand{\bordercolor@terminal}{BFHMediumGreen}
+  \renewcommand{\headercolor@terminal}{BFHMediumGreen}
+  \renewcommand{\textcolor@terminal}{BFHGrayPrimary}
+  }%
+\DeclareOption{blue}{%
+  \renewcommand{\backgroundcolor@terminal}{BFHDarkBlue!50}
+  \renewcommand{\bordercolor@terminal}{BFHDarkBlue}
+  \renewcommand{\headercolor@terminal}{BFHDarkBlue}
+  \renewcommand{\textcolor@terminal}{white}
+  }%
+\DeclareOption{ocher}{%
+  \renewcommand{\backgroundcolor@terminal}{BFHMediumOcher!50}
+  \renewcommand{\bordercolor@terminal}{BFHMediumOcher}
+  \renewcommand{\headercolor@terminal}{BFHMediumOcher}
+  \renewcommand{\textcolor@terminal}{black}
+  }%
+\DeclareOption*{\PackageWarning{examplepackage}{Unknown '\CurrentOption'}}
+\ProcessOptions\relax
+%%
+\usetikzlibrary{shapes}
+%%
+%%
+\lstdefinestyle{terminal}{%
+    basicstyle=\ttfamily\normalsize\bfseries
+   ,breaklines=true
+   ,backgroundcolor=\color{\backgroundcolor@terminal}
+   ,rulecolor=\color{\backgroundcolor@terminal}
+   ,numbers=none
+   ,framesep=0pt
+   ,framerule=0pt
+   ,xleftmargin=10pt
+   ,frame=lb
+   ,frameround=fffff
+   ,extendedchars=true,
+   ,showstringspaces=false
+   }%
+%%   
+\newsavebox\terminalbox
+\lstnewenvironment{terminal}[1][]
+  {\lstset{style=terminal,#1}\setbox\terminalbox=\vbox\bgroup\hsize=0.8\textwidth}
+  {\egroup
+   \tikzstyle{terminal} = [
+    draw=\bordercolor@terminal, text=\textcolor@terminal, fill=\backgroundcolor@terminal, very thick,
+    rectangle, inner sep=2pt, inner ysep=8pt
+   ]
+   \tikzstyle{terminalTitle} = [
+     fill=\backgroundcolor@terminal, text=\textcolor@terminal, very thick, font=\ttfamily\normalsize\bfseries, draw=\headercolor@terminal
+   ]
+   \noindent\resizebox{\textwidth}{!}{ % This line fits the box to textwidth
+   \begin{tikzpicture}
+   \node [terminal, rounded corners] (box){\usebox{\terminalbox}};
+   \node[terminalTitle, rounded corners, right=10pt] at (box.north west) {tty: /bin/bash};
+   \end{tikzpicture}}
+} %
