@@ -1,0 +1,207 @@
+%============================ MAIN DOCU =================================
+% define document class
+\documentclass[
+    a4paper			% paper format
+%  ,10.5pt				% fontsize
+%  ,BCOR=18mm                  % Binding correction
+  ,twoside
+  ,bibliography=totoc  % If enabled add bibliography to TOC
+  ,listof=totoc        % If enabled add lists to TOC
+%  ,parskip=half			% set paragraph skip to half of a line
+%  ,bilingual
+  ,monolingual
+]{bfharticle}				% KOMA-script report
+%---------------------------------------------------------------------------
+%\usepackage{silence}
+%\WarningFilter{latex}{You have requested package}
+%---------------------------------------------------------------------------
+%\usepackage{showframe}  %% for debug
+%---------------------------------------------------------------------------
+
+%---------------------------------------------------------------------------
+% Documents paths
+%---------------------------------------------------------------------------
+\makeatletter
+\def\input@path{{content/}}
+%or: \def\input@path{{/path/to/folder/}{/path/to/other/folder/}}
+\makeatother
+%-----------------  Base packages     --------------------------------------
+% Include Packages
+\usepackage[french,main=ngerman,english]{babel}  % https://www.namsu.de/Extra/pakete/Babel.html
+%\usepackage[lastpage,user]{zref}
+\usepackage{translations}
+\usepackage{amsmath}      % various features to facilitate writing math formulas
+\usepackage{amsthm}     % enhanced version of latex's newtheorem
+\usepackage{amsfonts}     % set of miscellaneous TeX fonts that augment the standard CM
+\usepackage{amssymb}      % mathematical special characters
+%\usepackage{listings}
+\usepackage{colortbl}
+\usepackage{etoolbox}
+\usepackage{tocvsec2}       % provides means of controlling the sectional numbering
+
+\usepackage{epstopdf}    % Converting to PDF
+\usepackage{svg}         % Converting SVGs to PDFs on-the-fly
+
+\usepackage{textcomp}       % additional symbols
+\usepackage{siunitx}
+
+\usepackage{graphicx}       % integration of images
+\usepackage{float}        % floating objects
+
+\usepackage{caption}        % for captions of figures and tables
+\usepackage{booktabs}       % package for nicer tables
+\usepackage{cite}       % use bibtex
+\usepackage{wrapfig}
+%\usepackage[export]{adjustbox}
+\usepackage[ngerman, num]{isodate}
+
+\usepackage{exscale}      % mathematical size corresponds to textsize
+\usepackage{multirow}     % multirow emables combining rows in tables
+\usepackage{pdflscape}      % allow switching to landscape
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{abstract}
+\usepackage{multicol}
+  
+\usepackage{longtable}
+\usepackage{threeparttable} % Table-Captions having the same width than the table
+
+\usepackage{bfhcolors}
+\usepackage{bfhboxes}
+\usepackage[ocher]{bfhterminal}
+\usepackage{bfhlistings}
+\usepackage{bfhenvironments}
+
+%---------------------------------------------------------------------------
+% Graphics paths
+%---------------------------------------------------------------------------
+\graphicspath{{pictures/}{figures/}}
+%---------------------------------------------------------------------------
+% SVG paths
+%---------------------------------------------------------------------------
+\svgsetup{inkscapepath=_build,inkscapeformat=pdf,inkscapelatex=false,inkscapearea=drawing}
+\svgpath{{fig/}{figures/}{svg/}{/usr/local/svg/}}
+
+\usepackage{variables}  % Your settings -> modify/add variables in this file
+%\title{Test}
+%---------------------------------------------------------------------------
+% Blind text -> for dummy text
+%---------------------------------------------------------------------------
+\usepackage{blindtext}    
+\usepackage{letltxmacro}   
+\LetLtxMacro{\blindtextblindtext}{\blindtext}
+%%
+\RenewDocumentCommand{\blindtext}{O{\value{blindtext}}}{%
+  \begingroup\color{BFHGrayPrimary}\blindtextblindtext[#1]\endgroup
+}
+%---------------------------------------------------------------------------
+% Glossary Package
+%---------------------------------------------------------------------------
+% the glossaries package uses makeindex
+% if you use TeXnicCenter do the following steps:
+%  - Goto "Ausgabeprofile definieren" (ctrl + F7)
+%  - Select the profile "LaTeX => PDF"
+%  - Add in register "Nachbearbeitung" a new "Postprozessoren" point named Glossar
+%  - Select makeindex.exe in the field "Anwendung" ( ..\MiKTeX x.x\miktex\bin\makeindex.exe )
+%  - Add this [ -s "%tm.ist" -t "%tmx.glg" -o "%tm.gls" "%tm.glo" ] in the field "Argumente"
+%
+% for futher informations go to http://ewus.de/tipp-1029.html
+%---------------------------------------------------------------------------
+\usepackage[nonumberlist]{glossaries}
+\makeglossaries
+\include{glossary}
+%---------------------------------------------------------------------------
+% Makeindex Package
+%---------------------------------------------------------------------------
+\usepackage{imakeidx}                         		% To produce index
+\makeindex[columns=2,intoc]                       % Index-Initialisation
+%\makeindex[columns=3,columnseprule,columnsep,intoc]
+%---------------------------------------------------------------------------
+% Hyperref Package (Create links in a pdf)
+%---------------------------------------------------------------------------
+\usepackage[
+%   ngerman
+   bookmarks
+  ,plainpages=false
+  ,pdfpagelabels
+  ,backref = {false},		% No index backreference
+  ,colorlinks = {true},		% Color links in a PDF
+  ,hypertexnames = {true},	% no failures "same page(i)"
+  ,bookmarksopen = {true},	% opens the bar on the left side
+  ,bookmarksopenlevel = {0}	% depth of opened bookmarks
+  ,unicode
+  ,naturalnames
+  ,pdftitle = {\@title}		% PDF-property
+  ,pdfauthor = {\@author}	% PDF-property
+  ,pdfsubject = {\@subtitle}	% PDF-property
+  ,linkcolor=black
+  ,filecolor=black      
+  ,urlcolor=black
+  ,citecolor=black
+]{hyperref}
+%
+%---------------------------------------------------------------------------
+\begin{document}
+%---------------------  Choose apropriate language -------------------------
+
+  %----------------  BFH tile page   -----------------------------------------
+  \maketitle
+  %------------ TABLEOFCONTENTS ---------------
+  \tableofcontents
+  \cleardoublepage
+  %------------ START MAIN PART----------------
+  \input{content/introduction}
+  %  \newpage
+
+  \begin{bfhlolist}
+   \item lorum ipsum lorum ipsum
+   \item lorum ipsum etc.
+   \item lorum ipsum etc.
+   \item lorum ipsum etc.
+   \item lorum ipsum etc.
+   \item lorum ipsum etc.
+   \item ll
+  \end{bfhlolist}
+
+  
+  \input{content/methods}
+  \input{content/results}
+  \input{content/expl_fragments}  %% Modify
+  \input{content/discussion}
+  \newpage
+  \begin{comment}
+  \section{Debug Info : Options}
+  \noindent\KOMAScriptVersion\par\bigskip
+
+\minisec{scrlayer-scrpage.sty:}
+\KOMAoptionsOf[\url]{scrlayer-scrpage.sty}
+
+\minisec{scrlayer.sty:}
+\KOMAoptionsOf[\url]{scrlayer.sty}
+  \end{comment}
+  
+  \newpage
+% 
+%------------ List of Figures ------------
+\listoffigures
+% 
+%------------ List of Tables -------------
+\listoftables
+% 
+%------------ List of Listings -----------
+\lstlistoflistings 
+% 
+%------------ Glossary -------------------
+\cleardoublepage
+%\glossarystyle{altlistgroup}
+\printglossary\addcontentsline{toc}{section}{\glossaryname}
+\cleardoublepage
+%
+%------------ Bibliography ----------------
+\bibliographystyle{unsrt}
+%  \bibliographystyle{plain}
+%  \bibliographystyle{acm}
+\bibliography{project}  %% the project.bib file gets loaded
+%------------ Annex ----------------	
+
+\end{document}

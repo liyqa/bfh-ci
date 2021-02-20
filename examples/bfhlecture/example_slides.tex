@@ -6,6 +6,21 @@
   ,english
 ]{bfhbeamer}
 
+% Include Packages
+\usepackage[french,main=ngerman,english]{babel}  % https://www.namsu.de/Extra/pa
+
+%---------------------------------------------------------------------------
+% Documents paths
+%---------------------------------------------------------------------------
+\makeatletter
+\def\input@path{{lectures/}}
+%or: \def\input@path{{/path/to/folder/}{/path/to/other/folder/}}
+\makeatother
+%---------------------------------------------------------------------------
+% Graphics paths
+%---------------------------------------------------------------------------
+\graphicspath{{lectures/}{pictures/}{figures/}}
+
 
 \input{demo-lecture}
 
