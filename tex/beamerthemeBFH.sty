@@ -26,8 +26,38 @@
 \usefonttheme{BFH}
 \usecolortheme{BFH}
 
+% ====================
+% Macros
+% ====================
+
 \newcommand\insertrevision{}  % Empty by default.
 \newcommand\revision[1]{\renewcommand\insertrevision{#1}}
+
+\newcommand{\logoLine}{%
+  \begin{beamercolorbox}[wd=\paperwidth]{headline}
+    \smash{\hskip13.5pt\vrule height 0pt depth \paperheight width 1.5pt}
+  \end{beamercolorbox}
+}
+
+\newcommand{\topline}{%
+  \tikz[remember picture,overlay] {%
+    \draw[BFHOrange,line width=3pt]([yshift=-46pt]current page.north west)
+             -- ([yshift=-46pt,xshift=\paperwidth-20mm]current page.north west);}}
+\newcommand{\bottomline}{%
+  \tikz[remember picture,overlay] {%
+    \draw[BFHOrange,line width=3pt]([yshift=-190pt]current page.north west)
+             -- ([yshift=-190pt,xshift=\paperwidth-20mm]current page.north west);}}
+
+
+\newcommand{\sectiontopline}{%
+  \tikz[remember picture,overlay] {%
+    \draw[BFHGray,line width=3pt]([yshift=-46pt]current page.north west)
+             -- ([yshift=-46pt,xshift=\paperwidth-20.25mm]current page.north west);}}
+\newcommand{\sectionbottomline}{%
+  \tikz[remember picture,overlay] {%
+    \draw[BFHGray,line width=3pt]([yshift=-190pt]current page.north west)
+             -- ([yshift=-190pt,xshift=\paperwidth-20.25mm]current page.north west);}}
+
 
 
 % ====================
@@ -41,12 +71,6 @@
 %% \parsep 0\p@ \@plus\p@
 %% \itemsep 0.5ex} % spacing between
 %% \makeatother
-
-\newcommand{\logoLine}{%
-  \begin{beamercolorbox}[wd=\paperwidth]{headline}
-    \smash{\hskip13.5pt\vrule height 0pt depth \paperheight width 1.5pt}
-  \end{beamercolorbox}
-}
 
 \setbeamertemplate{section in toc}{{\normalsize\color{BFHOrange}$\blacktriangleright$}~\inserttocsection}
 %\setbeamertemplate{subsection in toc}{\hskip5pt{\small\color{BFHOrangePrimary}$\blacktriangleright$}~~\inserttocsubsection\\}
@@ -90,6 +114,10 @@
 % Components
 % ====================
 
+
+\logo{\includegraphics[width=.06\pagewidth]{logos/BFH_Logo_A_en_100_4CU}}
+
+
 \setbeamertemplate{sidebar right}
 {
   \logoLine
@@ -107,7 +135,7 @@
     \insertshortauthor[width=18mm,center,respectlinebreaks]\par%
     \vskip1.25em%
   }%
-  \hbox to15mm{\hss\insertlogo\hss}
+  \hbox to15mm{\hfill\insertlogo\hss}
   \vskip20pt%
   \insertverticalnavigation{15mm}%
   \vfill
@@ -119,15 +147,6 @@
   }%
   \vskip3pt%
 }%
-
-\newcommand{\topline}{%
-  \tikz[remember picture,overlay] {%
-    \draw[BFHOrange,line width=3pt]([yshift=-46pt]current page.north west)
-             -- ([yshift=-46pt,xshift=\paperwidth-20mm]current page.north west);}}
-\newcommand{\bottomline}{%
-  \tikz[remember picture,overlay] {%
-    \draw[BFHOrange,line width=3pt]([yshift=-190pt]current page.north west)
-             -- ([yshift=-190pt,xshift=\paperwidth-20mm]current page.north west);}}
 
 \setbeamertemplate{title page}
 {
@@ -148,15 +167,15 @@
     \vskip-13em
   \fi
 
-  {\textcolor{white}{\usebeamerfont{title}\inserttitle}\par}%
+  {\inserttitle\par}%
   \vskip1em  
-  \ifx\insertsubtitle\@empty%
+  \ifx\subtitle\@empty%
   \else%
     \vskip0.5em%
     {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
   \fi%
   \vskip0pt plus1filll
-  \emph{\textcolor{white}{\subject \\ \vfill\insertdate} }\par
+  \emph{\textcolor{white}{\subject\\ \vfill\insertdate} }\par
   \vskip0pt plus1filll
   \bottomline
 
@@ -164,15 +183,6 @@
   \insertinstitute\vskip1em
 }
 
-
-\newcommand{\sectiontopline}{%
-  \tikz[remember picture,overlay] {%
-    \draw[BFHGray,line width=3pt]([yshift=-46pt]current page.north west)
-             -- ([yshift=-46pt,xshift=\paperwidth-20.25mm]current page.north west);}}
-\newcommand{\sectionbottomline}{%
-  \tikz[remember picture,overlay] {%
-    \draw[BFHGray,line width=3pt]([yshift=-190pt]current page.north west)
-             -- ([yshift=-190pt,xshift=\paperwidth-20.25mm]current page.north west);}}
 
 \setbeamertemplate{section page}
 {
@@ -199,36 +209,33 @@
 }
 
 
-\logo{\includegraphics[width=10mm]{logos/BFH_Logo_A_en_100_4CU}}
+%% \mode<presenation>{
+%% \def\@maketitle{\bfhbeamercover}
 
-\mode<presenation>{
-\def\@maketitle{\makechapter}
+%% \def\bfhbeamercover{
+%%   \null
+%%   \vskip 2em%
+%%   {%
+%%     \parindent=0pt
+%%     \raggedright
+%%     \sffamily
+%%     \vskip8pt
+%%     {\fontsize{36pt}{36pt}\selectfont \color{BFHOrange}  Lecture \insertshortlecture \par\vskip10pt}
+%%     {\fontsize{24pt}{28pt}\selectfont \color{BFHGrayPrimary} \insertsubject\par\vskip4pt}
+%%     {\Large\selectfont \color{black} \insertsubtitle\par}
+%%     \vskip10pt
 
-\def\makechapter{
-  \newpage
-  \null
-  \vskip 2em%
-  {%
-    \parindent=0pt
-    \raggedright
-    \sffamily
-    \vskip8pt
-    {\fontsize{36pt}{36pt}\selectfont \color{BFHOrange}  Lecture \insertshortlecture \par\vskip10pt}
-    {\fontsize{24pt}{28pt}\selectfont \color{BFHGrayPrimary} \insertsubject\par\vskip4pt}
-    {\Large\selectfont \color{black} \insertsubtitle\par}
-    \vskip10pt
-
-    \normalsize\selectfont  Print version of the lecture in \emph{\subject} \par\vskip1em
-    Presented on \@date \par
-    Document version~\insertrevision\par\vskip1em
-  }
-  \begin{minipage}{\textwidth}
-  by \lecturername ~ \lectureremail ~ from \departmentname\\ at \universityname \par
-  \vskip1em
-  \end{minipage}
-  \vskip 1.5em%
-  }
-} %% end presentation
+%%     \normalsize\selectfont  Print version of the lecture in \emph{\subject} \par\vskip1em
+%%     Presented on \@date \par
+%%     Document version~\insertrevision\par\vskip1em
+%%   }
+%%   \begin{minipage}{\textwidth}
+%%   by \lecturername ~ \lectureremail ~ from \departmentname\\ at \universityname \par
+%%   \vskip1em
+%%   \end{minipage}
+%%   \vskip 1.5em%
+%%   }
+%% } %% end presentation
 
 \let\origstartsection=\@startsection
 \def\@startsection#1#2#3#4#5#6{%
