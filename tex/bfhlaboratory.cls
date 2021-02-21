@@ -96,11 +96,11 @@
 %====================== TITLE for BFH Article ===================================
 \makeatletter%
 \newcommand{\@titleWithBanner}{%
-\cleardoublepage
+  \thispagestyle{empty}%
+  \storeareas\areadefaults
+  \areaset[current]{\paperwidth}{\paperheight}
+  
   \begin{titlepage}
-
-  \clearscrheadings
-  \areaset{\paperwidth}{\paperheight}
 
   \titlebanner
   \par\vskip50pt
@@ -130,6 +130,9 @@
   \par\vskip70pt
   
   \end{titlepage}
-\cleardoublepage
+
+  \cleardoublepage
+  \areadefaults
+
 }
 \makeatother

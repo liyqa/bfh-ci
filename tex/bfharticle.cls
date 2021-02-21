@@ -27,7 +27,7 @@
   % visible
 }% End ``AfterClass''
 
-\LoadClass{scrartcl}
+\LoadClass[titlepage=firstiscover]{scrartcl}
 %% Pass DIV-Value here, not in the template!
 %\KOMAoptions{DIV=20,footinclude=on,headinclude=on}
 %% Include header and footer into the typearea.
@@ -90,16 +90,14 @@
 % \makeatother
 %% -----------------------
 
-
 %====================== TITLE for BFH Article ===================================
 \makeatletter%
 \newcommand{\@titleWithBanner}{%
-\cleardoublepage
-\begin{titlepage}
+  \thispagestyle{empty}%
+  \storeareas\areadefaults
+  \areaset[current]{\paperwidth}{\paperheight}
 
-  \clearscrheadings
-  \areaset{\paperwidth}{\paperheight}
-
+  \begin{titlepage}
   \titlebanner
   \par\vskip50pt
 
@@ -121,8 +119,10 @@
   }{}
   \titlefooter
   \par\vskip70pt
-\end{titlepage}
+  \end{titlepage}
 
   \cleardoublepage
+  \areadefaults
+
 }
 \makeatother

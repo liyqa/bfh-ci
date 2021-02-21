@@ -119,11 +119,11 @@
 %====================== TITLE for BFH Thesis ===================================
 \makeatletter%
 \newcommand{\@titleWithSplendit}{%
-\cleardoublepage
-\begin{titlepage}
+  \thispagestyle{empty}%
+  \storeareas\areadefaults
+  \areaset[current]{\paperwidth}{\paperheight}
 
-  \clearscrheadings
-  \areaset{\paperwidth}{\paperheight}
+  \begin{titlepage}
 
   \titlesplendid
 
@@ -176,7 +176,8 @@
  \par\vskip70pt
  \end{titlepage}
 
-  \cleardoublepage
+ \cleardoublepage
+ \areadefaults
 
 }
 \makeatother
