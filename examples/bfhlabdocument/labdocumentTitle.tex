@@ -1,16 +1,16 @@
-%============================ MAIN DOCU =================================
+%============================ MAIN DOCUMENT ================================
 % define document class
 \documentclass[
-    a4paper			% paper format
-%  ,10.5pt				% fontsize
-%  ,BCOR=18mm                  % Binding correction
-  ,twoside
-  ,bibliography=totoc  % If enabled add bibliography to TOC
-  ,listof=totoc        % If enabled add lists to TOC
-%  ,parskip=half			% set paragraph skip to half of a line
-%  ,bilingual
-  ,monolingual
-]{bfhlaboratory}				% KOMA-script report
+	a4paper               % paper format
+%	,10.5pt               % fontsize
+%	,BCOR=18mm            % Binding correction
+	,twoside
+	,bibliography=totoc   % If enabled add bibliography to TOC
+	,listof=totoc         % If enabled add lists to TOC
+%	,parskip=half         % set paragraph skip to half of a line
+%	,bilingual
+	,monolingual
+]{bfhlaboratory}              % KOMA-script report
 %---------------------------------------------------------------------------
 %\usepackage{silence}
 %\WarningFilter{latex}{You have requested package}
@@ -27,42 +27,42 @@
 \makeatother
 %-----------------  Base packages     --------------------------------------
 % Include Packages
-\usepackage[french,main=ngerman,english]{babel}  % https://www.namsu.de/Extra/pakete/Babel.html
+\usepackage[french,ngerman,main=english]{babel}  % https://www.namsu.de/Extra/pakete/Babel.html
 %\usepackage[lastpage,user]{zref}
 \usepackage{translations}
-\usepackage{amsmath}      % various features to facilitate writing math formulas
-\usepackage{amsthm}     % enhanced version of latex's newtheorem
-\usepackage{amsfonts}     % set of miscellaneous TeX fonts that augment the standard CM
-\usepackage{amssymb}      % mathematical special characters
+\usepackage{amsmath}          % various features to facilitate writing math formulas
+\usepackage{amsthm}           % enhanced version of latex's newtheorem
+\usepackage{amsfonts}         % set of miscellaneous TeX fonts that augment the standard CM
+\usepackage{amssymb}          % mathematical special characters
 %\usepackage{listings}
 \usepackage{colortbl}
 \usepackage{etoolbox}
-\usepackage{tocvsec2}       % provides means of controlling the sectional numbering
+\usepackage{tocvsec2}         % provides means of controlling the sectional numbering
 
-\usepackage{epstopdf}    % Converting to PDF
-\usepackage{svg}         % Converting SVGs to PDFs on-the-fly
+\usepackage{epstopdf}         % Converting to PDF
+\usepackage{svg}              % Converting SVGs to PDFs on-the-fly
 
-\usepackage{textcomp}       % additional symbols
+\usepackage{textcomp}         % additional symbols
 \usepackage{siunitx}
 
-\usepackage{graphicx}       % integration of images
-\usepackage{float}        % floating objects
+\usepackage{graphicx}         % integration of images
+\usepackage{float}            % floating objects
 
-\usepackage{caption}        % for captions of figures and tables
-\usepackage{booktabs}       % package for nicer tables
-\usepackage{cite}       % use bibtex
+\usepackage{caption}          % for captions of figures and tables
+\usepackage{booktabs}         % package for nicer tables
+\usepackage{cite}             % use bibtex
 \usepackage{wrapfig}
 
-\usepackage{exscale}      % mathematical size corresponds to textsize
-\usepackage{multirow}     % multirow emables combining rows in tables
-\usepackage{pdflscape}      % allow switching to landscape
+\usepackage{exscale}          % mathematical size corresponds to textsize
+\usepackage{multirow}         % multirow emables combining rows in tables
+\usepackage{pdflscape}        % allow switching to landscape
 \usepackage{tabularx}
 \usepackage{enumitem}
 \usepackage{abstract}
 \usepackage{multicol}
   
 \usepackage{longtable}
-\usepackage{threeparttable} % Table-Captions having the same width than the table
+\usepackage{threeparttable}   % Table-Captions having the same width than the table
 
 \usepackage{bfhcolors}
 \usepackage{bfhboxes}
@@ -88,9 +88,9 @@
 \usepackage{blindtext}    
 \usepackage{letltxmacro}   
 \LetLtxMacro{\blindtextblindtext}{\blindtext}
-%%
-\RenewDocumentCommand{\blindtext}{O{\value{blindtext}}}{%
-  \begingroup\color{BFHGrayPrimary}\blindtextblindtext[#1]\endgroup
+
+\RenewDocumentCommand{\blindtext}{O{\value{blindtext}}}{
+	\begingroup\color{BFHGrayPrimary}\blindtextblindtext[#1]\endgroup
 }
 %---------------------------------------------------------------------------
 % Glossary Package
@@ -118,65 +118,67 @@
 % Hyperref Package (Create links in a pdf)
 %---------------------------------------------------------------------------
 \usepackage[
-%   ngerman
-   bookmarks
-  ,plainpages=false
-  ,pdfpagelabels
-  ,backref = {false},		% No index backreference
-  ,colorlinks = {true},		% Color links in a PDF
-  ,hypertexnames = {true},	% no failures "same page(i)"
-  ,bookmarksopen = {true},	% opens the bar on the left side
-  ,bookmarksopenlevel = {0}	% depth of opened bookmarks
-  ,unicode
-  ,naturalnames
-  ,pdftitle = {\@title}		% PDF-property
-  ,pdfauthor = {\@author}	% PDF-property
-  ,pdfsubject = {\@subtitle}	% PDF-property
-  ,linkcolor=black
-  ,filecolor=black      
-  ,urlcolor=black
-  ,citecolor=black
+%	,ngerman
+	,bookmarks
+	,plainpages=false
+	,pdfpagelabels
+	,backref = {false}          % No index backreference
+	,colorlinks = {true}        % Color links in a PDF
+	,hypertexnames = {true}     % no failures "same page(i)"
+	,bookmarksopen = {true}     % opens the bar on the left side
+	,bookmarksopenlevel = {0}   % depth of opened bookmarks
+	,unicode
+	,naturalnames
+	,pdftitle = {\@title}       % PDF-property
+	,pdfauthor = {\@author}     % PDF-property
+	,pdfsubject = {\@subtitle}  % PDF-property
+	,linkcolor=black
+	,filecolor=black
+	,urlcolor=black
+	,citecolor=black
 ]{hyperref}
 %
 %---------------------------------------------------------------------------
 \begin{document}
 %---------------------  Choose apropriate language -------------------------
 
-  %----------------  BFH tile page   -----------------------------------------
-  \maketitle
-  %------------ TABLEOFCONTENTS ---------------
-  \tableofcontents
-  \cleardoublepage
-  %------------ START MAIN PART----------------
-  \input{content/introduction}
-  %  \newpage
-  
-  \input{content/methods}
-  \input{content/results}
-  \input{content/expl_fragments}  %% Modify
-  \input{content/discussion}
+%----------------  BFH tile page   -----------------------------------------
+\maketitle
+
+%------------ TABLEOFCONTENTS ---------------
+\tableofcontents
+\cleardoublepage
+
+%------------ START MAIN PART----------------
+\input{content/introduction}
+
+\input{content/methods}
+\input{content/results}
+\input{content/expl_fragments}
+\input{content/discussion}
   
 \cleardoublepage
-% 
 %------------ List of Figures ------------
 \listoffigures
-% 
+
 %------------ List of Tables -------------
 \listoftables
-% 
+
 %------------ List of Listings -----------
-\lstlistoflistings 
-% 
+\lstlistoflistings
+
 %------------ Glossary -------------------
 \cleardoublepage
 \printglossary\addcontentsline{toc}{section}{\glossaryname}
-%
+
 %------------ Bibliography ----------------
 \cleardoublepage
 \bibliographystyle{unsrt}
-%  \bibliographystyle{plain}
-%  \bibliographystyle{acm}
-\bibliography{project}  %% the project.bib file gets loaded
-%------------ Annex ----------------	
+%\bibliographystyle{plain}
+%\bibliographystyle{acm}
+\bibliography{project}       % the project.bib file gets loaded
+
+%------------ Annex ----------------
 
 \end{document}
+
