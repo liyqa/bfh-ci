@@ -230,7 +230,8 @@
 %%
 \AtBeginDocument{
   \setlist{noitemsep}
-  \setlist[1]{labelindent=\parindent} % < Usually a good idea
+%  \setlist[1]{labelindent=\parindent} % < Usually a good idea
+  \setlist[1]{labelindent=12pt} % < Usually a good idea
   \setlist[itemize]{leftmargin=*,font=\normalsize\color{\@defaultitemcolor},label=$\blacktriangleright$}
   \setlist[itemize,2]{font=\small\color{\@defaultitemcolor}}
   \setlist[itemize,3]{font=\footnotesize\color{\@defaultitemcolor}}
@@ -287,9 +288,8 @@
      {\makebox[\paperwidth]{\tikz \draw[rounded corners=0.5mm,color=\@defaultrulercolor,fill] (0,-2pt) rectangle (\paperwidth,2mm);}}
   }
 
-}%}%
+}%
 %% -----------------------
-\newcommand*{\@titlebanner}{}%
 \newcommand{\titlebanner}{%\gdef\@titlebanner{%
 
   \begin{tikzpicture}
@@ -311,9 +311,8 @@
       \draw[rounded corners=0.5mm,color=\@defaultrulercolor,fill] (0,-2pt) rectangle (\paperwidth,2mm);
   }
   \end{tikzpicture}%
-}%}%
+}%
 %% -----------------------
-\newcommand*{\@titlefooter}{}%
 \newcommand{\titlefooter}{%\gdef\@titlefooter{%
 
   \hspace*{\titleborder@left}\begin{minipage}[b]{.35\textwidth}
@@ -329,34 +328,30 @@
     } % fi
   \end{minipage}
   
-}%}%
+}%
 %% -----------------------
-\newcommand*{\@titlebox}[1]{}%
 \newcommand{\titlebox}[1]{%\gdef\@titlefooter{%
 
-%  \par\vskip15pt
   \begin{center}
     \@ifauthorvariable{decoratorcolor}{ % true
       \textcolor{\vars@decoratorcolor}{\rule{.75\textwidth}{2pt}}
     }{ % false
      \textcolor{\@defaultdecoratorcolor}{\rule{.75\textwidth}{2pt}}
     }
-    \par\vskip15pt
-    \begin{minipage}{.7\textwidth}
-      #1
+    \par\vskip15pt\par
+    \begin{minipage}[c]{.7\textwidth}{\parskip=12pt
+        #1
+    } %
     \end{minipage}
-    \par\vskip15pt
+    \par\vskip15pt\par
     \@ifauthorvariable{decoratorcolor}{ % true
       \textcolor{\vars@decoratorcolor}{\rule{.75\textwidth}{2pt}}
     }{ % false
      \textcolor{\@defaultdecoratorcolor}{\rule{.75\textwidth}{2pt}}
     }
   \end{center}
-%  \par\vskip15pt
   
-}%}%
-
-
+}
 %%
 %% ============================== BFH TOC Style ==============================
 %%

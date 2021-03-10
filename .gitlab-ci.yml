@@ -16,9 +16,10 @@ stages:
   - release
 
 before_script:
-  - apt update && apt install -y git findutils curl
+  - apt update && apt install -y git findutils curl dos2unix
   - find . -iname '*~' -exec rm -f {} \;
   - find . -iname '_*' -exec rm -fr {} \;
+  - find . -type f -exec dos2unix -S -k {} \;
 
 package_job:
   stage: deploy

@@ -101,7 +101,7 @@
   \areaset[current]{\paperwidth}{\paperheight}
   
   \begin{titlepage}
-
+  {\parskip=0pt % switch off parskip
   \titlebanner
   \par\vskip50pt
 
@@ -125,10 +125,10 @@
   \@ifauthorvariable{titleobjectives}{
     \input{\vars@titleobjectives}
   }{}
-  \par
+  \par\vskip10pt
   \titlefooter
   \par\vskip70pt
-  
+  } % end no parskip env
   \end{titlepage}
 
   \cleardoublepage
