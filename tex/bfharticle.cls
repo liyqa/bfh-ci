@@ -98,6 +98,8 @@
   \areaset[current]{\paperwidth}{\paperheight}
 
   \begin{titlepage}
+  {\parskip=0pt % switch off parskip
+
   \titlebanner
   \par\vskip50pt
 
@@ -117,6 +119,7 @@
   \@ifauthorvariable{titleabstract}{
     \titlebox{\input{\vars@titleabstract}}
   }{}
+  \par\vskip10pt
   \titlefooter
   \par\vskip70pt
   \end{titlepage}

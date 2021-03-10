@@ -124,6 +124,7 @@
   \areaset[current]{\paperwidth}{\paperheight}
 
   \begin{titlepage}
+  {\parskip=0pt % switch off parskip
 
   \titlesplendid
 
@@ -145,7 +146,7 @@
   
   {\hspace*{\titleborder@left}
 
- {\hspace*{\titleborder@left}\begin{minipage}{\textwidth}
+  {\hspace*{\titleborder@left}\begin{minipage}{\textwidth}
    \textcolor{BFHGray}{\large
      \begin{tabular}{@{}p{0.2\textwidth}|p{0.01\textwidth}l}%
      \@ifauthorvariable{degreeprogramme}{%
@@ -174,6 +175,7 @@
 
  \titlefooter
  \par\vskip70pt
+ } % end no parskip env
  \end{titlepage}
 
  \cleardoublepage
