@@ -288,9 +288,8 @@
      {\makebox[\paperwidth]{\tikz \draw[rounded corners=0.5mm,color=\@defaultrulercolor,fill] (0,-2pt) rectangle (\paperwidth,2mm);}}
   }
 
-}%}%
+}%
 %% -----------------------
-\newcommand*{\@titlebanner}{}%
 \newcommand{\titlebanner}{%\gdef\@titlebanner{%
 
   \begin{tikzpicture}
@@ -312,9 +311,8 @@
       \draw[rounded corners=0.5mm,color=\@defaultrulercolor,fill] (0,-2pt) rectangle (\paperwidth,2mm);
   }
   \end{tikzpicture}%
-}%}%
+}%
 %% -----------------------
-\newcommand*{\@titlefooter}{}%
 \newcommand{\titlefooter}{%\gdef\@titlefooter{%
 
   \hspace*{\titleborder@left}\begin{minipage}[b]{.35\textwidth}
@@ -330,9 +328,8 @@
     } % fi
   \end{minipage}
   
-}%}%
+}%
 %% -----------------------
-\newcommand*{\@titlebox}[1]{}%
 \newcommand{\titlebox}[1]{%\gdef\@titlefooter{%
 
   \begin{center}
@@ -341,11 +338,12 @@
     }{ % false
      \textcolor{\@defaultdecoratorcolor}{\rule{.75\textwidth}{2pt}}
     }
-    \par\vskip15pt
-    \begin{minipage}{.7\textwidth}
-      #1
+    \par\vskip15pt\par
+    \begin{minipage}[c]{.7\textwidth}{\parskip=12pt
+        #1
+    } %
     \end{minipage}
-    \par\vskip15pt
+    \par\vskip15pt\par
     \@ifauthorvariable{decoratorcolor}{ % true
       \textcolor{\vars@decoratorcolor}{\rule{.75\textwidth}{2pt}}
     }{ % false
@@ -353,9 +351,7 @@
     }
   \end{center}
   
-}%}%
-
-
+}
 %%
 %% ============================== BFH TOC Style ==============================
 %%
