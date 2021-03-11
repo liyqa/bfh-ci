@@ -10,12 +10,14 @@ variables:
   BFH_ARCHIVE_TYPE: zip
   GIT_STRATEGY: clone
   BFH_PACKAGE_NAME: "BFH-LATEX"
+  
 
 stages:
   - deploy
   - release
 
 before_script:
+  - export LANG=C.UTF-8
   - apt update && apt install -y git findutils curl dos2unix
   - find . -iname '*~' -exec rm -f {} \;
   - find . -iname '_*' -exec rm -fr {} \;
