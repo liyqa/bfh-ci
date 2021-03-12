@@ -142,7 +142,7 @@
       \hspace*{\titleborder@left}\textcolor{\@defaultheadingcolor}{\Large\bfseries\vars@subtitle}
     }
   }{ }
-  \par\vskip100pt
+  \par\vskip80pt
   
   {\hspace*{\titleborder@left}
 
@@ -163,8 +163,8 @@
      \@ifauthorvariable{expert}{%
        \GetTranslation{Expert} & & \vars@expert\\
      }{}% ENDIF
- 		\multicolumn{3}{l}{}\\ [2em]
- 		\multicolumn{3}{l}{\GetTranslation{version-of-date}}\\
+     \multicolumn{3}{l}{}\\ [4em]
+     \multicolumn{3}{l}{\GetTranslation{version-of-date}}
      \end{tabular}
  }
  \end{minipage}
