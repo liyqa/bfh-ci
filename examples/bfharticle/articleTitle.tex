@@ -11,12 +11,6 @@
   ,monolingual
 ]{bfharticle}				% KOMA-script report
 %---------------------------------------------------------------------------
-%\usepackage{silence}
-%\WarningFilter{latex}{You have requested package}
-%---------------------------------------------------------------------------
-%\usepackage{showframe}  %% for debug
-%---------------------------------------------------------------------------
-
 %---------------------------------------------------------------------------
 % Documents paths
 %---------------------------------------------------------------------------
@@ -27,13 +21,11 @@
 %-----------------  Base packages     --------------------------------------
 % Include Packages
 \usepackage[french,main=ngerman,english]{babel}  % https://www.namsu.de/Extra/pakete/Babel.html
-%\usepackage[lastpage,user]{zref}
 \usepackage{translations}
 \usepackage{amsmath}      % various features to facilitate writing math formulas
 \usepackage{amsthm}     % enhanced version of latex's newtheorem
 \usepackage{amsfonts}     % set of miscellaneous TeX fonts that augment the standard CM
 \usepackage{amssymb}      % mathematical special characters
-%\usepackage{listings}
 \usepackage{colortbl}
 \usepackage{etoolbox}
 \usepackage{tocvsec2}       % provides means of controlling the sectional numbering
@@ -51,7 +43,6 @@
 \usepackage{booktabs}       % package for nicer tables
 \usepackage{cite}       % use bibtex
 \usepackage{wrapfig}
-%\usepackage[export]{adjustbox}
 \usepackage[ngerman, num]{isodate}
 
 \usepackage{exscale}      % mathematical size corresponds to textsize
@@ -78,11 +69,6 @@
 %---------------------------------------------------------------------------
 \graphicspath{{pictures/}{figures/}}
 %---------------------------------------------------------------------------
-% SVG paths
-%---------------------------------------------------------------------------
-\svgsetup{inkscapepath=_build,inkscapeformat=pdf,inkscapelatex=false,inkscapearea=drawing}
-\svgpath{{fig/}{figures/}{svg/}{/usr/local/svg/}}
-
 \usepackage{variables}  % Your settings -> modify/add variables in this file
 %\title{Test}
 %---------------------------------------------------------------------------
@@ -152,35 +138,10 @@
   \cleardoublepage
   %------------ START MAIN PART----------------
   \input{content/introduction}
-  %  \newpage
-
-  \begin{bfhlolist}
-   \item lorum ipsum lorum ipsum
-   \item lorum ipsum etc.
-   \item lorum ipsum etc.
-   \item lorum ipsum etc.
-   \item lorum ipsum etc.
-   \item lorum ipsum etc.
-   \item ll
-  \end{bfhlolist}
-
-  
   \input{content/methods}
   \input{content/results}
   \input{content/expl_fragments}  %% Modify
   \input{content/discussion}
-  \newpage
-  \begin{comment}
-  \section{Debug Info : Options}
-  \noindent\KOMAScriptVersion\par\bigskip
-
-\minisec{scrlayer-scrpage.sty:}
-\KOMAoptionsOf[\url]{scrlayer-scrpage.sty}
-
-\minisec{scrlayer.sty:}
-\KOMAoptionsOf[\url]{scrlayer.sty}
-  \end{comment}
-  
   \newpage
 % 
 %------------ List of Figures ------------

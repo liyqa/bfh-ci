@@ -122,6 +122,7 @@
   \par\vskip10pt
   \titlefooter
   \par\vskip70pt
+  } % end parskip
   \end{titlepage}
 
   \cleardoublepage

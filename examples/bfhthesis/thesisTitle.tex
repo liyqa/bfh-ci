@@ -11,12 +11,6 @@
 	,monolingual
 ]{bfhthesis}              % KOMA-script report
 %---------------------------------------------------------------------------
-%\usepackage{silence}
-%\WarningFilter{latex}{You have requested package}
-%---------------------------------------------------------------------------
-%\usepackage{showframe}  %% for debug
-%---------------------------------------------------------------------------
-
 %---------------------------------------------------------------------------
 % Documents paths
 %---------------------------------------------------------------------------
@@ -27,19 +21,16 @@
 %-----------------  Base packages     --------------------------------------
 % Include Packages
 \usepackage[french,ngerman,main=english]{babel}  % https://www.namsu.de/Extra/pakete/Babel.html
-%\usepackage[lastpage,user]{zref}
 \usepackage{translations}
 \usepackage{amsmath}          % various features to facilitate writing math formulas
 \usepackage{amsthm}           % enhanced version of latex's newtheorem
 \usepackage{amsfonts}         % set of miscellaneous TeX fonts that augment the standard CM
 \usepackage{amssymb}          % mathematical special characters
-%\usepackage{listings}
 \usepackage{colortbl}
 \usepackage{etoolbox}
 \usepackage{tocvsec2}         % provides means of controlling the sectional numbering
 
 \usepackage{epstopdf}         % Converting to PDF
-\usepackage{svg}              % Converting SVGs to PDFs on-the-fly
 
 \usepackage{textcomp}         % additional symbols
 \usepackage{siunitx}
@@ -51,7 +42,6 @@
 \usepackage{booktabs}         % package for nicer tables
 \usepackage{cite}             % use bibtex
 \usepackage{wrapfig}
-%\usepackage[export]{adjustbox}
 
 \usepackage{exscale}          % mathematical size corresponds to textsize
 \usepackage{multirow}         % multirow emables combining rows in tables
@@ -77,11 +67,6 @@
 % Graphics paths
 %---------------------------------------------------------------------------
 \graphicspath{{pictures/}{figures/}}
-%---------------------------------------------------------------------------
-% SVG paths
-%---------------------------------------------------------------------------
-\svgsetup{inkscapepath=_build,inkscapeformat=pdf,inkscapelatex=false,inkscapearea=drawing}
-\svgpath{{fig/}{figures/}{svg/}{/usr/local/svg/}}
 %---------------------------------------------------------------------------
 % Blind text -> for dummy text
 %---------------------------------------------------------------------------
@@ -169,7 +154,6 @@
 
 \declarationOfAuthorship
 
- 
 %------------ List of Figures ------------
 \listoffigures
  
