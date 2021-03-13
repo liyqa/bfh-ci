@@ -172,7 +172,6 @@
 %%  \assistants{}              --- (optional) TODO
 %%  \sheetname{}               --- (optional) Exercise, Repetition, Working Sheet, semestral Exam, final Exam, etc.
 %%
-%%  \titlepicture{}            --- (optional) TODO
 %%  \bannercolor{}             --- (optional) TODO 
 %%  \titlerulercolor{}         --- (optional) TODO
 %%  \titleheadingcolor{}       --- (optional) TODO
@@ -187,7 +186,6 @@
 \DeclareAuthorVariable*{institute}
 \DeclareAuthorVariable{subtitle}
 \DeclareAuthorVariable{version}
-\DeclareAuthorVariable{titleimage}
 %%%%%%%%%%%%%%%%%%%%%%%
 %% Variable Definition Thesis Titlepage
 %%%%%%%%%%%%%%%%%%%%%%%
@@ -208,7 +206,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%
 %% Format Definitions
 %%%%%%%%%%%%%%%%%%%%%%%
-\DeclareAuthorVariable{titlepicture}
+\DeclareAuthorVariable{titleimage}
 \DeclareAuthorVariable{bannercolor}
 \DeclareAuthorVariable{titlerulercolor}
 \DeclareAuthorVariable{titleheadingcolor}
@@ -245,31 +243,6 @@
 
 %%
 %% ============================== BFH Titelpages ==============================
-%%
-% Titlepicture
-% Command draws lines in BFHGray above and below the included picture, too
-%\newcommand*{\@titlepicture}{}%
-%\newcommand{\titlepicture}[1]{\gdef\@titlepicture{%
-%  \@bfhbar{150mm}\\[-0.6mm]%
-%  \includegraphics[width=15cm,height=10cm]{#1}\\[-2.5mm]%
-%  \@bfhbar{150mm}%
-%}}%
-%% -----------------------
-%\newcommand*{\@titlepicture}{}%
-%\newcommand{\titlepicture}[1]{\gdef\@titlepicture{%
-%\ifthenelse{ \equal{#1}{} } { % no argument
-%  \@ifauthorvariable{titleimage}{ % titel image set
-%    {\makebox[\paperwidth]{\includegraphics[trim= 1 2 3 4,width=1\paperwidth,height=0.35\paperheight]{\vars@titleimage}}}
-%  } { % else
-%    {\makebox[\paperwidth]{\includegraphics[trim= 1 2 3 4,width=1\paperwidth,height=0.35\paperheight]{placeholder}}}
-%  }
-%} { % with argument
-%  {\makebox[\paperwidth]{\includegraphics[trim= 1 2 3 4,width=1\paperwidth,height=0.35\paperheight]{#1}}}
-%}
-%  \par
-%  {\vspace{-1.5em}\noindent\makebox[\paperwidth]{\bfhOrangebar{\paperwidth}}}
-%  {\vspace{-1.5em}\noindent\makebox[\paperwidth]{ \tikz \draw[rounded corners=0.5mm, color=BFHOrange,fill] (-1,0) rectangle (\paperwidth,2mm);}}
-%}}%
 %% -----------------------
 \newcommand*{\@titlesplendid}{}%
 \newcommand{\titlesplendid}{%\gdef\@titlesplendid{%
