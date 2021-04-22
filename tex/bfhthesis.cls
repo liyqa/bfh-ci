@@ -5,6 +5,8 @@
 \RequirePackage{scrlfile}
 % For if clauses
 \RequirePackage{ifthen}
+% For calculations
+\RequirePackage{calc}
 %% Option Processing START
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Process Options created for bfharticle
@@ -128,49 +130,53 @@
 
   \titlesplendid
 
+  \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
   \@ifauthorvariable{titleheadingcolor}{ % true
-    \hspace*{\titleborder@left}\textcolor{\vars@titleheadingcolor}{\Huge\bfseries\@title} 
+    \noindent\textcolor{\vars@titleheadingcolor}{\Huge\bfseries\@title}
   }{ % false
-    \hspace*{\titleborder@left}\textcolor{\@defaultheadingcolor}{\Huge\bfseries\@title} 
+    \noindent\textcolor{\@defaultheadingcolor}{\Huge\bfseries\@title}
   }
+  \end{minipage}
 
   \@ifauthorvariable{subtitle}{
     \par\medskip
+    \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
     \@ifauthorvariable{titleheadingcolor}{ % true
-      \hspace*{\titleborder@left}\textcolor{\vars@titleheadingcolor}{\Large\bfseries\vars@subtitle}
+       \noindent\textcolor{\vars@titleheadingcolor}{\Large\bfseries\vars@subtitle}
     }{ % false
-      \hspace*{\titleborder@left}\textcolor{\@defaultheadingcolor}{\Large\bfseries\vars@subtitle}
+       \noindent\textcolor{\@defaultheadingcolor}{\Large\bfseries\vars@subtitle}
     }
+    \end{minipage}
   }{ }
-  \par\vskip80pt
   
-  {\hspace*{\titleborder@left}
-
-  {\hspace*{\titleborder@left}\begin{minipage}{\textwidth}
-   \textcolor{BFHGray}{\large
-     \begin{tabular}{@{}p{0.2\textwidth}|p{0.01\textwidth}l}%
-     \@ifauthorvariable{degreeprogramme}{%
-       \GetTranslation{Degreeprogramme} & &\vars@degreeprogramme\\
-     }{}% ENDIF
- 		\GetTranslation{Author}  & & \@author \\
+  \par\vskip70pt
+  
+  \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
+  \textcolor{BFHGray}{\large
+    \begin{tabular}{@{}p{0.3\textwidth}|p{0.01\textwidth}l}%
+    \@ifauthorvariable{degreeprogramme}{%
+      \GetTranslation{Degreeprogramme} & &\vars@degreeprogramme\\
+    }{}% ENDIF
+		\GetTranslation{Author}  & & \@author \\
  		\GetTranslation{Advisor}  &  & \vars@advisor \\
-     \@ifauthorvariable{coadvisor}{%	
-       \GetTranslation{Co-advisor} & &\vars@coadvisor\\
-     }{}% ENDIF
- 		\@ifauthorvariable{projectpartner}{%
-       \GetTranslation{Project partner} & & \vars@projectpartner\\
-     }{}% ENDIF
-     \@ifauthorvariable{expert}{%
-       \GetTranslation{Expert} & & \vars@expert\\
-     }{}% ENDIF
-     \multicolumn{3}{l}{}\\ [4em]
-     \multicolumn{3}{l}{\GetTranslation{version-of-date}}
-     \end{tabular}
- }
- \end{minipage}
- }
- }
-
+    \@ifauthorvariable{coadvisor}{%	
+      \GetTranslation{Co-advisor} & &\vars@coadvisor\\
+    }{}% ENDIF
+		\@ifauthorvariable{projectpartner}{%
+      \GetTranslation{Project partner} & & \vars@projectpartner\\
+    }{}% ENDIF
+    \@ifauthorvariable{expert}{%
+      \GetTranslation{Expert} & & \vars@expert\\
+    }{}% ENDIF
+    \end{tabular}
+    }
+  \end{minipage}
+   
+  \par\vskip40pt
+  \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
+    \noindent\textcolor{BFHGray}{\large\GetTranslation{version-of-date}}
+  \end{minipage}
+ 
  \vfill
 
  \titlefooter

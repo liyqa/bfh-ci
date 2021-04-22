@@ -54,25 +54,25 @@
 \newenvironment{bfhlolist}{%
 %    \par\vskip15pt
   \begin{center}
-    \@ifauthorvariable{decoratorcolor}{ % true
-      \textcolor{\vars@decoratorcolor}{\rule{.75\pagewidth}{2pt}}
-    }{ % false
-     \textcolor{\@defaultdecoratorcolor}{\rule{.75\pagewidth}{2pt}}
-    }
     \par\vskip15pt
-    \begin{minipage}{.7\pagewidth}
+    \begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
+    \@ifauthorvariable{decoratorcolor}{ % true
+      \textcolor{\vars@decoratorcolor}{\noindent\rule{\textwidth}{2pt}}
+    }{ % false
+     \textcolor{\@defaultdecoratorcolor}{\noindent\rule{\textwidth}{2pt}}
+    }
     \begin{center}\normalsize\bfseries\GetTranslation{Learning Objectives}\end{center}
   \ifnumcomp{\nextitemizecount}{>}{3}{\begin{multicols}{2}}{}%
 \setupcountitems\begin{bfhlolist*}}%
 {\end{bfhlolist*}%
 \unskip\computecountitems\ifnumcomp{\previtemizecount}{>}{3}{\end{multicols}}{}
-    \end{minipage}
     \par\vskip15pt
     \@ifauthorvariable{decoratorcolor}{ % true
-      \textcolor{\vars@decoratorcolor}{\rule{.75\pagewidth}{2pt}}
+      \textcolor{\vars@decoratorcolor}{\noindent\rule{\textwidth}{2pt}}
     }{ % false
-     \textcolor{\@defaultdecoratorcolor}{\rule{.75\pagewidth}{2pt}}
+     \textcolor{\@defaultdecoratorcolor}{\noindent\rule{\textwidth}{2pt}}
     }
+  \end{minipage}
   \end{center}
 %  \par\vskip15pt
 
@@ -85,7 +85,7 @@
 
 \DeclareTranslationFallback{doa-heading}{Declaration of Authorship}
 \DeclareTranslation{German}{doa-heading}{Eigenständigkeitserklärung}
-\DeclareTranslation{French}{doa-heading}{D\'eclaration d'auteur}
+\DeclareTranslation{French}{doa-heading}{D\'eclaration sur l'honneur}
 
 \DeclareTranslationFallback{doa-body}{I hereby declare that I have written this thesis independently and have not used any sources or aids other than those acknowledged.\\\par
 All statements taken from other writings, either literally or in essence, have been marked as such.\\\par
@@ -95,7 +95,7 @@ I hereby agree that the present work may be reviewed in electronic form using ap
 Sämtliche Ausführungen, die anderen Schriften wörtlich oder sinngemäß entnommen wurden, habe ich als solche kenntlich gemacht.\\\par
 Hiermit stimme ich zu, dass die vorliegende Arbeit in elektronischer Form mit entsprechender Software überprüft wird.}
 
-\DeclareTranslation{French}{doa-body}{Je d\'eclare avoir r\'edig\'e cette thèse de mani\`ere ind\'ependante et n'avoir utilis\'e aucune autre source ou aide que celles qui sont mentionn\'ees.\\\par
+\DeclareTranslation{French}{doa-body}{Je d\'eclare par la pr\'esente avoir r\'edig\'e cette thèse de mani\`ere ind\'ependante et n'avoir utilis\'e aucune autre source ou aide que celles qui sont mentionn\'ees.\\\par
 Toutes les d\'eclarations tir\'ees d'autres \'ecrits, litt\'eralement ou en substance, ont \'et\'e marqu\'ees comme telles.\\\par
 J'accepte par la pr\'esente que le pr\'esent travail puisse \^etre revu sous forme \'electronique \`a l'aide de logiciels appropri\'es.}
 

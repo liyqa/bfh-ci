@@ -21,7 +21,7 @@
 \LoadDictionary{bfhtranslations}
 %% For TOC Style line before and after TOC
 \RequirePackage{tocvsec2}
-
+\RequirePackage{calc}
 %% For item, enum, desciption, etc. customisation
 \RequirePackage{enumitem}
 
@@ -292,9 +292,10 @@
 \newcommand{\titlefooter}{%\gdef\@titlefooter{%
 
   \hspace*{\titleborder@left}\begin{minipage}[b]{.35\textwidth}
-     \includegraphics[height=17mm]{\Logo}
+     \noindent\includegraphics[height=17mm]{\Logo}
   \end{minipage}
   \hspace*{\titleborder@left}\begin{minipage}[b]{.65\textwidth}
+    \noindent
     \@ifauthorvariable{decoratorcolor}{ % true 
       \textcolor{\vars@decoratorcolor}{\footnotesize\vars@department}\par\vskip-5pt
       \textcolor{\vars@decoratorcolor}{\footnotesize\vars@institute}
@@ -309,22 +310,25 @@
 \newcommand{\titlebox}[1]{%\gdef\@titlefooter{%
 
   \begin{center}
+    \begin{minipage}[c]{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
     \@ifauthorvariable{decoratorcolor}{ % true
-      \textcolor{\vars@decoratorcolor}{\rule{.75\textwidth}{2pt}}
+      \textcolor{\vars@decoratorcolor}{\noindent\rule{\textwidth}{2pt}}
     }{ % false
-     \textcolor{\@defaultdecoratorcolor}{\rule{.75\textwidth}{2pt}}
+     \textcolor{\@defaultdecoratorcolor}{\noindent\rule{\textwidth}{2pt}}
     }
-    \par\vskip15pt\par
-    \begin{minipage}[c]{.7\textwidth}{\parskip=12pt
+    \par
+    \begin{minipage}[c]{\textwidth}
+       \parskip=12pt
         #1
-    } %
     \end{minipage}
-    \par\vskip15pt\par
+    \par\vskip15pt
     \@ifauthorvariable{decoratorcolor}{ % true
-      \textcolor{\vars@decoratorcolor}{\rule{.75\textwidth}{2pt}}
+      \textcolor{\vars@decoratorcolor}{\noindent\rule{\textwidth}{2pt}}
     }{ % false
-     \textcolor{\@defaultdecoratorcolor}{\rule{.75\textwidth}{2pt}}
+     \textcolor{\@defaultdecoratorcolor}{\noindent\rule{\textwidth}{2pt}}
     }
+      
+    \end{minipage}
   \end{center}
   
 }
