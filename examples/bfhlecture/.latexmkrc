@@ -1,9 +1,12 @@
 ##
-## Adapt previewer settings
-#
-#$dvi_previewer = 'start xdvi -watchfile 1.5';
-#$ps_previewer  = 'start gv --watch';
-$pdf_previewer = 'start evince';
+## Default PDF viewer -- system dependent setting
+##    See the documentation -- https://mirror.foobar.to/CTAN/support/latexmk/latexmk.pdf
+## Windows
+#$pdf_previewer = 'start acroread %O %S';
+## OS X
+#$pdf_previewer = 'open %S';
+## GNU/Linux (Debian/Ubuntu like)
+#$pdf_previewer = 'start xdg-open';
 
 ##
 ## EPS to PDF conversion hook
@@ -29,6 +32,12 @@ sub makeglossaries {
 }
 
 ##
+## To enable shell-escape for all *latex commands  
+##   Used i.e. for svg package invoking inkscape
+##
+set_tex_cmds( '--shell-escape %O %S' );
+
+##
 ## Set default TeX file
 ##
 #@default_files = ('reportTitle.tex');
@@ -36,12 +45,9 @@ sub makeglossaries {
 ##
 ## Latexmk build properties
 ##
-$pdf_mode = 1;
+$pdf_mode = 4;
 $postscript_mode = $dvi_mode = 0;
 $bibtex_use = 1;
-$latex = 'latex  %O  --shell-escape %S';
-#$pdflatex = 'pdflatex -file-line-error -interaction=nonstopmode -shell-escape';
-$pdflatex = 'lualatex -file-line-error -shell-escape %O %S';
 
 ##
 ## Build directory

@@ -8,10 +8,10 @@
 \ProvideDictTranslation{Topic of study}{Sujet d'étude}
 \ProvideDictTranslation{Module name}{Nom du module}
 \ProvideDictTranslation{module name}{nom du module}
-\ProvideDictTranslation{author}{Author}
-\ProvideDictTranslation{Author}{Author}
-\ProvideDictTranslation{authors}{Authors}
-\ProvideDictTranslation{Authors}{Authors}
+\ProvideDictTranslation{author}{auteur}
+\ProvideDictTranslation{Author}{Auteur}
+\ProvideDictTranslation{authors}{auteurs}
+\ProvideDictTranslation{Authors}{Auteurs}
 \ProvideDictTranslation{advisor}{conseiller}
 \ProvideDictTranslation{Advisor}{Conseiller}
 \ProvideDictTranslation{advisors}{conseillers}
@@ -28,8 +28,8 @@
 \ProvideDictTranslation{Project partner}{Partenaire du projet}
 \ProvideDictTranslation{project partners}{partenaires du projet}
 \ProvideDictTranslation{Project partners}{Partenaires du projet}
-\ProvideDictTranslation{degreeprogramme}{cours d'études}
-\ProvideDictTranslation{Degreeprogramme}{Cours d'études}
+\ProvideDictTranslation{degreeprogramme}{filière d'etude}
+\ProvideDictTranslation{Degreeprogramme}{Filière d'etude}
 \ProvideDictTranslation{Date}{Date}
 \ProvideDictTranslation{date}{date}
 \ProvideDictTranslation{Bern University of Applied Sciences}{Haute \'ecole sp\'ecialis\'ee bernoise}
