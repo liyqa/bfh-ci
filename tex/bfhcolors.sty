@@ -58,6 +58,7 @@
   OrangePrimary,250,165,0;%
   GrayLogo,105,125,145;%
   OrangeLogo,250,195,0;%
+  CyanLogo,65,116,140;%
   GrayText,75,100,125;%
   Gray1,100,120,139;%
   Gray2,162,174,185;%
@@ -68,4 +69,28 @@
   Orange2Text,255,203,62;%
   OrangeGraphic,250,165,0;%
   GrayDark,60,60,60}
+ 
+\newcommand\crule[1][black]{\textcolor{#1}{\rule{2em}{1em}}}
+\newcommand\colorBox[1]{\crule[#1]\hspace{0.5em}\texttt{#1}}
+
+\newcommand\bfhcolorPalette[1]{%
+  \begin{tabular}{lll}
+    \colorBox{BFHDarkBlue} & \colorBox{BFHMediumBlue} & \colorBox{BFHLightBlue} \\
+    \colorBox{BFHDarkGreen} & \colorBox{BFHMediumGreen} & \colorBox{BFHLightGreen} \\
+    \colorBox{BFHDarkPurple} & \colorBox{BFHMediumPurple} & \colorBox{BFHLightPurple} \\
+    \colorBox{BFHDarkOcher} & \colorBox{BFHMediumOcher} & \colorBox{BFHLightOcher} \\
+    \colorBox{BFHDarkRed} & \colorBox{BFHMediumRed} & \colorBox{BFHLightRed} \\[1em]
+
+    \colorBox{BFHGrayDark} &  \colorBox{BFHGray} & \colorBox{BFHGrayPrimary} \\
+    \colorBox{BFHGrayText} &  &  \\[1em]
+
+    \colorBox{BFHOrangeGraphic} & \colorBox{BFHOrange} & \colorBox{BFHOrangePrimary} \\
+    \colorBox{BFHOrange1Text} & \colorBox{BFHOrange2Text}  \\[1em]
+
+    \colorBox{BFHGray1} &  \colorBox{BFHGray2} & \colorBox{BFHGray3} \\
+    \colorBox{BFHGray4} &  \colorBox{BFHGray5} &  \\[1em]
+
+    \colorBox{BFHCyanLogo} & \colorBox{BFHOrangeLogo} &  \colorBox{BFHGrayLogo}\\
+  \end{tabular}
+}
 
