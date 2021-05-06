@@ -276,10 +276,10 @@
   } % fi
   \@ifauthorvariable{titleheadingcolor}{ % true
    \node (rect) at(0,3) [text=\vars@titleheadingcolor, font=\Huge\bfseries, right=\titleborder@left] {\@title};
-   \@ifauthorvariable{subtitle}{\node (rect) at(0,1.85) [text=\vars@titleheadingcolor, font=\large\bfseries, right=\titleborder@left] {\vars@subtitle};}{}
+   \@ifauthorvariable{subtitle}{\node (rect) at(0,2) [text=\vars@titleheadingcolor, font=\large\bfseries, right=\titleborder@left] {\vars@subtitle};}{}
   }{ % false
    \node (rect) at(0,3) [text=\@defaultheadingcolor, font=\Huge\bfseries, right=\titleborder@left] {\@title};
-   \@ifauthorvariable{subtitle}{\node (rect) at(0,1.85) [text=\@defaultheadingcolor, font=\large\bfseries, right=\titleborder@left] {\vars@subtitle};}{}  
+   \@ifauthorvariable{subtitle}{\node (rect) at(0,2) [text=\@defaultheadingcolor, font=\large\bfseries, right=\titleborder@left] {\vars@subtitle};}{}
   }
   \@ifauthorvariable{titlerulercolor}{ % true
     \draw[rounded corners=0.5mm,color=\vars@titlerulercolor,fill] (0,-2pt) rectangle (\paperwidth,2mm);
@@ -295,7 +295,6 @@
      \noindent\includegraphics[height=17mm]{\Logo}
   \end{minipage}
   \hspace*{\titleborder@left}\begin{minipage}[b]{.65\textwidth}
-    \noindent
     \@ifauthorvariable{decoratorcolor}{ % true 
       \textcolor{\vars@decoratorcolor}{\footnotesize\vars@department}\par\vskip-5pt
       \textcolor{\vars@decoratorcolor}{\footnotesize\vars@institute}
