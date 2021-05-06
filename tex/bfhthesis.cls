@@ -139,7 +139,7 @@
   \end{minipage}
 
   \@ifauthorvariable{subtitle}{
-    \par\medskip
+    \par\bigskip
     \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
     \@ifauthorvariable{titleheadingcolor}{ % true
        \noindent\textcolor{\vars@titleheadingcolor}{\Large\bfseries\vars@subtitle}

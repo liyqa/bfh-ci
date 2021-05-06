@@ -121,11 +121,7 @@
   \@ifauthorvariable{titleabstract}{
     \titlebox{\input{\vars@titleabstract}}
   }{}
-  \par
-  \@ifauthorvariable{titleobjectives}{
-    \input{\vars@titleobjectives}
-  }{}
-  \par\vskip10pt
+  \par\vskip50pt
   \titlefooter
   \par\vskip70pt
   } % end no parskip env
