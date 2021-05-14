@@ -73,7 +73,7 @@
    \tikzstyle{terminalTitle} = [
      fill=\backgroundcolor@terminal, text=\textcolor@terminal, very thick, font=\ttfamily\normalsize\bfseries, draw=\headercolor@terminal
    ]
-   \noindent\resizebox{\textwidth}{!}{ % This line fits the box to textwidth
+   \noindent\resizebox{\linewidth}{!}{ % This line fits the box to textwidth
    \begin{tikzpicture}
    \node [terminal, rounded corners] (box){\usebox{\terminalbox}};
    \node[terminalTitle, rounded corners, right=10pt] at (box.north west) {tty: /bin/bash};
