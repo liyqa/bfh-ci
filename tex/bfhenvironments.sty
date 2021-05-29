@@ -20,6 +20,7 @@
 \providecommand{\@defaultdecoratorcolor}{BFHGrayPrimary}
 
 \DeclareAuthorVariable{decoratorcolor}
+\DeclareAuthorVariable{signatureSnippet}
 
 \newcounter{countitems}
 \newcounter{nextitemizecount}
@@ -114,9 +115,15 @@ J'accepte par la pr\'esente que le pr\'esent travail puisse \^etre revu sous for
     
     \par\vskip6em
     \@date \hfill \@author  
-    \par\vskip6em
 
-    \hfill\rule[.4\textwidth]{.5\textwidth}{1pt}     
+    \@ifauthorvariable{signatureSnippet}{ % true
+        \vars@signatureSnippet
+    }{ % false
+        \par\vskip6em
+
+        \hfill\rule[.4\textwidth]{.5\textwidth}{1pt}
+    }
+
   \end{minipage}
   \end{center}
 } % End declarationOfAuthorship
