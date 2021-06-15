@@ -66,6 +66,7 @@
 \lstnewenvironment{terminal}[1][]
   {\lstset{style=terminal,#1}\setbox\terminalbox=\vbox\bgroup\hsize=0.8\textwidth}
   {\egroup
+   \lst@NewLine
    \tikzstyle{terminal} = [
     draw=\bordercolor@terminal, text=\textcolor@terminal, fill=\backgroundcolor@terminal, very thick,
     rectangle, inner sep=2pt, inner ysep=8pt
