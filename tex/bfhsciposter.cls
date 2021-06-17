@@ -13,12 +13,7 @@
 
 \dim_new:N \g_ptxcd_rule_height_dim
 \dim_new:N \g_ptxcd_rule_arc_dim
-\tl_new:N \g_ptxcd_logo_topleft_tl 
-\tl_new:N \g_ptxcd_logo_bottomleft_tl
 
-\tl_new:N \g__ptxcd_logo_language_tl
-\tl_gset:Nn \g__ptxcd_logo_language_tl {\BFH@LogoLanguage@default}
-\tl_new:N \g__ptxcd_logo_colors_tl
 
 \bool_new:N \g__ptxcd_ruled_footer_bool
 \bool_new:N \g__ptxcd_ruled_title_bool
@@ -46,8 +41,6 @@
 	},
 	paper .initial:n = a1,
 	fontsize .tl_gset:N = \g_ptxcd_fontsize_tl,
-	logofile .tl_gset:N = \g_ptxcd_logofile_tl,
-	logofile .initial:n = default,
 	title .choice:,
 	title / default .meta:n = {title=large},
 	title / large .code:n = \bool_gset_false:N \g_ptxcd_smalltitle_bool,
@@ -58,16 +51,10 @@
 	department .choice:,
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
 	department .initial:n = default,
-	logo-language .choices:nn =
-		{ de, fr, en, de_fr, de_fr_en}
-		{
-			\tl_gset_eq:NN \g__ptxcd_logo_language_tl \l_keys_choice_tl
-		},
-	logo-colors .choices:nn =
-		{negative,positive}
-		{
-			\tl_gset_eq:NN \g__ptxcd_logo_colors_tl \l_keys_choice_tl
-		},
+	logo-language .code:n = \PassOptionsToPackage{language=#1}{bfhlogo},
+	logo-colors .code:n = \PassOptionsToPackage{colors=#1}{bfhlogo},
+	logo-variant .code:n = \PassOptionsToPackage{variant=#1}{bfhlogo},
+	logo-file .code:n = \PassOptionsToPackage{file=#1}{bfhlogo},
 	coated .code:n = \bool_gset:Nn \g__ptxcd_color_coated_bool {#1}\PassOptionsToPackage{coated=#1}{bfhcolors},
 	title-style .choice:,
 	title-style / ruled .code:n = \bool_gset_true:N \g__ptxcd_ruled_title_bool,
@@ -114,18 +101,6 @@
 }
 
 
-
-\tl_if_eq:NnT \g_ptxcd_logofile_tl {default} {
-	\tl_set:Nn \g_ptxcd_logofile_tl {
-		BFH_Logo_C_\g__ptxcd_logo_language_tl
-		_100_4C
-		\bool_if:NTF \g__ptxcd_color_coated_bool  {C} {U}
-	}
-%	BFH_Logo_C_de_100_RGB
-%	\g__ptxcd_logo_colors_tl
-%	BFH_Logo_A_de_100_RGB_neg
-}
-
 \ExplSyntaxOff
 \PassOptionsToPackage{DIV=10}{typearea}
 \LoadClass[parskip=half-]{scrartcl}
@@ -134,13 +109,12 @@
 \PassOptionsToPackage{cmyk}{xcolor}
 
 \RequirePackage{bfhfonts}
+\PassOptionsToPackage{variant=B}{bfhlogo}
+\RequirePackage{bfhlogo}
 \RequirePackage{tikz}
 \usetikzlibrary{calc}
 
-%Logo selection
-\providecaptionname{french}{\BFH@LogoLanguage@default}{fr}
-\providecaptionname{german,ngerman,nswissgerman,swissgerman}{\BFH@LogoLanguage@default}{de}
-\providecaptionname{english, USenglish, american, UKenglish, british}{\BFH@LogoLanguage@default}{en}
+
 
 
 \RequirePackage{tcolorbox}
@@ -340,7 +314,7 @@
 		};
 	}
 	\node[anchor=south~ west, inner~ sep=\z@] (footerlogo) at (bottomleft) {
-		\includegraphics[height=\g_ptxcd_footheight_dim]{\g_ptxcd_logofile_tl}
+		\resizebox{!}{\g_ptxcd_footheight_dim}{\box_use:N  \l_ptxcd_logo_box}
 	};
 	\bool_if:NTF \g__ptxcd_ruled_footer_bool {
 		\fill[footerrulecolor](footerlogo.north~west)++(-\g_ptxcd_margin_dim,.25\g_ptxcd_footheight_dim) rectangle++(\paperwidth,.7\g_ptxcd_rule_height_dim);
