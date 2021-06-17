@@ -2,18 +2,22 @@
 \ProvidesExplPackage{bfhcolors}{2021/06/14}{2.0}{color setup for bfh-ci, CI of Bern Universitry of Applied Sciences}
 
 \RequirePackage{l3keys2e}
+\tl_new:N \g__ptxcd_colormode_tl
 \keys_define:nn {ptxcd/colors} {
 	colormode .choice:,
 	colormode / 4CU .code:n = {
 		\keys_set:nn {ptxcd/colors} {coated=false}
 		\PassOptionsToPackage{cmyk}{xcolor}
+		\tl_gset:Nn \g__ptxcd_colormode_tl {4CU}
 	},
 	colormode / 4CC .code:n = {
 		\keys_set:nn {ptxcd/colors} {coated=true}
 		\PassOptionsToPackage{cmyk}{xcolor}
+		\tl_gset:Nn \g__ptxcd_colormode_tl {4CC}
 	},
 	colormode / RGB .code:n = {
 		\PassOptionsToPackage{rgb}{xcolor}
+		\tl_gset:Nn \g__ptxcd_colormode_tl {RGB}
 	},
 	RGB .meta:n = {colormode=RGB},
 	rgb .meta:n = {colormode=RGB},
