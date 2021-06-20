@@ -121,6 +121,8 @@
 \tcbuselibrary{poster}
 
 \RequirePackage[margin=0pt]{geometry}
+\RequirePackage{xparse}% will be only necessary for old debian installations
+
 \ExplSyntaxOn
 
 
