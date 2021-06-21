@@ -150,6 +150,8 @@
 \setkomafont{section}{\large}
 \setkomafont{subsection}{\normalsize}
 
+\setkomafont{pagefoot}{\color{BFH-Gray}\small}
+
 % end of font adjustments
 
 \RequirePackage{bfhcolors}
@@ -326,15 +328,16 @@
 		\resizebox{!}{\g_ptxcd_footheight_dim}{\box_use:N  \l_ptxcd_logo_box}
 	};
 
-	\node[anchor=south~ west, inner~ xsep=\c_ptxcd_rulesep_dim,inner~ysep=0pt] (infofooter) at (footerlogo.south~east) {
-	\parbox{\dim_eval:n {\contentwidth
+	\node[anchor=base~ west, inner~ xsep=\c_ptxcd_rulesep_dim,inner~ysep=0pt] (infofooter) at (footerlogo.south~east) {
+	\parbox[b]{\dim_eval:n {\contentwidth
 			-\box_wd:N \g_ptxcd_footergraphics_box
 			-\fp_eval:n {\g_ptxcd_footheight_dim/\box_ht:N \l_ptxcd_logo_box}\box_wd:N \l_ptxcd_logo_box
 			-\c_ptxcd_rulesep_dim
 			\tl_if_empty:NF \g_ptxcd_poster_qrcode_tl {-\g_ptxcd_footheight_dim-\c_ptxcd_rulesep_dim}
 	}}{
 		\raggedfooter
-		\small\g_ptxcd_poster_foot_tl
+		\usekomafont{pagefoot}
+		\g_ptxcd_poster_foot_tl
 		\par\medskip
 		\let\footnotetext\ptxcd_title@footnote
 		\g_ptxcd_thanks_tl}
