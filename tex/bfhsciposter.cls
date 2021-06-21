@@ -109,8 +109,14 @@
 \PassOptionsToPackage{cmyk}{xcolor}
 
 \RequirePackage{bfhfonts}
-\PassOptionsToPackage{variant=B}{bfhlogo}
-\RequirePackage{bfhlogo}
+
+\IfFileExists{bfhlogo.sty}{
+	\PassOptionsToPackage{variant=B}{bfhlogo}
+	\RequirePackage{bfhlogo}
+}{
+	%TODO warning
+	\box_new:N \l_ptxcd_logo_box
+}
 \RequirePackage{tikz}
 \usetikzlibrary{calc}
 
