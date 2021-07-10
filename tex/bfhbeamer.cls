@@ -26,3 +26,5 @@
 \LoadClass[aspectratio=169,xcolor={table,hyperref}]{beamer}
 
 \usetheme{BFH}
+
+\endinput

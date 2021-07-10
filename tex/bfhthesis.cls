@@ -54,12 +54,12 @@
 %% Secondary Color for Graphics, Tables etc.
 %% Naming: BFH*Color*light|middle|dark, e.g. BFHGreenDark, BFHBlueLight, etc.
 %% Possible Color Values: Green, Blue, Purple, Ocher  -- see bfhcolors.sty
-\providecommand{\seccolor}{BFHLightGreen}  % -- default value
+\providecommand{\seccolor}{BFH-LightGreen}  % -- default value
 %\providecommand{\declarationOfAuthorship}{\@declarationOfAuthorship} 
 %%
 %% Set proper default heading color
 %%
-\renewcommand{\@defaultheadingcolor}{BFHGrayPrimary}
+\renewcommand{\@defaultheadingcolor}{BFH-GrayPrimary}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Begin class style definitions
@@ -152,7 +152,7 @@
   \par\vskip70pt
   
   \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
-  \textcolor{BFHGray}{\large
+  \textcolor{BFH-Gray}{\large
     \begin{tabular}{@{}p{0.3\textwidth}|p{0.01\textwidth}l}%
     \@ifauthorvariable{degreeprogramme}{%
       \GetTranslation{Degreeprogramme} & &\vars@degreeprogramme\\
@@ -174,7 +174,7 @@
    
   \par\vskip40pt
   \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
-    \noindent\textcolor{BFHGray}{\large\GetTranslation{version-of-date}}
+    \noindent\textcolor{BFH-Gray}{\large\GetTranslation{version-of-date}}
   \end{minipage}
  
  \vfill

@@ -19,7 +19,7 @@
 \usetikzlibrary{mindmap}
 
 \useoutertheme[height=0pt,width=20mm,right]{sidebar}
-\usecolortheme{bfh}
+\usecolortheme{BFH}
 
 \useinnertheme{default}
 
@@ -41,21 +41,21 @@
 
 \newcommand{\topline}{%
   \tikz[remember picture,overlay] {%
-    \draw[BFHOrange,line width=3pt]([yshift=-46pt]current page.north west)
+    \draw[BFH-Orange,line width=3pt]([yshift=-46pt]current page.north west)
              -- ([yshift=-46pt,xshift=\paperwidth-20mm]current page.north west);}}
 \newcommand{\bottomline}{%
   \tikz[remember picture,overlay] {%
-    \draw[BFHOrange,line width=3pt]([yshift=-190pt]current page.north west)
+    \draw[BFH-Orange,line width=3pt]([yshift=-190pt]current page.north west)
              -- ([yshift=-190pt,xshift=\paperwidth-20mm]current page.north west);}}
 
 
 \newcommand{\sectiontopline}{%
   \tikz[remember picture,overlay] {%
-    \draw[BFHGray,line width=3pt]([yshift=-46pt]current page.north west)
+    \draw[BFH-Gray,line width=3pt]([yshift=-46pt]current page.north west)
              -- ([yshift=-46pt,xshift=\paperwidth-20.25mm]current page.north west);}}
 \newcommand{\sectionbottomline}{%
   \tikz[remember picture,overlay] {%
-    \draw[BFHGray,line width=3pt]([yshift=-190pt]current page.north west)
+    \draw[BFH-Gray,line width=3pt]([yshift=-190pt]current page.north west)
              -- ([yshift=-190pt,xshift=\paperwidth-20.25mm]current page.north west);}}
 
 
@@ -72,9 +72,9 @@
 %% \itemsep 0.5ex} % spacing between
 %% \makeatother
 
-\setbeamertemplate{section in toc}{{\normalsize\color{BFHOrange}$\blacktriangleright$}~\inserttocsection}
-%\setbeamertemplate{subsection in toc}{\hskip5pt{\small\color{BFHOrangePrimary}$\blacktriangleright$}~~\inserttocsubsection\\}
-\setbeamertemplate{itemize items}{{\footnotesize\color{BFHOrange}$\blacktriangleright$}~}
+\setbeamertemplate{section in toc}{{\normalsize\color{BFH-Orange}$\blacktriangleright$}~\inserttocsection}
+%\setbeamertemplate{subsection in toc}{\hskip5pt{\small\color{BFH-OrangePrimary}$\blacktriangleright$}~~\inserttocsubsection\\}
+\setbeamertemplate{itemize items}{{\footnotesize\color{BFH-Orange}$\blacktriangleright$}~}
 %\setbeamertemplate{enumerate items}[default]
 
 \setbeamertemplate{blocks}[rounded]
@@ -155,13 +155,13 @@
   \topline
   \ifdefined\beamerTitlepageMode
     %% mode handout
-    \put(-14.2,-150){\tikz[remember picture,overlay]\fill[BFHGray]
+    \put(-14.2,-150){\tikz[remember picture,overlay]\fill[BFH-Gray]
                       (0mm,50mm)rectangle(\paperwidth-20mm,0mm);
                   }
     \vskip-12.5em
   \else
     %% mode slide
-    \put(-14.3,-153.5){\tikz[remember picture,overlay]\fill[BFHGray]
+    \put(-14.3,-153.5){\tikz[remember picture,overlay]\fill[BFH-Gray]
                       (0mm,50mm)rectangle(\paperwidth-20mm,0mm);
                   }
     \vskip-13em
@@ -191,13 +191,13 @@
   \sectiontopline
   \ifdefined\beamerTitlepageMode
     %% mode handout
-    \put(-14.2,-178.5){\tikz[remember picture,overlay]\fill[BFHOrange]
+    \put(-14.2,-178.5){\tikz[remember picture,overlay]\fill[BFH-Orange]
                       (0mm,50mm)rectangle(\paperwidth-20mm,0mm);
                   }
     \vskip-12.5em
   \else
     %% mode slide
-    \put(-14.3,-179.5){\tikz[remember picture,overlay]\fill[BFHOrange]
+    \put(-14.3,-179.5){\tikz[remember picture,overlay]\fill[BFH-Orange]
                       (0mm,50mm)rectangle(\paperwidth-20mm,0mm);
                   }
     \vskip-13em
@@ -220,8 +220,8 @@
 %%     \raggedright
 %%     \sffamily
 %%     \vskip8pt
-%%     {\fontsize{36pt}{36pt}\selectfont \color{BFHOrange}  Lecture \insertshortlecture \par\vskip10pt}
-%%     {\fontsize{24pt}{28pt}\selectfont \color{BFHGrayPrimary} \insertsubject\par\vskip4pt}
+%%     {\fontsize{36pt}{36pt}\selectfont \color{BFH-Orange}  Lecture \insertshortlecture \par\vskip10pt}
+%%     {\fontsize{24pt}{28pt}\selectfont \color{BFH-GrayPrimary} \insertsubject\par\vskip4pt}
 %%     {\Large\selectfont \color{black} \insertsubtitle\par}
 %%     \vskip10pt
 
@@ -239,6 +239,6 @@
 
 \let\origstartsection=\@startsection
 \def\@startsection#1#2#3#4#5#6{%
-  \origstartsection{#1}{#2}{#3}{#4}{#5}{#6\normalfont\sffamily\color{BFHGrayPrimary}\selectfont}}
+  \origstartsection{#1}{#2}{#3}{#4}{#5}{#6\normalfont\sffamily\color{BFH-GrayPrimary}\selectfont}}
 
 \makeatother

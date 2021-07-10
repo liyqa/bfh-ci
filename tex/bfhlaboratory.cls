@@ -57,7 +57,7 @@
 %% Secondary Color for Graphics, Tables etc.
 %% Naming: BFH*Color*light|middle|dark, e.g. BFHGreenDark, BFHBlueLight, etc.
 %% Possible Color Values: Green, Blue, Purple, Ocher  -- see bfhcolors.sty
-\providecommand{\seccolor}{BFHLightGreen}  % -- default value
+\providecommand{\seccolor}{BFH-LightGreen}  % -- default value
 %%
 %% Display abstract on title page if variable "\titleabstract{}" is set.
 %%
@@ -105,16 +105,16 @@
   \titlebanner
   \par\vskip50pt
 
-  {\hspace*{\titleborder@left}\textcolor{BFHGray}{\large\@author}\par\vspace*{.5em}}
-  {\hspace*{\titleborder@left}\textcolor{BFHGray}{\large \GetTranslation{version-of-date}}\par\vspace*{.5em}}
+  {\hspace*{\titleborder@left}\textcolor{BFH-Gray}{\large\@author}\par\vspace*{.5em}}
+  {\hspace*{\titleborder@left}\textcolor{BFH-Gray}{\large \GetTranslation{version-of-date}}\par\vspace*{.5em}}
   \@ifauthorvariable{advisor}{%
      \par\vspace*{2em}
-     \hspace*{\titleborder@left}\textcolor{BFHGray}{\large\GetTranslation{Advisor}~:~\vars@advisor}
+     \hspace*{\titleborder@left}\textcolor{BFH-Gray}{\large\GetTranslation{Advisor}~:~\vars@advisor}
      \par\vspace*{-1.5em}
   }{}
   \@ifauthorvariable{modulename}{%
       \par\vspace*{2em}
-     \hspace*{\titleborder@left}\textcolor{BFHGray}{\large\GetTranslation{Module name}~:~\vars@modulename}
+     \hspace*{\titleborder@left}\textcolor{BFH-Gray}{\large\GetTranslation{Module name}~:~\vars@modulename}
   }{}\par
   \vfill
 
