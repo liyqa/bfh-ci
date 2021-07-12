@@ -49,10 +49,25 @@
 	department .choice:,
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
 	department .initial:n = default,
-	logo-language .code:n = \PassOptionsToPackage{language=#1}{bfhlogo},
-	logo-colors .code:n = \PassOptionsToPackage{colors=#1}{bfhlogo},
-	logo-variant .code:n = \PassOptionsToPackage{variant=#1}{bfhlogo},
-	logo-file .code:n = \PassOptionsToPackage{file=#1}{bfhlogo},
+	logo-language .tl_gset:N = \g__ptxcd_logo_language_tl,
+	invert-colors .meta:n = {invert-logo-colors,invert-title-colors,invert-footer-colors},
+	invert-logo-colors .bool_gset:N = \g__ptxcd_invert_logo_colors_bool,
+	invert-title-colors .bool_gset:N = \g__ptxcd_invert_title_colors_bool,
+	invert-footer-colors .bool_gset:N = \g__ptxcd_invert_footer_colors_bool,
+	logo-variant .tl_gset:N = \g__ptxcd_logo_variant_tl,
+	logo-file .tl_gset:N = \g__ptxcd_logo_file_tl,
+	logo .choice:,
+	logo / head .code:n = {
+		\bool_gset_true:N \g__ptxcd_LogoInHead_bool
+		\keys_set:nn {ptxcd/poster} {logo-variant=C}
+	},
+	logo / foot .code:n = {
+		\bool_gset_false:N \g__ptxcd_LogoInHead_bool
+		\keys_set:nn {ptxcd/poster} {logo-variant=B}
+	},
+	logo / top .meta:n = {logo=head},
+	logo / bottom  .meta:n = {logo=foot},
+	logo .initial:n = foot,
 	coated .code:n = \bool_gset:Nn \g__ptxcd_color_coated_bool {#1}\PassOptionsToPackage{coated=#1}{bfhcolors},
 	title-style .choice:,
 	title-style / ruled .code:n = \bool_gset_true:N \g__ptxcd_ruled_title_bool,
@@ -110,7 +125,6 @@
 \RequirePackage{bfhfonts}
 
 \IfFileExists{bfhlogo.sty}{
-	\PassOptionsToPackage{variant=B}{bfhlogo}
 	\RequirePackage{bfhlogo}
 }{
 	%TODO warning
@@ -148,7 +162,7 @@
 \setkomafont{section}{\large}
 \setkomafont{subsection}{\normalsize}
 
-\setkomafont{pagefoot}{\color{BFH-Gray}\small}
+\setkomafont{pagefoot}{\small}
 
 % end of font adjustments
 
@@ -321,15 +335,22 @@
 		\node[anchor=south~east, inner~sep=\z@] at (lastpos) {
 			\box_use:N \g_ptxcd_footergraphics_box
 		};
+	}		
+	\bool_if:NTF \g__ptxcd_LogoInHead_bool {
+		\node[inner~sep=\z@,anchor=south~west] (footerlogo) at (bottomleft) {\rule{0pt}{\g_ptxcd_footheight_dim}};
+	}{
+		\box_resize_to_ht_plus_dp:Nn \l_ptxcd_logo_box {\g_ptxcd_footheight_dim}
+		\node[anchor=south~ west, inner~ sep=\z@] (footerlogo) at (bottomleft) {
+			\box_use:N  \l_ptxcd_logo_box
+		};
 	}
-	\node[anchor=south~ west, inner~ sep=\z@] (footerlogo) at (bottomleft) {
-		\resizebox{!}{\g_ptxcd_footheight_dim}{\box_use:N  \l_ptxcd_logo_box}
-	};
-	\node[anchor=base~ west, inner~ xsep=\footerhsep,inner~ysep=0pt] (infofooter) at (footerlogo.south~east) {
+	\node[anchor=base~ west,inner~sep=0pt] (infofooter) at (footerlogo.south~east) {
 	\parbox[b]{\dim_eval:n {\contentwidth
 			-\box_wd:N \g_ptxcd_footergraphics_box
-			-\fp_eval:n {\g_ptxcd_footheight_dim/\box_ht:N \l_ptxcd_logo_box}\box_wd:N \l_ptxcd_logo_box
-			-\footerhsep
+			\bool_if:NF \g__ptxcd_LogoInHead_bool {
+				-\box_wd:N \l_ptxcd_logo_box
+				-\footerhsep
+			}
 			\tl_if_empty:NF \g_ptxcd_poster_qrcode_tl {-\g_ptxcd_footheight_dim-\footerhsep}
 	}}{
 		\raggedfooter
@@ -352,15 +373,36 @@
 \colorlet{backgroundcolor}{white}
 \colorlet{framecolor}{BFH-Orange}
 % Title Colors
-\colorlet{titlefgcolor}{BFH-Orange}
+\bool_if:NTF \g__ptxcd_invert_title_colors_bool
+	{
+		\colorlet{titlefgcolor}{BFH-Gray}
+		\colorlet{titlerulecolor}{BFH-Orange}
+	} {
+		\colorlet{titlefgcolor}{BFH-Orange}
+		\colorlet{titlerulecolor}{BFH-Gray}
+	}
 
-\bool_if:NTF \g__ptxcd_ruled_footer_bool {
-	\colorlet{footerrulecolor}{BFH-Gray}
+%Footer colors
+\bool_if:NTF \g__ptxcd_invert_footer_colors_bool
+{
+	\addtokomafont{pagefoot}{\color{BFH-Orange}\leavevmode}
+	\bool_if:NTF \g__ptxcd_ruled_footer_bool {
+		\colorlet{footerrulecolor}{BFH-Orange}
+	}{
+		\colorlet{footerrulecolor}{BFH-Gray}
+	}
 }{
-	\colorlet{footerrulecolor}{BFH-Orange}
+	\addtokomafont{pagefoot}{\color{BFH-Gray}\leavevmode}
+	\bool_if:NTF \g__ptxcd_ruled_footer_bool {
+		\colorlet{footerrulecolor}{BFH-Gray}
+	}{
+		\colorlet{footerrulecolor}{BFH-Orange}
+	}
 }
 
-\colorlet{titlerulecolor}{BFH-Gray}
+
+
+
 
 % Block Colors
 \colorlet{blocktitlefgcolor}{BFH-Gray}
@@ -376,23 +418,33 @@
 \dim_new:N \g_ptxcd_titleblock_dim
 \dim_new:N \g_ptxcd_titleindent_dim
 \dim_new:N \g__ptxcd_titlegraphic_sep_dim
-\dim_gset:Nn \g__ptxcd_titlegraphic_sep_dim {5mm}
+\dim_gset:Nn \g__ptxcd_titlegraphic_sep_dim {1cm}
 
 \cs_new:Nn \__ptxcd_inst:n {\textsuperscript{#1}}
 
 \cs_new:Nn \ptxcd_poster_setup_title_box: {
-	\tl_if_empty:NF \@titlegraphic {
 		\hbox_gset:Nn \g_ptxcd_titlegraphic_box {
 			\@titlegraphic
 		}
-	}
-	\hbox_gset:Nn \g_ptxcd_title_box {
+	\hbox_gset_to_wd:Nnn \g_ptxcd_title_box {\contentwidth} {
 		\usekomafont{disposition}\usekomafont{title}
-		\dim_set:Nn \l_tmpb_dim {\dim_compare:nTF {\box_wd:N \g_ptxcd_titlegraphic_box = 0pt} {0pt} {\box_wd:N \g_ptxcd_titlegraphic_box - \g__ptxcd_titlegraphic_sep_dim}}
+		\bool_if:NTF \g__ptxcd_LogoInHead_bool {
+				\box_resize_to_ht_plus_dp:Nn \l_ptxcd_logo_box {\g_ptxcd_footheight_dim}
+				\dim_set:Nn \l_tmpb_dim {\dim_max:nn {\box_wd:N \g_ptxcd_titlegraphic_box} {\box_wd:N \l_ptxcd_logo_box} - \g__ptxcd_titlegraphic_sep_dim}
+			}
+			{
+				\dim_set:Nn \l_tmpb_dim {\dim_compare:nTF {\box_wd:N \g_ptxcd_titlegraphic_box = 0pt} {0pt} {\box_wd:N \g_ptxcd_titlegraphic_box - \g__ptxcd_titlegraphic_sep_dim}}
+			}
 		\dim_set:Nn \l_tmpa_dim {\cs_if_eq:NNTF \centering \raggedtitle {-2} {-1} \l_tmpb_dim +
 		\contentwidth}
-		\box_if_empty:NF \g_ptxcd_titlegraphic_box {\raisebox{\dim_eval:n {-\height+\ht\strutbox}} {\box_use:N \g_ptxcd_titlegraphic_box} \hspace{\g__ptxcd_titlegraphic_sep_dim}}
+		\box_if_empty:NF \g_ptxcd_titlegraphic_box {
+			\bool_if:NTF \g__ptxcd_LogoInHead_bool
+				{\raisebox{-\height} {\box_use:N \l_ptxcd_logo_box}}
+				{\raisebox{-\height} {\box_use:N \g_ptxcd_titlegraphic_box}}
+			\hspace{\g__ptxcd_titlegraphic_sep_dim}
+		}
 		\parbox[t]{\l_tmpa_dim}{
+			\vskip0pt
 			\raggedtitle
 			\leavevmode\@title \par
 			\normalfont\normalsize\normalcolor
@@ -402,6 +454,12 @@
 			{\usekomafont{author}\@author\\}
 			\tl_gset:No \g_ptxcd_thanks_tl {\@thanks}
 			\@institute
+		}
+		\hspace{\g__ptxcd_titlegraphic_sep_dim}
+		\hfill
+		\bool_if:NT \g__ptxcd_LogoInHead_bool {
+			\hfill
+			\raisebox{-\height} {\box_use:N \g_ptxcd_titlegraphic_box}
 		}
 	}
 }
