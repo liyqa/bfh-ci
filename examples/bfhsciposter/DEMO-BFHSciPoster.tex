@@ -7,7 +7,9 @@
 %	boxstyle=colored % Boxen mit farbigen Hintergrund
 %	boxstyle=default % Voreinstellung, keine sichtbare Box, farbiger Titel
 %	logofile=example-image, %Falls die Logo Dateien nicht vorliegen
-	style=ruled % Stil für Header/Footer einzeln wählbar über title-style/footer-style, default ist plain
+%	style=ruled, % Stil für Header/Footer einzeln wählbar über title-style/footer-style, default ist plain
+	logo=head,% Logo im Titelblock anstatt der Fusszeile
+%	invert-colors % Orange/Blau im title,footer,logo getauscht. einzeln anwählbar über invert-title-colors,invert-footer-colors,invert-logo-colors
 	]{bfhsciposter}
 
 %Sprache
@@ -76,6 +78,8 @@
 	\macro{footergraphics} ist für die Übergabe von Logos gedacht und \macro{footerqrcode} übernimmt einen URL die anschliessend in der rechten unteren Ecke als QRCode platziert wird.
 
 	Die Fusszeile selbst erhält die Daten aus \macro{thanks}, kann jedoch ergänzt werden. Sie hat die Breite des Satzspiegels abzüglich der Logos/QRcode.
+
+	Der Abstand zwischen Logo und den Inhalten des Fußes, sowie zu den Logos und dem QRcode im Fuß wird über die Länge \macro{footerhsep} gesteuert. Änderung ist über \macro{setlength} möglich.
 \end{posterboxenv}
 
 % Platzierung der Boxen
