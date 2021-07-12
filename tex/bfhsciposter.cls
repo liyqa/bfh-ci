@@ -107,7 +107,7 @@
 \LoadClass[parskip=half-]{scrartcl}
 
 % add switch?
-\PassOptionsToPackage{cmyk}{xcolor}
+\PassOptionsToPackage{colormode=4CU}{bfhcolors}
 
 \RequirePackage{bfhfonts}
 
@@ -327,13 +327,12 @@
 	\node[anchor=south~ west, inner~ sep=\z@] (footerlogo) at (bottomleft) {
 		\resizebox{!}{\g_ptxcd_footheight_dim}{\box_use:N  \l_ptxcd_logo_box}
 	};
-
-	\node[anchor=base~ west, inner~ xsep=\c_ptxcd_rulesep_dim,inner~ysep=0pt] (infofooter) at (footerlogo.south~east) {
+	\node[anchor=base~ west, inner~ xsep=\footerhsep,inner~ysep=0pt] (infofooter) at (footerlogo.south~east) {
 	\parbox[b]{\dim_eval:n {\contentwidth
 			-\box_wd:N \g_ptxcd_footergraphics_box
 			-\fp_eval:n {\g_ptxcd_footheight_dim/\box_ht:N \l_ptxcd_logo_box}\box_wd:N \l_ptxcd_logo_box
-			-\c_ptxcd_rulesep_dim
-			\tl_if_empty:NF \g_ptxcd_poster_qrcode_tl {-\g_ptxcd_footheight_dim-\c_ptxcd_rulesep_dim}
+			-\footerhsep
+			\tl_if_empty:NF \g_ptxcd_poster_qrcode_tl {-\g_ptxcd_footheight_dim-\footerhsep}
 	}}{
 		\raggedfooter
 		\usekomafont{pagefoot}
@@ -413,8 +412,13 @@
 %%%%%%%%%%%%%%%%%%%%%%
 %Declare TCBstyles for bfhsciposter
 
-\dim_const:Nn \c_ptxcd_smallrule_dim {5pt}
-\dim_const:Nn \c_ptxcd_rulesep_dim {1ex}
+\AtBeginDocument{
+	\dim_const:Nn \c_ptxcd_smallrule_dim {5pt}
+	\dim_const:Nn \c_ptxcd_rulesep_dim {1ex}
+	\setlength{\footerhsep}{1.5cm}
+
+}
+\newlength\footerhsep
 
 \tcbset {
 	BFH-plain/.style =
