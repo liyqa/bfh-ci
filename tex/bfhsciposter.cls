@@ -46,8 +46,6 @@
 	title / large .code:n = \bool_gset_false:N \g_ptxcd_smalltitle_bool,
 	title / small  .code:n = \bool_gset_true:N \g_ptxcd_smalltitle_bool,
 	title .initial:n = default,
-	colorback .bool_gset:N = \g_ptxcd_colorback_bool,
-	colorback .initial:n = true,
 	department .choice:,
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
 	department .initial:n = default,
