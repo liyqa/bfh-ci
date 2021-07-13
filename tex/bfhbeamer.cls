@@ -16,6 +16,14 @@
 
 \PassOptionsToClass{aspectratio=169}{beamer}
 
+\DeclareOption{tabletNotes}{\PassOptionsToClass{handout}{beamer}}
+\DeclareOption{paperNotes}{\PassOptionsToClass{handout}{beamer}
+	\AtEndOfClass{
+		\pgfpagesuselayout{3 on 1 with diamonds}[a4paper,border shrink=5mm]
+	}% End ``AfterClass''
+}
+
+
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
 \ProcessKeysOptions{ptxcd/beamer}
 \ProcessOptions\relax
