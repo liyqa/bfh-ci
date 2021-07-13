@@ -21,6 +21,10 @@
 \setbeamercolor{palette sidebar primary}{fg=BFH-OrangePrimary}
 
 
+\setbeamercolor{BFH-Gray}{bg=BFH-GrayPrimary,fg=BFH-OrangePrimary}
+\setbeamercolor{BFH-Orange}{bg=BFH-OrangePrimary,fg=BFH-GrayPrimary}
+
+\setbeamercolor{BFH}{parent=BFH-Gray}
 
 %\setbeamercolor{title in sidebar}{fg=white}
 \setbeamercolor{section in sidebar shaded}{fg=BFH-GrayPrimary}
@@ -38,8 +42,15 @@
 
 
 %% \setbeamercolor{titlePageColor}{bg=BFH-Gray}
-\setbeamercolor{title page}{bg=BFH-Gray,fg=white}
-\setbeamercolor{title rule}{bg=BFH-Orange}
+\setbeamercolor{title page}{use=BFH,bg=BFH.bg,fg=white}
+\setbeamercolor{title page.invert}{use=BFH,bg=BFH.fg,fg=white}
+\setbeamercolor{title rule}{use=BFH,bg=BFH.fg}
+\setbeamercolor{title rule.invert}{use=BFH,bg=BFH.bg}
+
+\setbeamercolor{titlelike}{fg=white}
+
+%\setbeamercolor{titlelike}{parent=structure}
+%\setbeamercolor{title}{parent=titlelike}
 
 \setbeamercolor{section page}{bg=BFH-Gray,fg=white}
 \setbeamercolor{section rule}{bg=BFH-Orange}

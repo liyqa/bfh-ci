@@ -1,0 +1,54 @@
+
+\RequirePackage{l3keys2e}
+
+\ExplSyntaxOn
+
+\bool_new:N \g__ptxcd_footline_title_bool
+\bool_new:N \g__ptxcd_footline_author_bool
+
+\keys_define:nn {ptxcd/beamer/outer} {
+	footline .multichoice:,
+	footline / author .code:n = \bool_gset:Nn
+	 \g__ptxcd_footline_author_bool {#1},
+	footline / author .default:n = true,
+	footline / title .code:n = \bool_gset:Nn \g__ptxcd_footline_title_bool {#1},
+	footline / title .default:n = true,
+}
+\ProcessKeysOptions{ptxcd/beamer/outer}
+\ExplSyntaxOff
+
+
+\defbeamertemplate*{footline}{BFH}
+{\begin{beamercolorbox}[wd=\paperwidth,sep=.025\paperwidth]{footline}
+\usebeamerfont{footline}%
+\ifbeamertemplateempty{author in head/foot}{}{
+	\usebeamertemplate{author in head/foot}
+	\hfill
+}%
+Berner~Fachhochschule | Haute~école~spécialisée~bernoise | Bern~University~of~Applied~Sciences
+\hfill\usebeamertemplate{page number in head/foot}
+\end{beamercolorbox}}
+
+
+
+%base on default frametitle, see beameroutherthemedefault.sty
+\defbeamertemplate*{frametitle}{BFH}[1][left]
+{%
+	\ifbeamercolorempty[bg]{frametitle}{}{\nointerlineskip}%
+	\@tempdima=\textwidth%
+	\begin{beamercolorbox}[sep=\z@,#1,wd=\the\@tempdima]{frametitle}
+		\usebeamerfont{frametitle}%
+		\if@tempswa\else\csname beamer@fte#1\endcsname\fi%
+		\strut\insertframetitle\strut\par%
+		{%
+			\ifx\insertframesubtitle\@empty%
+			\else%
+			{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\strut\insertframesubtitle\strut\par}%
+			\fi
+		}%
+		\vskip-1ex%
+		\if@tempswa\else\vskip-.3cm\fi% set inside beamercolorbox... evil here...
+	\end{beamercolorbox}%
+}
+
+\endinput
