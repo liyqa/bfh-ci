@@ -72,7 +72,7 @@
 {
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
-	\begin{beamercolorbox}[ht=.65\paperheight,wd=\paperwidth,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
+	\begin{beamercolorbox}[ht=.65\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
 	\vbox_to_ht:nn {.65\paperheight} {
 		\skip_vertical:n {.833\g__ptxcd_logo_height_dim plus 1 fill}
 		\leavevmode\begin{beamercolorbox}[#1]{title}
@@ -112,7 +112,7 @@
 	}
 	\end{beamercolorbox}
 	\nointerlineskip
-	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\paperwidth]{title~rule}
+	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 	\end{beamercolorbox}
 }
 
@@ -120,7 +120,7 @@
 {
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
-	\begin{beamercolorbox}[ht=.8\paperheight,dp=0pt,wd=\paperwidth,sep=\z@,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page.invert}
+	\begin{beamercolorbox}[ht=.8\paperheight,dp=0pt,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,sep=\z@,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page.invert}
 		\vbox_to_ht:nn {.8\paperheight} {
 			\skip_vertical:n {.333\g__ptxcd_logo_height_dim }
 			\leavevmode\box_use:N \l_ptxcd_logo_box\par\nointerlineskip
@@ -162,7 +162,7 @@
 	}
 	\end{beamercolorbox}
 	\nointerlineskip
-	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\paperwidth]{title~rule.invert}
+	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule.invert}
 	\end{beamercolorbox}
 }
 
@@ -170,7 +170,7 @@
 {
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
-	\begin{beamercolorbox}[ht=.65\paperheight,wd=\paperwidth,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
+	\begin{beamercolorbox}[ht=.65\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
 		\vbox_to_ht:nn {.65\paperheight} {
 			\skip_vertical:n {.333\g__ptxcd_logo_height_dim plus 1 fill}
 			\leavevmode
@@ -181,7 +181,7 @@
 		}
 	\end{beamercolorbox}
 	\nointerlineskip
-	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\paperwidth]{title~rule}
+	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 	\end{beamercolorbox}
 }
 
@@ -190,10 +190,10 @@
 {
 	\vskip-\beamer@frametopskip\relax
 	\vspace*{.1\paperheight}
-	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\paperwidth]{title~rule}
+	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 	\end{beamercolorbox}
 	\nointerlineskip
-	\begin{beamercolorbox}[ht=.5\paperheight,wd=\paperwidth,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
+	\begin{beamercolorbox}[ht=.5\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
 		\vbox_to_ht:nn {.5\paperheight} {
 			\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
 			\leavevmode
@@ -204,7 +204,7 @@
 		}
 	\end{beamercolorbox}
 	\nointerlineskip
-	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\paperwidth]{title~rule}
+	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 	\end{beamercolorbox}
 	\vfill
 }
