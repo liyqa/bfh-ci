@@ -17,7 +17,6 @@
 
 \bool_new:N \g__ptxcd_ruled_footer_bool
 \bool_new:N \g__ptxcd_ruled_title_bool
-
 \bool_new:N \g__ptxcd_color_coated_bool
 
 \keys_define:nn {ptxcd/poster} {
@@ -341,7 +340,7 @@
 	}{
 		\box_resize_to_ht_plus_dp:Nn \l_ptxcd_logo_box {\g_ptxcd_footheight_dim}
 		\node[anchor=south~ west, inner~ sep=\z@] (footerlogo) at (bottomleft) {
-			\box_use:N  \l_ptxcd_logo_box
+			\box_use:N  \l_ptxcd_logo_box\rule{\footerhsep}{\z@}
 		};
 	}
 	\node[anchor=base~ west,inner~sep=0pt] (infofooter) at (footerlogo.south~east) {
@@ -429,7 +428,7 @@
 	\hbox_gset_to_wd:Nnn \g_ptxcd_title_box {\contentwidth} {
 		\usekomafont{disposition}\usekomafont{title}
 		\bool_if:NTF \g__ptxcd_LogoInHead_bool {
-				\box_resize_to_ht_plus_dp:Nn \l_ptxcd_logo_box {\g_ptxcd_footheight_dim}
+				\box_resize_to_ht:Nn \l_ptxcd_logo_box {\g_ptxcd_footheight_dim}
 				\dim_set:Nn \l_tmpb_dim {\dim_max:nn {\box_wd:N \g_ptxcd_titlegraphic_box} {\box_wd:N \l_ptxcd_logo_box} - \g__ptxcd_titlegraphic_sep_dim}
 			}
 			{
