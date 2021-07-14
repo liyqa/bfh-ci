@@ -123,28 +123,33 @@
 %%
 %% BFH Logos
 %%
-\graphicspath{{logos/}}
-\DeclareTranslationFallback{monolingual-logo}{BFH_Logo_C_en_100_4CU}
-\DeclareTranslation{German}{monolingual-logo}{BFH_Logo_C_de_100_4CU}
-\DeclareTranslation{French}{monolingual-logo}{BFH_Logo_C_fr_100_4CU}
-\DeclareTranslation{English}{monolingual-logo}{BFH_Logo_C_en_100_4CU}
+\PassOptionsToPackage{variant=C}{bfhlogo}
+\RequirePackage{bfhlogo}
 %% -----------------------
-\providecommand{\@logodefr}{BFH_Logo_C_de_fr_100_4CU}
-\providecommand{\@logodefren}{BFH_Logo_C_de_fr_en_100_4CU}
+%\providecommand{\@logodefr}{BFH_Logo_C_de_fr_100_4CU}
+%\providecommand{\@logodefren}{BFH_Logo_C_de_fr_en_100_4CU}
 %%
 %% Set Logo according to language
 %%
-\providecommand{\Logo}{\@logodefren}
-\providecommand{\Logoplain}{BFH_Logo_plain}
+
+\ExplSyntaxOn
+
+\providecommand{\Logo}{\g_ptxcd_logofile_tl}%\@logodefren}
+\providecommand{\Logoplain}{\g_ptxcd_logofile_tl}
+
 %%
 %% Package properties
 %%
+\keys_set:nn {ptxcd/logo}{language=de_fr_en}
+
 \DeclareOption{bilingual}{%
-  \renewcommand{\Logo}{\@logodefr}
+	\keys_set:nn {ptxcd/logo} {language=de_fr}
   }%
 \DeclareOption{monolingual}{%
-  \renewcommand{\Logo}{\GetTranslation{monolingual-logo}}
-  }%
+	\tl_gset:Nn \g__ptxcd_logo_language_tl {\BFH@LogoLanguage@default}
+}%
+\ExplSyntaxOff
+
 \DeclareOption*{\PackageWarning{bfhlayout}{Unknown '\CurrentOption'}}
 \ProcessOptions\relax
 %%
@@ -292,7 +297,8 @@
 \newcommand{\titlefooter}{%\gdef\@titlefooter{%
 
   \hspace*{\titleborder@left}\begin{minipage}[b]{.35\textwidth}
-     \noindent\includegraphics[height=17mm]{\Logo}
+     \noindent
+     \resizebox{!}{17mm}{\mbox{\csname box_use:c\endcsname  {l_ptxcd_logo_box}}}%\includegraphics[height=17mm]{\Logo}
   \end{minipage}
   \hspace*{\titleborder@left}\begin{minipage}[b]{.65\textwidth}
     \@ifauthorvariable{decoratorcolor}{ % true 
