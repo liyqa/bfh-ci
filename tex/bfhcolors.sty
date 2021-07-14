@@ -3,6 +3,8 @@
 
 \RequirePackage{l3keys2e}
 \tl_new:N \g__ptxcd_colormode_tl
+\tl_gset:Nn \g__ptxcd_colormode_tl {RGB}%default color mode?
+
 \keys_define:nn {ptxcd/colors} {
 	colormode .choice:,
 	colormode / 4CU .code:n = {
