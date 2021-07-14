@@ -1,0 +1,19 @@
+\def\fileversion{0.01}
+\def\filedate{2021/06/06}
+\ProvidesExplFile{bfh-a0paper.clo}{\filedate}{\fileversion}{bfh-ci~size~adjustments~for~a1paper}
+\cs_set:Nn \ptxcd_setup_title_sizes: {
+	\cs_set:Nn \ptxcd_title_fontsize: {{46bp}{55.2bp}}
+	\cs_set:Nn \ptxcd_subtitle_fontsize: {{19.5bp}{23.4bp}}
+	\cs_set:Nn \ptxcd_department_fontsize: {{16.5bp}{19.8bp}}
+}
+\cs_set:Nn \ptxcd_setup_base_sizes: {
+	\dim_gset:Nn \g_ptxcd_margin_dim {14mm}
+	\dim_gset:Nn \g_ptxcd_rule_height_dim {3.5mm}
+	\dim_gset:Nn \g_ptxcd_rule_arc_dim {0.8mm}
+	%	Spaltenanzahl|Abstand 12mm | 4mm
+	%	Grundlinienraster 6mm
+	\tl_gset:Nn \g_ptxcd_logo_topleft_tl {C}
+	\tl_gset:Nn \g_ptxcd_logo_bottomleft_tl {B_100}
+	\tl_if_empty:NT \g_ptxcd_fontsize_tl {\tl_gset:Nn \g_ptxcd_fontsize_tl {17pt}}
+}
+\endinput

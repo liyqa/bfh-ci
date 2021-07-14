@@ -2,27 +2,48 @@
 \ProvidesClass{bfhbeamer}[2021/02/07 BFH beamer class]
 
 %% The package provides hooks for the execution of commands before or after loading files, classes or packages.
-\RequirePackage{scrlfile}
+\RequirePackage{l3keys2e}
 
 \RequirePackage{handoutWithNotes}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Option Processing START
 
+\ExplSyntaxOn
+\keys_define:nn {ptxcd/beamer} {
+	authorontitle .code:n = \PassOptionsToPackage{authorontitle=#1}{beamerinnerthemeBFH}
+}
+\ExplSyntaxOff
+
+\PassOptionsToClass{aspectratio=169}{beamer}
+
 \DeclareOption{tabletNotes}{\PassOptionsToClass{handout}{beamer}}
 \DeclareOption{paperNotes}{\PassOptionsToClass{handout}{beamer}
- \AfterClass{beamer}{
-   \pgfpagesuselayout{3 on 1 with diamonds}[a4paper,border shrink=5mm] 
- }% End ``AfterClass''
+	\AtEndOfClass{
+		\pgfpagesuselayout{3 on 1 with diamonds}[a4paper,border shrink=5mm]
+	}% End ``AfterClass''
 }
 
+
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
+\ProcessKeysOptions{ptxcd/beamer}
 \ProcessOptions\relax
 
 %% Option Processing END
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%
+\LoadClass{beamer}
 
-\LoadClass[aspectratio=169,xcolor={table,hyperref}]{beamer}
+\ExplSyntaxOn
+\dim_new:N \g__ptxcd_logo_height_dim
+\dim_gset:Nn  \g__ptxcd_logo_height_dim {0.125\paperheight}
+
+\setbeamersize{
+	text~margin~left=.6\g__ptxcd_logo_height_dim, text~margin~right=.6\g__ptxcd_logo_height_dim
+}
+
+\ExplSyntaxOff
 
 \usetheme{BFH}
+
+
+\endinput

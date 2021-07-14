@@ -1,0 +1,62 @@
+
+\useoutertheme{BFH}
+\useoutertheme[height=0pt,width=20mm,right]{sidebar}
+
+\ExplSyntaxOn
+
+\box_new:N \g__ptxcd_sidebar_logo_box
+
+\defbeamertemplate*{logo~in~sidebar}{BFH-sidebar}{
+	\box_if_empty:NT \g__ptxcd_sidebar_logo_box {
+		\__ptxcd_set_logobox_A:N \g__ptxcd_sidebar_logo_box
+		\box_gresize_to_wd:Nn \g__ptxcd_sidebar_logo_box {.06\paperwidth}
+	}
+	\makebox[\beamer@sidebarwidth][c]{%
+		\box_use:N \g__ptxcd_sidebar_logo_box
+	}
+}
+\ExplSyntaxOff
+
+\defbeamertemplate*{title in sidebar}{BFH-sidebar}{
+	{\usebeamerfont{title in sidebar}%
+		\vskip1.5em%
+		\hskip3pt%
+		\usebeamercolor[fg]{title in sidebar}%
+		%TODO undefined
+		\insertshorttitle[width=18mm,center,respectlinebreaks]\par%
+		\vskip1.25em%
+	}%
+}
+
+\defbeamertemplate*{author in sidebar}{BFH-sidebar}{
+	{
+		\hskip3pt%
+		\usebeamercolor[fg]{author in sidebar}%
+		\usebeamerfont{author in sidebar}%
+		\insertshortauthor[width=18mm,center,respectlinebreaks]\par%
+		\vskip1.25em%
+	}%
+}
+
+\defbeamertemplate*{sidebar right}{BFH-sidebar}
+{
+	\rule{1.5pt}{\paperheight}%
+	\begin{beamercolorbox}[wd=\dimexpr\beamer@sidebarwidth-1.5pt\relax,vmode]{sidebar}
+		\vbox to \paperheight{
+		\vskip\baselineskip
+		\usebeamertemplate{title in sidebar}
+		\usebeamertemplate{author in sidebar}
+		\usebeamertemplate{logo in sidebar}
+		\vskip20pt%
+		\insertverticalnavigation{15mm}%
+		\par
+		\vskip\fill
+		\hskip3pt
+		\usebeamertemplate{revision in sidebar}
+		\null
+		}
+	\end{beamercolorbox}
+}
+
+
+\endinput

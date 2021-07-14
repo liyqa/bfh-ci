@@ -1,16 +1,28 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{bfhfonts}[2021/02/06 -- v1.0.0 BFH style package (fonts)]
 
-% Set the font pdflatex
-%\RequirePackage[utf8]{inputenc}     % load charset UTF8
-%\RequirePackage[T1]{fontenc}
+\RequirePackage{iftex}
+\RequirePackage{anyfontsize}
 
-\RequirePackage{fontspec}  
+\ifPDFTeX
+\else
+	\RequirePackage{fontspec}
+	\IfFontExistsTF{UnitSlabPro}{
+		\setmainfont{UnitSlabPro}[
+			BoldFont=*-Bold,
+			ItalicFont=*-Italic,
+		]
+	}{}
+	\IfFontExistsTF{UnitRoundedPro}{
+		\setsansfont{UnitRoundedPro}[
+		BoldFont=*-Medi,
+		]
+	}{}
+\fi
 
-%\setmainfont{Latin Modern Roman}
-\setmainfont{Latin Modern Sans}
 
 % Alternatives?: Arev (very wide), Fira Sans (light), Iowa (``strange'' letter y)
+% https://en.bestfonts.pro/font/ossem
 % Computer Modern
 %\newcommand{\testfont}{ComputerModern}
 %\RequirePackage{cmbright} % cmbright ist a quite light font, compared to lucida
@@ -78,3 +90,5 @@
 %% --------  LModern  ------------------------------------
 %\RequirePackage{lmodern}
 %\RequirePackage[T1]{fontenc}
+
+\endinput
