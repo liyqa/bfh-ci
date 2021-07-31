@@ -166,6 +166,48 @@
 	\end{beamercolorbox}
 }
 
+\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {.65\paperheight}
+\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth}
+
+\defbeamertemplate{title~ page}{BFH-graphic}[1][]
+{
+  \vskip-\beamer@frametopskip
+  \nointerlineskip
+%  \begingroup
+	\begin{beamercolorbox}[wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,,vmode]{title~page}
+  \inserttitlegraphic
+  \end{beamercolorbox}
+  \nointerlineskip
+  \begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
+  \end{beamercolorbox}
+  \vskip.5\baselineskip
+  \begin{beamercolorbox}[,#1]{title~page.bottom}
+        {\usebeamerfont{title}\inserttitle\par}%
+        \ifx\insertsubtitle\@empty%
+        \else%
+        \vskip0.25em%
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+        \fi%
+      \par
+      \ifx\insertsubtitle\@empty%
+      \else%
+        {\usebeamerfont{date}\insertdate}
+        \par
+      \fi
+      \bool_if:NT \g_ptxcd_authorontitle_bool {
+          \raggedright
+          \ifx\insertauthor\@empty
+          \else
+          \usebeamercolor[fg]{author}\usebeamerfont{author}\insertauthor
+          \fi
+          \ifx\insertauthor\@empty
+          \else
+          \space|\space\usebeamercolor[fg]{institute}\usebeamerfont{institute}\insertinstitute
+          \fi
+      }
+  \end{beamercolorbox}
+}
+
 \defbeamertemplate*{section~page}{BFH}
 {
 	\vskip-\beamer@frametopskip
