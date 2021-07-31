@@ -68,49 +68,59 @@
 	}
 }
 
+\defbeamertemplate*{title~page~logo}{BFH}{
+	\skip_vertical:n {.333\g__ptxcd_logo_height_dim }
+	\leavevmode\box_use:N \l_ptxcd_logo_box\par\nointerlineskip
+	\skip_vertical:n {\c_zero_dim plus 1 fill}
+}
+
 \defbeamertemplate*{title~ page}{BFH}[1][]
 {
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
-	\begin{beamercolorbox}[ht=.65\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
-	\vbox_to_ht:nn {.65\paperheight} {
-		\skip_vertical:n {.833\g__ptxcd_logo_height_dim plus 1 fill}
-		\leavevmode\begin{beamercolorbox}[#1]{title}
-			\usebeamerfont{title}\inserttitle\par%
-			\ifx\insertsubtitle\@empty%
-			\else%
-			\vskip0.25em%
-			{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
-			\fi%     
-		\end{beamercolorbox}%
-		\par
-		\vskip1em\par
-		\leavevmode\begin{beamercolorbox}[#1]{date}
-			\usebeamerfont{date}\insertdate
-		\end{beamercolorbox}
-		
-		\par
-		\vfill
-		\bool_if:NT \g_ptxcd_authorontitle_bool {
-			\leavevmode
-			\begin{beamercolorbox}[
-				ht=\z@
-				]{title}
-				\raggedright
-				\ifx\insertauthor\@empty
-				\else
-				\usebeamercolor[fg]{author}\usebeamerfont{author}\insertauthor
-				\fi
-				\ifx\insertauthor\@empty
-				\else
-				\space|\space\usebeamercolor[fg]{institute}\usebeamerfont{institute}\insertinstitute
-				\fi
+	\begin{beamercolorbox}[ht=.65\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,
+			leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,
+			vmode]{title~page}
+		\vbox_to_ht:nn {.65\paperheight} {
+			\skip_vertical:n {.833\g__ptxcd_logo_height_dim plus 1 fill}
+			%		\leavevmode\rlap{\rule{\linewidth}{1pt}}
+			\begin{beamercolorbox}[leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,#1]{title}
+				\usebeamerfont{title}\inserttitle\par%
+				\ifx\insertsubtitle\@empty%
+				\else%
+					\vskip0.25em%
+					{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+				\fi%     
+			\end{beamercolorbox}%
+			\par
+			\vskip1em\par
+			\begin{beamercolorbox}[leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,#1]{date}
+				\usebeamerfont{date}\insertdate
 			\end{beamercolorbox}
-			\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
+
+			\par
+			\vfill
+			\bool_if:NT \g_ptxcd_authorontitle_bool {
+				\leavevmode\begin{beamercolorbox}[
+						leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,
+						ht=\z@
+					]{title}
+					\raggedright
+					\ifx\insertauthor\@empty
+					\else
+						\usebeamercolor[fg]{author}\usebeamerfont{author}\insertauthor
+					\fi
+					\ifx\insertauthor\@empty
+					\else
+						\space|\space\usebeamercolor[fg]{institute}\usebeamerfont{institute}\insertinstitute
+					\fi
+				\end{beamercolorbox}
+				\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
+			}
+			\null
 		}
-	\null
-	}
 	\end{beamercolorbox}
+	\par
 	\nointerlineskip
 	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 	\end{beamercolorbox}
@@ -122,90 +132,136 @@
 	\nointerlineskip
 	\begin{beamercolorbox}[ht=.8\paperheight,dp=0pt,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,sep=\z@,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page.invert}
 		\vbox_to_ht:nn {.8\paperheight} {
-			\skip_vertical:n {.333\g__ptxcd_logo_height_dim }
-			\leavevmode\box_use:N \l_ptxcd_logo_box\par\nointerlineskip
-			\skip_vertical:n {\c_zero_dim plus 1 fill}
+			\usebeamertemplate{title~page~logo}
 			\leavevmode\begin{beamercolorbox}[#1]{title}
 				\usebeamerfont{title}\inserttitle\par%
 				\ifx\insertsubtitle\@empty%
 				\else%
-				\vskip0.25em%
-				{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+					\vskip0.25em%
+					{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
 				\fi%     
 			\end{beamercolorbox}%
 			\par
-  			\vskip1em\par
+			\vskip1em\par
 			\leavevmode\begin{beamercolorbox}[#1]{date}
 				\usebeamerfont{date}\insertdate
 			\end{beamercolorbox}
 
-	\par
-	\vfill
-	\bool_if:NT \g_ptxcd_authorontitle_bool {
-	\leavevmode
-	\begin{beamercolorbox}[
-		ht=\z@
-		]{title}
-		\raggedright
-			\ifx\insertauthor\@empty
-			\else
-			\usebeamercolor[fg]{author}\usebeamerfont{author}\insertauthor
-			\fi
-			\ifx\insertauthor\@empty
-			\else
-			\space|\space\usebeamercolor[fg]{institute}\usebeamerfont{institute}\insertinstitute
-			\fi
-	\end{beamercolorbox}
-	\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
-	}
-	\null
-	}
+			\par
+			\vfill
+			\bool_if:NT \g_ptxcd_authorontitle_bool {
+				\leavevmode
+				\begin{beamercolorbox}[
+						ht=\z@
+					]{title}
+					\raggedright
+					\ifx\insertauthor\@empty
+					\else
+						\usebeamercolor[fg]{author}\usebeamerfont{author}\insertauthor
+					\fi
+					\ifx\insertauthor\@empty
+					\else
+						\space|\space\usebeamercolor[fg]{institute}\usebeamerfont{institute}\insertinstitute
+					\fi
+				\end{beamercolorbox}
+				\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
+			}
+			\null
+		}
 	\end{beamercolorbox}
 	\nointerlineskip
 	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule.invert}
 	\end{beamercolorbox}
 }
 
-\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {.65\paperheight}
-\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth}
-
 \defbeamertemplate{title~ page}{BFH-graphic}[1][]
 {
-  \vskip-\beamer@frametopskip
-  \nointerlineskip
-%  \begingroup
-	\begin{beamercolorbox}[wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,,vmode]{title~page}
-  \inserttitlegraphic
-  \end{beamercolorbox}
-  \nointerlineskip
-  \begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
-  \end{beamercolorbox}
-  \vskip.5\baselineskip
-  \begin{beamercolorbox}[,#1]{title~page.bottom}
-        {\usebeamerfont{title}\inserttitle\par}%
-        \ifx\insertsubtitle\@empty%
-        \else%
-        \vskip0.25em%
-        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
-        \fi%
-      \par
-      \ifx\insertsubtitle\@empty%
-      \else%
-        {\usebeamerfont{date}\insertdate}
-        \par
-      \fi
-      \bool_if:NT \g_ptxcd_authorontitle_bool {
-          \raggedright
-          \ifx\insertauthor\@empty
-          \else
-          \usebeamercolor[fg]{author}\usebeamerfont{author}\insertauthor
-          \fi
-          \ifx\insertauthor\@empty
-          \else
-          \space|\space\usebeamercolor[fg]{institute}\usebeamerfont{institute}\insertinstitute
-          \fi
-      }
-  \end{beamercolorbox}
+	\vskip-\beamer@frametopskip
+	\nointerlineskip
+	\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {.65\paperheight}
+	\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth}
+	\begin{beamercolorbox}[wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,ht=0pt,dp=0pt,vmode]{title~page}
+		\raisebox{-\height}{\inserttitlegraphic}
+	\end{beamercolorbox}
+	\nointerlineskip
+	\vbox_to_ht:nn {\l__ptxcd_titlegraphic_ht_dim}{
+		\usebeamertemplate{title~page~logo}
+		\vfill
+	}
+	\nointerlineskip
+	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
+	\end{beamercolorbox}
+	\vskip.5\baselineskip
+	\begin{beamercolorbox}[,#1]{title~page.bottom}
+		{\usebeamerfont{title}\inserttitle\par}%
+		\ifx\insertsubtitle\@empty%
+		\else%
+			\vskip0.25em%
+			{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+		\fi%
+		\par
+		\ifx\insertsubtitle\@empty%
+			\else%
+			{\usebeamerfont{date}\insertdate}
+			\par
+		\fi
+		\bool_if:NT \g_ptxcd_authorontitle_bool {
+			\raggedright
+			\ifx\insertauthor\@empty
+			\else
+				\usebeamercolor[fg]{author}\usebeamerfont{author}\insertauthor
+			\fi
+			\ifx\insertauthor\@empty
+			\else
+				\space|\space\usebeamercolor[fg]{institute}\usebeamerfont{institute}\insertinstitute
+			\fi
+		}
+	\end{beamercolorbox}
+}
+
+\defbeamertemplate{title~ page}{BFH-fullgraphic}[1][]
+{
+	\vskip-\beamer@frametopskip
+	\nointerlineskip
+	\begin{beamercolorbox}[wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,ht=0pt,dp=0pt,vmode]{title~page}
+		\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {\paperheight}
+		\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth}
+		\raisebox{-\height}{\inserttitlegraphic}
+	\end{beamercolorbox}
+	\nointerlineskip
+	\vbox_to_ht:nn {.5\paperheight}{
+		\usebeamertemplate{title~page~logo}
+		\vfill
+	}
+	\nointerlineskip
+	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr.75\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
+	\end{beamercolorbox}\nointerlineskip
+	\begin{beamercolorbox}[wd=\dimexpr.75\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,ht=.3\paperheight,sep=1ex,vmode,#1]{title~page.boxed}
+		\vbox_to_ht:nn {.3\paperheight} {
+		\vskip1.25em
+		{\usebeamerfont{title}\inserttitle\par}%
+		\ifx\insertsubtitle\@empty%
+		\else%
+			\vskip0.25em%
+			{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\leavevmode\insertsubtitle\par}%
+		\fi%
+		\par\vfill
+		\ifx\insertsubtitle\@empty%
+			\else%
+			{\usebeamerfont{date}\leavevmode\insertdate}
+			\par
+		\fi
+		\bool_if:NT \g_ptxcd_authorontitle_bool {
+			\ifx\insertauthor\@empty
+			\else
+				\usebeamercolor[fg]{author}\usebeamerfont{author}\leavevmode\insertauthor
+			\fi
+			\ifx\insertauthor\@empty
+			\else
+				\space|\space\usebeamercolor[fg]{institute}\usebeamerfont{institute}\leavevmode\insertinstitute
+			\fi
+		}}
+	\end{beamercolorbox}
 }
 
 \defbeamertemplate*{section~page}{BFH}
@@ -255,71 +311,71 @@
 {
 	\par\vskip\medskipamount%
 	\begin{beamercolorbox}[ wd=\dimexpr\linewidth+2\l__ptxcd_beamer_extraindent_dim,sep=.5pt,
-		leftskip=\dimexpr\ifdim\l__ptxcd_beamer_extraindent_dim>\z@\l__ptxcd_beamer_extraindent_dim-\beamer@colbox@sep\else\z@\fi]{block~title}
-	\ifx\insertblocktitle\@empty
-	\else
-	\begin{beamercolorbox}[colsep=.75ex,
-		 wd=\dimexpr\linewidth-1pt\relax]{block~title}
-		\usebeamerfont*{block title}\insertblocktitle%
-	\end{beamercolorbox}%
-	\ifbeamercolorempty[bg]{block~title}
-	{}
-	{\ifbeamercolorempty[bg]{block~body}{}{\par\nointerlineskip\vskip-0.5pt}}%
-	\leavevmode
-	\fi
-	\begin{beamercolorbox}[colsep=.75ex,vmode, wd=\dimexpr\linewidth-1pt\relax]{block~body}%
-		\usebeamerfont{block~body}%
-		\ifbeamercolorempty[bg]{block~body}{\vskip-.25ex}{\vskip-.75ex}\vbox{}%
-	}
+			leftskip=\dimexpr\ifdim\l__ptxcd_beamer_extraindent_dim>\z@\l__ptxcd_beamer_extraindent_dim-\beamer@colbox@sep\else\z@\fi]{block~title}
+		\ifx\insertblocktitle\@empty
+		\else
+			\begin{beamercolorbox}[colsep=.75ex,
+					wd=\dimexpr\linewidth-1pt\relax]{block~title}
+				\usebeamerfont*{block title}\insertblocktitle%
+			\end{beamercolorbox}%
+			\ifbeamercolorempty[bg]{block~title}
+			{}
+			{\ifbeamercolorempty[bg]{block~body}{}{\par\nointerlineskip\vskip-0.5pt}}%
+			\leavevmode
+		\fi
+		\begin{beamercolorbox}[colsep=.75ex,vmode, wd=\dimexpr\linewidth-1pt\relax]{block~body}%
+			\usebeamerfont{block~body}%
+			\ifbeamercolorempty[bg]{block~body}{\vskip-.25ex}{\vskip-.75ex}\vbox{}%
+			}
 
-\defbeamertemplate*{block~end}{BFH}
-	{\end{beamercolorbox}\end{beamercolorbox}\vskip\smallskipamount}
+			\defbeamertemplate*{block~end}{BFH}
+			{\end{beamercolorbox}\end{beamercolorbox}\vskip\smallskipamount}
 
 \defbeamertemplate*{block~alerted~begin}{BFH}
 {
 	\par\vskip\medskipamount%
 	\begin{beamercolorbox}[
-		wd=\dimexpr\linewidth+2\l__ptxcd_beamer_extraindent_dim,
-		sep=1.5pt,
-		leftskip=\dimexpr\ifdim\l__ptxcd_beamer_extraindent_dim>\z@\l__ptxcd_beamer_extraindent_dim-\beamer@colbox@sep\else\z@\fi,
-	]{block~frame~alerted}
-	\ifx\insertblocktitle\@empty
-	\else
-	\begin{beamercolorbox}[wd={\dimexpr\linewidth-3pt},colsep=.75ex]{block~title~alerted}
-		\usebeamerfont*{block~title~alerted}\insertblocktitle%
-	\end{beamercolorbox}%
-	\vskip1.5pt\par\nointerlineskip
-	\fi
-	\leavevmode
-	\usebeamerfont{block~body~alerted}%
-	\begin{beamercolorbox}[wd={\dimexpr\linewidth-3pt},colsep=.75ex]{block~body~alerted}%
-	}
+			wd=\dimexpr\linewidth+2\l__ptxcd_beamer_extraindent_dim,
+			sep=1.5pt,
+			leftskip=\dimexpr\ifdim\l__ptxcd_beamer_extraindent_dim>\z@\l__ptxcd_beamer_extraindent_dim-\beamer@colbox@sep\else\z@\fi,
+		]{block~frame~alerted}
+		\ifx\insertblocktitle\@empty
+		\else
+			\begin{beamercolorbox}[wd={\dimexpr\linewidth-3pt},colsep=.75ex]{block~title~alerted}
+				\usebeamerfont*{block~title~alerted}\insertblocktitle%
+			\end{beamercolorbox}%
+			\vskip1.5pt\par\nointerlineskip
+		\fi
+		\leavevmode
+		\usebeamerfont{block~body~alerted}%
+		\begin{beamercolorbox}[wd={\dimexpr\linewidth-3pt},colsep=.75ex]{block~body~alerted}%
+			}
 
-\defbeamertemplate*{block~alerted~end}{BFH}
-	{\end{beamercolorbox}\end{beamercolorbox}\vskip\smallskipamount}
+			\defbeamertemplate*{block~alerted~end}{BFH}
+			{\end{beamercolorbox}\end{beamercolorbox}\vskip\smallskipamount}
 
 
 \defbeamertemplate*{block~example~begin}{BFH}
 {
 	\par\vskip\medskipamount%
 	\begin{beamercolorbox}[
-		wd=\dimexpr\linewidth+2\l__ptxcd_beamer_extraindent_dim,
-		sep=1.5pt,
-		leftskip=\dim_eval:n {\dim_compare:nTF {\l__ptxcd_beamer_extraindent_dim>\c_zero_dim} {\l__ptxcd_beamer_extraindent_dim-\beamer@colbox@sep} {\c_zero_dim}},
+			wd=\dimexpr\linewidth+2\l__ptxcd_beamer_extraindent_dim,
+			sep=1.5pt,
+			leftskip=\dim_eval:n {\dim_compare:nTF {\l__ptxcd_beamer_extraindent_dim>\c_zero_dim} {\l__ptxcd_beamer_extraindent_dim-\beamer@colbox@sep} {\c_zero_dim}},
 		]{block~frame~example}
-	\ifx\insertblocktitle\@empty
-	\else
-	\begin{beamercolorbox}[wd={\dimexpr\linewidth-3pt},colsep=.75ex]{block~title~example}
-		\usebeamerfont*{block~title~example}\insertblocktitle%
-	\end{beamercolorbox}%
-\vskip1.5pt\par\nointerlineskip
-	\fi
-	\leavevmode
-	\usebeamerfont{block~body~example}%
-	\begin{beamercolorbox}[wd={\dimexpr\linewidth-3pt},colsep=.75ex]{block~body~example}%
-	}
-\defbeamertemplate*{block~example~end}{BFH}
-	{\end{beamercolorbox}\end{beamercolorbox}\vskip\smallskipamount}
+		\ifx\insertblocktitle\@empty
+		\else
+			\begin{beamercolorbox}[wd={\dimexpr\linewidth-3pt},colsep=.75ex]{block~title~example}
+				\usebeamerfont*{block~title~example}\insertblocktitle%
+			\end{beamercolorbox}%
+			\vskip1.5pt\par\nointerlineskip
+		\fi
+		\leavevmode
+		\usebeamerfont{block~body~example}%
+		\begin{beamercolorbox}[wd={\dimexpr\linewidth-3pt},colsep=.75ex]{block~body~example}%
+			}
+			\defbeamertemplate*{block~example~end}{BFH}
+			{\end{beamercolorbox}\end{beamercolorbox}\vskip\smallskipamount}
 
 %Itemize Items
 \defbeamertemplate*{itemize~item}{BFH}{\usebeamerfont*{itemize~item}\raise\dimexpr.4\ht\strutbox-.4ex\hbox{\rule{.8ex}{.8ex}}}
