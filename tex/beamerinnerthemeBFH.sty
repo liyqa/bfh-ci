@@ -179,7 +179,7 @@
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
 	\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {.65\paperheight}
-	\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth}
+	\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 	\begin{beamercolorbox}[wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,ht=0pt,dp=0pt,vmode]{title~page}
 		\raisebox{-\height}{\inserttitlegraphic}
 	\end{beamercolorbox}
@@ -223,9 +223,9 @@
 {
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
-	\begin{beamercolorbox}[wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,ht=0pt,dp=0pt,vmode]{title~page}
-		\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {\paperheight}
-		\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth}
+	\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {\paperheight}
+  \dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
+	\begin{beamercolorbox}[wd=\l__ptxcd_titlegraphic_wd_dim,ht=0pt,dp=0pt,vmode]{title~page}
 		\raisebox{-\height}{\inserttitlegraphic}
 	\end{beamercolorbox}
 	\nointerlineskip
