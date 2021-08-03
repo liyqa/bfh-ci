@@ -19,23 +19,23 @@
 
 \defbeamertemplate*{title in sidebar}{BFH-sidebar}{
 	{\usebeamerfont{title in sidebar}%
-		\vskip1.5em%
-		\hskip3pt%
-		\usebeamercolor[fg]{title in sidebar}%
-		%TODO undefined
-		\insertshorttitle[width=18mm,center,respectlinebreaks]\par%
-		\vskip1.25em%
-	}%
+			\vskip1.5em%
+			\hskip3pt%
+			\usebeamercolor[fg]{title in sidebar}%
+			%TODO undefined
+			\insertshorttitle[width=18mm,center,respectlinebreaks]\par%
+			\vskip1.25em%
+		}%
 }
 
 \defbeamertemplate*{author in sidebar}{BFH-sidebar}{
 	{
-		\hskip3pt%
-		\usebeamercolor[fg]{author in sidebar}%
-		\usebeamerfont{author in sidebar}%
-		\insertshortauthor[width=18mm,center,respectlinebreaks]\par%
-		\vskip1.25em%
-	}%
+			\hskip3pt%
+			\usebeamercolor[fg]{author in sidebar}%
+			\usebeamerfont{author in sidebar}%
+			\insertshortauthor[width=18mm,center,respectlinebreaks]\par%
+			\vskip1.25em%
+		}%
 }
 
 \defbeamertemplate*{sidebar right}{BFH-sidebar}
@@ -43,17 +43,17 @@
 	\rule{1.5pt}{\paperheight}%
 	\begin{beamercolorbox}[wd=\dimexpr\beamer@sidebarwidth-1.5pt\relax,vmode]{sidebar}
 		\vbox to \paperheight{
-		\vskip\baselineskip
-		\usebeamertemplate{title in sidebar}
-		\usebeamertemplate{author in sidebar}
-		\usebeamertemplate{logo in sidebar}
-		\vskip20pt%
-		\insertverticalnavigation{15mm}%
-		\par
-		\vskip\fill
-		\hskip3pt
-		\usebeamertemplate{revision in sidebar}
-		\null
+			\vskip\baselineskip
+			\usebeamertemplate{title in sidebar}
+			\usebeamertemplate{author in sidebar}
+			\usebeamertemplate{logo in sidebar}
+			\vskip20pt%
+			\insertverticalnavigation{15mm}%
+			\par
+			\vskip\fill
+			\hskip3pt
+			\usebeamertemplate{revision in sidebar}
+			\null
 		}
 	\end{beamercolorbox}
 }

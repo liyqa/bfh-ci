@@ -25,6 +25,7 @@
 \subtitle{Version 0.4}
 \author[M. Peischl]{Marei Peischl}
 \institute{pei\TeX}
+\titlegraphic*{\includegraphics{example-image}}%is only used with BFH-graphic and BFH-fullgraphic
 
 %Activate the output of a frame number:
 \setbeamertemplate{page number in head/foot}[framenumber]
@@ -37,13 +38,27 @@
 \setbeamertemplate{title page}[BFH-Orange]
 \maketitle
 
-%frame titlepages
-	
+\setbeamertemplate{title page}[BFH-graphic]
+
+\maketitle
+
+\setbeamertemplate{title page}[BFH-fullgraphic]
+\maketitle
+
+%plain titlepages
 \frame[plain]{\maketitle}
 
 %second title variant
 \setbeamertemplate{title page}[BFH]
 \frame[plain]{\maketitle}
+
+
+\setbeamertemplate{title page}[BFH-graphic]
+\frame[plain]{\maketitle}
+
+\setbeamertemplate{title page}[BFH-fullgraphic]
+\frame[plain]{\maketitle}
+
 
 \section{Example Frames}
 
