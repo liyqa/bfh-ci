@@ -11,34 +11,34 @@
 \RequirePackage{tikz}
 %%
 %%
-\newcommand{\backgroundcolor@terminal}{BFHGrayPrimary!50}
-\newcommand{\bordercolor@terminal}{BFHGrayPrimary}
-\newcommand{\headercolor@terminal}{BFHOrangePrimary}
+\newcommand{\backgroundcolor@terminal}{BFH-GrayPrimary!50}
+\newcommand{\bordercolor@terminal}{BFH-GrayPrimary}
+\newcommand{\headercolor@terminal}{BFH-OrangePrimary}
 \newcommand{\textcolor@terminal}{white}
 %%
 %%
 \DeclareOption{unified}{%
-  \renewcommand{\backgroundcolor@terminal}{BFHGrayPrimary!50}
-  \renewcommand{\bordercolor@terminal}{BFHGrayPrimary}
-  \renewcommand{\headercolor@terminal}{BFHGrayPrimary}
+  \renewcommand{\backgroundcolor@terminal}{BFH-GrayPrimary!50}
+  \renewcommand{\bordercolor@terminal}{BFH-GrayPrimary}
+  \renewcommand{\headercolor@terminal}{BFH-GrayPrimary}
   \renewcommand{\textcolor@terminal}{white}
   }%
 \DeclareOption{green}{%
-  \renewcommand{\backgroundcolor@terminal}{BFHMediumGreen!20}
-  \renewcommand{\bordercolor@terminal}{BFHMediumGreen}
-  \renewcommand{\headercolor@terminal}{BFHMediumGreen}
-  \renewcommand{\textcolor@terminal}{BFHGrayPrimary}
+  \renewcommand{\backgroundcolor@terminal}{BFH-MediumGreen!20}
+  \renewcommand{\bordercolor@terminal}{BFH-MediumGreen}
+  \renewcommand{\headercolor@terminal}{BFH-MediumGreen}
+  \renewcommand{\textcolor@terminal}{BFH-GrayPrimary}
   }%
 \DeclareOption{blue}{%
-  \renewcommand{\backgroundcolor@terminal}{BFHDarkBlue!50}
-  \renewcommand{\bordercolor@terminal}{BFHDarkBlue}
-  \renewcommand{\headercolor@terminal}{BFHDarkBlue}
+  \renewcommand{\backgroundcolor@terminal}{BFH-DarkBlue!50}
+  \renewcommand{\bordercolor@terminal}{BFH-DarkBlue}
+  \renewcommand{\headercolor@terminal}{BFH-DarkBlue}
   \renewcommand{\textcolor@terminal}{white}
   }%
 \DeclareOption{ocher}{%
-  \renewcommand{\backgroundcolor@terminal}{BFHMediumOcher!50}
-  \renewcommand{\bordercolor@terminal}{BFHMediumOcher}
-  \renewcommand{\headercolor@terminal}{BFHMediumOcher}
+  \renewcommand{\backgroundcolor@terminal}{BFH-MediumOcher!50}
+  \renewcommand{\bordercolor@terminal}{BFH-MediumOcher}
+  \renewcommand{\headercolor@terminal}{BFH-MediumOcher}
   \renewcommand{\textcolor@terminal}{black}
   }%
 \DeclareOption*{\PackageWarning{examplepackage}{Unknown '\CurrentOption'}}
@@ -48,24 +48,25 @@
 %%
 %%
 \lstdefinestyle{terminal}{%
-    basicstyle=\ttfamily\normalsize\bfseries
-   ,breaklines=true
-   ,backgroundcolor=\color{\backgroundcolor@terminal}
-   ,rulecolor=\color{\backgroundcolor@terminal}
-   ,numbers=none
-   ,framesep=0pt
-   ,framerule=0pt
-   ,xleftmargin=10pt
-   ,frame=lb
-   ,frameround=fffff
-   ,extendedchars=true,
-   ,showstringspaces=false
-   }%
+  basicstyle=\ttfamily\normalsize\bfseries
+ ,breaklines=true
+ ,backgroundcolor=\color{\backgroundcolor@terminal}
+ ,rulecolor=\color{\backgroundcolor@terminal}
+ ,numbers=none
+ ,framesep=0pt
+ ,framerule=0pt
+ ,xleftmargin=10pt
+ ,frame=lb
+ ,frameround=fffff
+ ,extendedchars=true,
+ ,showstringspaces=false
+}%
 %%   
 \newsavebox\terminalbox
 \lstnewenvironment{terminal}[1][]
   {\lstset{style=terminal,#1}\setbox\terminalbox=\vbox\bgroup\hsize=0.8\textwidth}
   {\egroup
+   \lst@NewLine
    \tikzstyle{terminal} = [
     draw=\bordercolor@terminal, text=\textcolor@terminal, fill=\backgroundcolor@terminal, very thick,
     rectangle, inner sep=2pt, inner ysep=8pt

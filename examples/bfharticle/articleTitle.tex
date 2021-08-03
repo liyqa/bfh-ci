@@ -1,5 +1,6 @@
 %============================ MAIN DOCU =================================
 % define document class
+\PassOptionsToPackage{table}{xcolor}
 \documentclass[
     a4paper			% paper format
 %  ,10.5pt				% fontsize
@@ -20,7 +21,7 @@
 \makeatother
 %-----------------  Base packages     --------------------------------------
 % Include Packages
-\usepackage[french,main=ngerman,english]{babel}  % https://www.namsu.de/Extra/pakete/Babel.html
+\usepackage[french,ngerman,main=english]{babel}  % https://www.namsu.de/Extra/pakete/Babel.html
 \usepackage{translations}
 \usepackage{amsmath}      % various features to facilitate writing math formulas
 \usepackage{amsthm}     % enhanced version of latex's newtheorem
@@ -79,7 +80,7 @@
 \LetLtxMacro{\blindtextblindtext}{\blindtext}
 %%
 \RenewDocumentCommand{\blindtext}{O{\value{blindtext}}}{%
-  \begingroup\color{BFHGrayPrimary}\blindtextblindtext[#1]\endgroup
+  \begingroup\color{BFH-GrayPrimary}\blindtextblindtext[#1]\endgroup
 }
 %---------------------------------------------------------------------------
 % Glossary Package
@@ -143,6 +144,10 @@
   \input{content/expl_fragments}  %% Modify
   \input{content/discussion}
   \newpage
+
+
+  \declarationOfAuthorship
+  \clearpage
 % 
 %------------ List of Figures ------------
 \listoffigures

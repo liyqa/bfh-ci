@@ -9,6 +9,15 @@
 % Include Packages
 \usepackage[french,main=ngerman,english]{babel}  % https://www.namsu.de/Extra/pa
 
+% Der folgende Block ist nur bei pdfTeX auf Versionen vor April 2018 notwendig
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[utf8]{inputenc}%kompatibilität mit TeX Versionen vor April 2018
+\fi
+
+%Activate the output of a frame number:
+\setbeamertemplate{page number in head/foot}[framenumber]
+
 %---------------------------------------------------------------------------
 % Documents paths
 %---------------------------------------------------------------------------

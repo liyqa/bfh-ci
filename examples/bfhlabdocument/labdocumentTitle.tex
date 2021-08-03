@@ -1,5 +1,6 @@
 %============================ MAIN DOCUMENT ================================
 % define document class
+\PassOptionsToPackage{table}{xcolor}
 \documentclass[
 	a4paper               % paper format
 %	,10.5pt               % fontsize
@@ -89,7 +90,7 @@
 \LetLtxMacro{\blindtextblindtext}{\blindtext}
 
 \RenewDocumentCommand{\blindtext}{O{\value{blindtext}}}{
-	\begingroup\color{BFHGrayPrimary}\blindtextblindtext[#1]\endgroup
+	\begingroup\color{BFH-GrayPrimary}\blindtextblindtext[#1]\endgroup
 }
 %---------------------------------------------------------------------------
 % Glossary Package

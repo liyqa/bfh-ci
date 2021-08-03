@@ -1,59 +1,95 @@
-\NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bfhcolors}[2017/02/08 -- v1.0.0 BFH style package (colors)]
+\RequirePackage{expl3}
+\ProvidesExplPackage{bfhcolors}{2021/06/14}{2.0}{color setup for bfh-ci, CI of Bern Universitry of Applied Sciences}
 
-\RequirePackage[table,hyperref]{xcolor}
+\RequirePackage{l3keys2e}
+\tl_new:N \g__ptxcd_colormode_tl
+\tl_gset:Nn \g__ptxcd_colormode_tl {RGB}%default color mode?
 
-% Define BFH colors in RGB and CMYK coated
-\DeclareOption{coated}{
-  % Primary colors
-  \definecolorset[named]{RGB/cmyk}{BFH}{}{%
-    Gray,105,125,145/0.55,0.00,0.00,0.50;%
-    Orange,250,165,0/0.00,0.20,1.00,0.00}
-  % Secondary colors
-  \definecolorset[named]{RGB/cmyk}{BFH}{}{%
-    DarkGreen,85,100,85/0.65,0.30,0.65,0.30;%
-    MediumGreen,105,150,115/0.50,0.00,0.40,0.15;%
-    LightGreen,140,175,130/0.35,0.00,0.35,0.10;%
-    DarkBlue,80,110,150/0.70,0.40,0.00,0.20;%
-    MediumBlue,105,155,190/0.60,0.25,0.00,0.00;%
-    LightBlue,135,185,200/0.40,0.05,0.05,0.05;%
-    DarkPurple,100,80,120/0.50,0.60,0.00,0.35;%
-    MediumPurple,130,90,125/0.25,0.55,0.00,0.30;%
-    LightPurple,160,135,170/0.30,0.40,0.00,0.00;%
-    DarkOcher,120,100,80/0.20,0.30,0.40,0.35;%
-    MediumOcher,150,130,95/0.10,0.20,0.40,0.25;%
-    LightOcher,185,145,100/0.10,0.25,0.40,0.05;%
-    DarkRed,180,20,40/0.15,1.00,0.80,0.10;%
-    MediumRed,210,90,80/0.05,0.75,0.60,0.10;%
-    LightRed,255,145,125/0.05,0.50,0.45,0.10}%
-    }% end coated
-\ProcessOptions\relax
+\keys_define:nn {ptxcd/colors} {
+	colormode .choice:,
+	colormode / 4CU .code:n = {
+		\keys_set:nn {ptxcd/colors} {coated=false}
+		\PassOptionsToPackage{cmyk}{xcolor}
+		\tl_gset:Nn \g__ptxcd_colormode_tl {4CU}
+	},
+	colormode / 4CC .code:n = {
+		\keys_set:nn {ptxcd/colors} {coated=true}
+		\PassOptionsToPackage{cmyk}{xcolor}
+		\tl_gset:Nn \g__ptxcd_colormode_tl {4CC}
+	},
+	colormode / RGB .code:n = {
+		\PassOptionsToPackage{rgb}{xcolor}
+		\tl_gset:Nn \g__ptxcd_colormode_tl {RGB}
+	},
+	RGB .meta:n = {colormode=RGB},
+	rgb .meta:n = {colormode=RGB},
+	cmyk .meta:n = {colormode = 4UC},
+%	colormode .initial:n = RGB,% was soll default werden?
+	coated .bool_gset:N = \g_ptxcd_color_coated_bool,
+	coated .default:n = true,
+	coated .initial:n = false,
+	demo .bool_gset:N = \g_ptxcd_color_demo_bool,
+	demo .initial:n = false,
+	demo .default:n = true,
+}
 
+\ProcessKeysOptions{ptxcd/colors}
+
+\RequirePackage{xcolor}
+
+\bool_if:NTF \g_ptxcd_color_coated_bool
+%coated definitions
+{
+	 % Primary colors
+	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
+		Gray,105,125,145/0.55,0.00,0.00,0.50;%
+		Orange,250,165,0/0.00,0.20,1.00,0.00}
+	% Secondary colors
+	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
+		DarkGreen,85,100,85/0.65,0.30,0.65,0.30;%
+		MediumGreen,105,150,115/0.50,0.00,0.40,0.15;%
+		LightGreen,140,175,130/0.35,0.00,0.35,0.10;%
+		DarkBlue,80,110,150/0.70,0.40,0.00,0.20;%
+		MediumBlue,105,155,190/0.60,0.25,0.00,0.00;%
+		LightBlue,135,185,200/0.40,0.05,0.05,0.05;%
+		DarkPurple,100,80,120/0.50,0.60,0.00,0.35;%
+		MediumPurple,130,90,125/0.25,0.55,0.00,0.30;%
+		LightPurple,160,135,170/0.30,0.40,0.00,0.00;%
+		DarkOcher,120,100,80/0.20,0.30,0.40,0.35;%
+		MediumOcher,150,130,95/0.10,0.20,0.40,0.25;%
+		LightOcher,185,145,100/0.10,0.25,0.40,0.05;%
+		DarkRed,180,20,40/0.15,1.00,0.80,0.10;%
+		MediumRed,210,90,80/0.05,0.75,0.60,0.10;%
+		LightRed,255,145,125/0.05,0.50,0.45,0.10}%
+}
+%uncoated definitions
+{
 % If the coated option was not passed, define the BFH colors in RGB and CMYK uncoated as the default.
 % Primary colors
-\providecolorset[named]{RGB/cmyk}{BFH}{}{%
-  Gray,105,125,145/0.55,0.00,0.00,0.50;%
-  Orange,250,165,0/0.00,0.20,1.00,0.00}
+	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
+		Gray,105,125,145/0.55,0.00,0.00,0.50;%
+		Orange,250,165,0/0.00,0.20,1.00,0.00}
 % Secondary colors
-\providecolorset[named]{RGB/cmyk}{BFH}{}{%
-  DarkGreen,85,100,85/0.60,0.20,0.60,0.35;%
-  MediumGreen,105,150,115/0.55,0.00,0.55,0.10;%
-  LightGreen,140,175,130/0.40,0.00,0.50,0.05;%
-  DarkBlue,80,110,150/0.70,0.40,0.00,0.15;%
-  MediumBlue,105,155,190/0.55,0.10,0.00,0.10;%
-  LightBlue,135,185,200/0.40,0.00,0.10,0.05;%
-  DarkPurple,100,80,120/0.60,0.80,0.05,0.15;%
-  MediumPurple,130,90,125/0.35,0.70,0.10,0.15;%
-  LightPurple,160,135,170/0.30,0.45,0.05,0.00;%
-  DarkOcher,120,100,80/0.35,0.45,0.65,0.25;%
-  MediumOcher,150,130,95/0.25,0.30,0.60,0.15;%
-  LightOcher,185,145,100/0.10,0.25,0.60,0.10;%
-  DarkRed,180,20,40/0.05,1.00,0.80,0.05;%
-  MediumRed,210,90,80/0.00,0.75,0.60,0.10;%
-  LightRed,255,145,125/0.05,0.50,0.45,0.05}%
+	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
+		DarkGreen,85,100,85/0.60,0.20,0.60,0.35;%
+		MediumGreen,105,150,115/0.55,0.00,0.55,0.10;%
+		LightGreen,140,175,130/0.40,0.00,0.50,0.05;%
+		DarkBlue,80,110,150/0.70,0.40,0.00,0.15;%
+		MediumBlue,105,155,190/0.55,0.10,0.00,0.10;%
+		LightBlue,135,185,200/0.40,0.00,0.10,0.05;%
+		DarkPurple,100,80,120/0.60,0.80,0.05,0.15;%
+		MediumPurple,130,90,125/0.35,0.70,0.10,0.15;%
+		LightPurple,160,135,170/0.30,0.45,0.05,0.00;%
+		DarkOcher,120,100,80/0.35,0.45,0.65,0.25;%
+		MediumOcher,150,130,95/0.25,0.30,0.60,0.15;%
+		LightOcher,185,145,100/0.10,0.25,0.60,0.10;%
+		DarkRed,180,20,40/0.05,1.00,0.80,0.05;%
+		MediumRed,210,90,80/0.00,0.75,0.60,0.10;%
+		LightRed,255,145,125/0.05,0.50,0.45,0.05}%
+}
 
 % Colors for online applications (only available in RGB)
-\definecolorset[named]{RGB}{BFH}{}{%
+\definecolorset[named]{RGB}{BFH-}{}{%
   GrayPrimary,105,125,145;%
   OrangePrimary,250,165,0;%
   GrayLogo,105,125,145;%
@@ -70,27 +106,26 @@
   OrangeGraphic,250,165,0;%
   GrayDark,60,60,60}
  
-\newcommand\crule[1][black]{\textcolor{#1}{\rule{2em}{1em}}}
-\newcommand\colorBox[1]{\crule[#1]\hspace{0.5em}\texttt{#1}}
-
-\newcommand\bfhcolorPalette[1]{%
-  \begin{tabular}{lll}
-    \colorBox{BFHDarkBlue} & \colorBox{BFHMediumBlue} & \colorBox{BFHLightBlue} \\
-    \colorBox{BFHDarkGreen} & \colorBox{BFHMediumGreen} & \colorBox{BFHLightGreen} \\
-    \colorBox{BFHDarkPurple} & \colorBox{BFHMediumPurple} & \colorBox{BFHLightPurple} \\
-    \colorBox{BFHDarkOcher} & \colorBox{BFHMediumOcher} & \colorBox{BFHLightOcher} \\
-    \colorBox{BFHDarkRed} & \colorBox{BFHMediumRed} & \colorBox{BFHLightRed} \\[1em]
-
-    \colorBox{BFHGrayDark} &  \colorBox{BFHGray} & \colorBox{BFHGrayPrimary} \\
-    \colorBox{BFHGrayText} &  &  \\[1em]
-
-    \colorBox{BFHOrangeGraphic} & \colorBox{BFHOrange} & \colorBox{BFHOrangePrimary} \\
-    \colorBox{BFHOrange1Text} & \colorBox{BFHOrange2Text}  \\[1em]
-
-    \colorBox{BFHGray1} &  \colorBox{BFHGray2} & \colorBox{BFHGray3} \\
-    \colorBox{BFHGray4} &  \colorBox{BFHGray5} &  \\[1em]
-
-    \colorBox{BFHCyanLogo} & \colorBox{BFHOrangeLogo} &  \colorBox{BFHGrayLogo}\\
-  \end{tabular}
+%Define the demo commands only if requested. Generally there's no use in defining these
+\bool_if:NT \g_ptxcd_color_demo_bool {
+	\newcommand\crule[1][black]{\textcolor{#1}{\rule{2em}{1em}}}
+	\newcommand\colorBox[1]{\crule[#1]\hspace{0.5em}\texttt{#1}}
+	\newcommand\bfhcolorPalette[1]{%
+	  \begin{tabular}{lll}
+	    \colorBox{BFH-DarkBlue} & \colorBox{BFH-MediumBlue} & \colorBox{BFH-LightBlue} \\
+	    \colorBox{BFH-DarkGreen} & \colorBox{BFH-MediumGreen} & \colorBox{BFH-LightGreen} \\
+	    \colorBox{BFH-DarkPurple} & \colorBox{BFH-MediumPurple} & \colorBox{BFH-LightPurple} \\
+	    \colorBox{BFH-DarkOcher} & \colorBox{BFH-MediumOcher} & \colorBox{BFH-LightOcher} \\
+	    \colorBox{BFH-DarkRed} & \colorBox{BFH-MediumRed} & \colorBox{BFH-LightRed} \\[1em]
+	    \colorBox{BFH-GrayDark} &  \colorBox{BFH-Gray} & \colorBox{BFH-GrayPrimary} \\
+	    \colorBox{BFH-GrayText} &  &  \\[1em]
+	    \colorBox{BFH-OrangeGraphic} & \colorBox{BFH-Orange} & \colorBox{BFH-OrangePrimary} \\
+	    \colorBox{BFH-Orange1Text} & \colorBox{BFH-Orange2Text}  \\[1em]
+	    \colorBox{BFH-Gray1} &  \colorBox{BFH-Gray2} & \colorBox{BFH-Gray3} \\
+	    \colorBox{BFH-Gray4} &  \colorBox{BFH-Gray5} &  \\[1em]
+	    \colorBox{BFH-CyanLogo} & \colorBox{BFH-OrangeLogo} &  \colorBox{BFH-GrayLogo}\\
+	  \end{tabular}
+	}
 }
 
+\endinput
