@@ -5,7 +5,7 @@
 \RequirePackage{anyfontsize}
 
 \ifPDFTeX
-  \RequirePackage{nunito}
+	\RequirePackage{nunito}
 	\let\sfdefault\rmdefault
 	\RequirePackage{sourceserifpro}
 	\RequirePackage[T1]{fontenc}
@@ -21,11 +21,16 @@
 	}
 	\IfFontExistsTF{UnitRoundedPro}{
 		\setsansfont{UnitRoundedPro}[
-			BoldFont=*-Medi,
+			UprightFont =*-Light,
+			ItalicFont = *-LightItalic
+			BoldFont=*,
 		]
 	}{
-		\setsansfont{Nunito}
+		\setsansfont{Nunito-Light}[
+			BoldFont=Nunito
+		]
 	}
+	\newcommand*{\ltseries}{\fontseries{l}\selectfont}
 \fi
 
 \endinput
