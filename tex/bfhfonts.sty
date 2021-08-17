@@ -22,12 +22,15 @@
 	\IfFontExistsTF{UnitRoundedPro}{
 		\setsansfont{UnitRoundedPro}[
 			UprightFont =*-Light,
-			ItalicFont = *-LightItalic
+			ItalicFont = *-LightItalic,
 			BoldFont=*,
 		]
 	}{
-		\setsansfont{Nunito-Light}[
-			BoldFont=Nunito
+		\setsansfont{Nunito}[
+		  UprightFont = *-Light,
+		  ItalicFont  = *-LightItalic,
+			BoldFont    = *,
+			BoldItalicFont = *-BoldItalic,
 		]
 	}
 	\newcommand*{\ltseries}{\fontseries{l}\selectfont}
