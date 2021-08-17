@@ -1,0 +1,130 @@
+%============================ MAIN DOCU =================================
+% define document class
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[
+%	invert-title=true,
+%	titlepage=false,
+%	titleimage-ratio=34
+]{bfhpub}				% KOMA-script report
+%---------------------------------------------------------------------------
+%---------------------------------------------------------------------------
+% Documents paths
+%---------------------------------------------------------------------------
+\makeatletter
+\def\input@path{{content/}}
+%or: \def\input@path{{/path/to/folder/}{/path/to/other/folder/}}
+\makeatother
+%-----------------  Base packages     --------------------------------------
+% Include Packages
+\usepackage[french,ngerman,main=english]{babel}
+%---------------------------------------------------------------------------
+% Hyperref Package (Create links in a pdf)
+%---------------------------------------------------------------------------
+\usepackage[
+	hidelinks
+  ,plainpages=false
+  ,pdfpagelabels
+  ,pdfusetitle
+  ,hypertexnames = {true},	% no failures "same page(i)"
+]{hyperref}
+
+
+\newcommand*{\pkg}[1]{\texttt{#1}}
+\newcommand*{\cls}[1]{\texttt{#1}}
+\newcommand*{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+  %----------------  BFH tile page   -----------------------------------------
+  \title{BFHpub}
+  \subtitle{A demo document and documentation for the BFH-CI class for print publications}
+  \author{LastName1, FirstName1 \and LastName2, FirstName2\thanks{test}}
+  \subject{Subject}
+  \publishers{publishers}
+  \institution{Bern University of Applied Sciences}
+  \department{Technik und Informatik}
+  \institute{Mikro- und Medizintechnik}
+  \version{0.2}
+  %The starred variant will automatically scale and clip the image. the non-starred one will allow you to set the size yourself
+  \titlegraphic*{\includegraphics{example-image}}
+  
+  \maketitle
+  %------------ TABLEOFCONTENTS ---------------
+  \tableofcontents
+ 
+
+\section{Class options}
+The documentclass bfhpub only provides the \code{class} option.
+This allows users to select the base document class.
+The initial value is set to \code{class=scrartcl}.
+
+The class requires \KOMAScript{}. This limits the available values for that option to \code{scrartcl}, \code{scrreprt} or \code{scrbook}.
+The values representing \LaTeX's base classes (article/book/report) will be replaced by the corresponding \KOMAScript{} class.
+
+All non recognized options are passed to the base class.
+
+
+\section{BFHlayout options}
+The \pkg{bfhlayout} package is providing the base layout.
+The \cls{bfhpub} class is only passing the class options to that package.
+
+\begin{description}
+	\item[titleimage-ratio=] This choice key accepts the values \code{12} (1:2),\code{13} (1:3), \code{23} (2:3), \code{34} (3:4), \code{56} (5:6) , \code{1011} (10:11).
+	It will adjust the size of the colored area or titlegraphic on the titlepage.
+	
+	The value is initialized to \code{titleimage-ratio=12}. the value will be ignored if no titlepage is generated e.\,g. with \code{titlepage=false}.
+
+	\item[invert-title=true/false] This switch toggles the color of text \& logo on the titlepage. If set to true, the base colors of titlepage (BFH-Orange/BFH-Gray) are switched.
+\end{description}
+
+\section{BFHlogo}
+bfhlayout 
+
+\section{BFHtabular}
+
+BFH-CI should used colored tabulars. It combined all necessary adjustments in the \verb+\setupBFHtabular+ macro. It will adjust the rowcolor using \pkg{xcolor}. To use the recommended tabular setup one could use
+
+\begin{verbatim}
+\begin{table}
+	\centering
+	\setupBFHtabular
+	\begin{tabular}{lll}
+	\rowcolor{BFH-tablehead}
+	Header 1&Header 2&Header3\\\hline
+	Content 11&Content 12&Content 13\\\hline
+	Content 21&Content 22&Content 23
+	\end{tabular}
+	\caption{table caption}
+	\label{table-label}
+\end{table}
+\end{verbatim}
+
+\begin{table}[h]
+	\centering
+	\setupBFHtabular
+	\begin{tabular}{lll}
+		\rowcolor{BFH-tablehead}
+		Header 1&Header 2&Header3\\\hline
+		Content 11&Content 12&Content 13\\\hline
+		Content 21&Content 22&Content 23
+	\end{tabular}
+	\caption{table caption}
+	\label{table-label}
+\end{table}
+
+To simplify the usage the \pkg{bfhlayout} also provides a \verb+BFHtabular+ environment. The upper example would be equal to:
+
+\begin{verbatim}
+\begin{table}
+	\begin{BFHtabular}{lll}
+	Header 1&Header 2&Header3\\
+	Content 11&Content 12&Content 13\\
+	Content 21&Content 22&Content 23
+	\end{BFHtabular}
+	\caption{table caption}
+	\label{table-label}
+\end{table}
+\end{verbatim}
+
+
+\end{document}
