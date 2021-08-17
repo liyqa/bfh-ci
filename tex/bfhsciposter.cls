@@ -127,7 +127,7 @@
 	\RequirePackage{bfhlogo}
 }{
 	%TODO warning
-	\box_new:N \l_ptxcd_logo_box
+	\box_new:N \g__ptxcd_logo_box
 }
 \RequirePackage{tikz}
 \usetikzlibrary{calc}
@@ -338,16 +338,16 @@
 	\bool_if:NTF \g__ptxcd_LogoInHead_bool {
 		\node[inner~sep=\z@,anchor=south~west] (footerlogo) at (bottomleft) {\rule{0pt}{\g_ptxcd_footheight_dim}};
 	}{
-		\box_resize_to_ht_plus_dp:Nn \l_ptxcd_logo_box {\g_ptxcd_footheight_dim}
+		\box_gresize_to_ht_plus_dp:Nn \g__ptxcd_logo_box {\g_ptxcd_footheight_dim}
 		\node[anchor=south~ west, inner~ sep=\z@] (footerlogo) at (bottomleft) {
-			\box_use:N  \l_ptxcd_logo_box\rule{\footerhsep}{\z@}
+			\box_use:N  \g__ptxcd_logo_box\rule{\footerhsep}{\z@}
 		};
 	}
 	\node[anchor=base~ west,inner~sep=0pt] (infofooter) at (footerlogo.south~east) {
 	\parbox[b]{\dim_eval:n {\contentwidth
 			-\box_wd:N \g_ptxcd_footergraphics_box
 			\bool_if:NF \g__ptxcd_LogoInHead_bool {
-				-\box_wd:N \l_ptxcd_logo_box
+				-\box_wd:N \g__ptxcd_logo_box
 				-\footerhsep
 			}
 			\tl_if_empty:NF \g_ptxcd_poster_qrcode_tl {-\g_ptxcd_footheight_dim-\footerhsep}
@@ -428,8 +428,8 @@
 	\hbox_gset_to_wd:Nnn \g_ptxcd_title_box {\contentwidth} {
 		\usekomafont{disposition}\usekomafont{title}
 		\bool_if:NTF \g__ptxcd_LogoInHead_bool {
-				\box_resize_to_ht:Nn \l_ptxcd_logo_box {\g_ptxcd_footheight_dim}
-				\dim_set:Nn \l_tmpb_dim {\dim_max:nn {\box_wd:N \g_ptxcd_titlegraphic_box} {\box_wd:N \l_ptxcd_logo_box} - \g__ptxcd_titlegraphic_sep_dim}
+				\box_gresize_to_ht:Nn \g__ptxcd_logo_box {\g_ptxcd_footheight_dim}
+				\dim_set:Nn \l_tmpb_dim {\dim_max:nn {\box_wd:N \g_ptxcd_titlegraphic_box} {\box_wd:N \g__ptxcd_logo_box} - \g__ptxcd_titlegraphic_sep_dim}
 			}
 			{
 				\dim_set:Nn \l_tmpb_dim {\dim_compare:nTF {\box_wd:N \g_ptxcd_titlegraphic_box = 0pt} {0pt} {\box_wd:N \g_ptxcd_titlegraphic_box - \g__ptxcd_titlegraphic_sep_dim}}
@@ -438,7 +438,7 @@
 		\contentwidth}
 		\box_if_empty:NF \g_ptxcd_titlegraphic_box {
 			\bool_if:NTF \g__ptxcd_LogoInHead_bool
-				{\raisebox{-\height} {\box_use:N \l_ptxcd_logo_box}}
+				{\raisebox{-\height} {\box_use:N \g__ptxcd_logo_box}}
 				{\raisebox{-\height} {\box_use:N \g_ptxcd_titlegraphic_box}}
 			\hspace{\g__ptxcd_titlegraphic_sep_dim}
 		}
