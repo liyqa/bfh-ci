@@ -32,7 +32,6 @@
 	\dim_new:N \g__ptxcd_beamer_logosep_dim
 	\dim_new:N \l__ptxcd_beamer_extraindent_dim
 	\dim_new:N \g__ptxcd_beamer_sep_dim
-	\box_new:N \g__ptxcd_logo_box
 }
 
 
@@ -70,7 +69,7 @@
 
 \defbeamertemplate*{title~page~logo}{BFH}{
 	\skip_vertical:n {.333\g__ptxcd_logo_height_dim }
-	\leavevmode\box_use:N \l_ptxcd_logo_box\par\nointerlineskip
+	\leavevmode\box_use:N \g__ptxcd_logo_box\par\nointerlineskip
 	\skip_vertical:n {\c_zero_dim plus 1 fill}
 }
 
