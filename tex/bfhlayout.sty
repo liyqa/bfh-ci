@@ -179,6 +179,7 @@
 \ExplSyntaxOff
 %% ============================== BFH Item List ==============================
 %%
+\@ifundefined {scr@fnt@labelitemi}{\newkomafont{labelitemi}{}}{}
 \setkomafont{labelitemi}{\color{BFH-Orange}}
 \renewcommand*{\labelitemi}{{\usekomafont{labelitemi}\raise1.25pt\hbox{$\blacktriangleright$}}}
 %%
