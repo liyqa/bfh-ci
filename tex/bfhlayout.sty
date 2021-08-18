@@ -70,6 +70,7 @@
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
 \RequirePackage{bfhfonts}
+\RequirePackage{graphicx}
 %%
 %% ====================== In Package Translations ================================
 %% -----------------------
@@ -349,8 +350,6 @@
 \renewcommand*{\maketitle}[1][1]{
 	\def\and{,~ }
 	\cs_if_exist_use:N \ptxcd_pass_TitleData:
-	\show\if@titlepage
-	\show\if@titlepageiscoverpage
 	\if@titlepage
 		\begin{titlepage}
 			\setcounter{page}{%
