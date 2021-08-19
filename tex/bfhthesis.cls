@@ -1,191 +1,114 @@
+\def\fileversion{0.08}
+\def\filedate{2021/08/17}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{bfhthesis}[2021/02/07 BFH thesis class]
+\RequirePackage{expl3}
+\ProvidesExplClass{bfhthesis}
+{\filedate}{\fileversion}{Publications using Corporate Design of BFH (BFH-CI)}
 
-%% The package provides hooks for the execution of commands before or after loading files, classes or packages.
-\RequirePackage{scrlfile}
-% For if clauses
-\RequirePackage{ifthen}
-% For calculations
-\RequirePackage{calc}
-%% Option Processing START
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Process Options created for bfharticle
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\RequirePackage{l3keys2e}
 
-%% bfhcolors
-\DeclareOption{coated}{\PassOptionsToClass{coated}{bfhcolors}}
-% Pass all other Options to scrartcl
-\DeclareOption*{\PassOptionsToClass{\CurrentOption}{scrreprt}}
-\ProcessOptions\relax
-%% Option Processing END
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\AfterClass{scrreprt}{\renewcommand{\maketitle}{\@titleWithSplendit}%
-  % \ATEndOf.. is necessary in order to make scrbook commands like \maketitle
-  % visible
-}% End ``AfterClass''
+\str_const:Nn \c__ptxcd_base_str {pub}
+\tl_new:N \g_ptxcd_pub_class_tl
 
-\LoadClass{scrreprt}
-%% Pass DIV-Value here, not in the template!
-%\KOMAoptions{DIV=20,footinclude=on,headinclude=on}
-%% Include header and footer into the typearea.
-%% Otherwise header or footer could be outside paper
-%\KOMAoptions{footinclude=on,headinclude=on}
+\prop_new:N \g_ptxcd_clsopts_prop
+\prop_new:N \g_ptxcd_unknown_clsopts_prop
+\prop_gput:Nnn \g_ptxcd_clsopts_prop {titlepage} {firstiscover}
+\prop_gput:Nnn \g_ptxcd_clsopts_prop {captions} {nooneline}
 
-%% Loading BFH specific packages
-\RequirePackage{bfhhelpers}
-\RequirePackage{bfhcolors}
-\RequirePackage{bfhfonts}
-\RequirePackage{bfhlayout}
-\RequirePackage{bfhenvironments}
+\bool_new:N \g_ptxcd_geometry_bool
+\bool_new:N \g_ptxcd_custommargins_bool
 
-%% Loading packages for internationalization
-\RequirePackage{translations}
-\LoadDictionary{bfhtranslations}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% General Variable Definitions
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%
-%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% General Command Definitions
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Colors
-%% Secondary Color for Graphics, Tables etc.
-%% Naming: BFH*Color*light|middle|dark, e.g. BFHGreenDark, BFHBlueLight, etc.
-%% Possible Color Values: Green, Blue, Purple, Ocher  -- see bfhcolors.sty
-\providecommand{\seccolor}{BFH-LightGreen}  % -- default value
-%\providecommand{\declarationOfAuthorship}{\@declarationOfAuthorship} 
-%%
-%% Set proper default heading color
-%%
-\renewcommand{\@defaultheadingcolor}{BFH-GrayPrimary}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Begin class style definitions
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%
-%%
-%\renewcommand*\sectionpagestyle{bfhArticle-body} 
-%\renewcommand*\titlepagestyle{plain}
-\setlength{\parindent}{0pt}
-%\setlength{\parskip}{2pt}
-\renewcommand{\baselinestretch}{1.15}
-
-%\pagestyle{scrheadings}
-\setkomafont{pagehead}{\normalfont\sffamily}
-\setkomafont{pagefoot}{\normalfont\sffamily\scriptsize}
-\setlength{\topmargin}{1em}
-\setcounter{tocdepth}{2}
-\setcounter{secnumdepth}{2}
-\automark*{chapter}
-%% ----------------------- TOC Style
-\RedeclareSectionCommand[%
-    ,beforeskip=1.15em plus 1pt%
-    ,tocentryformat=\normalfont%
-]{section}
-
-\RedeclareSectionCommand[%
-  ,tocindent=2.38em%
-  ,tocnumwidth=3.38em%
-]{subsection}
-
-\DeclareTOCStyleEntry[%
-    ,dynnumwidth=true%
-    ,numwidth=2.38em
-    ,numsep=\skillmon@numsep%
-    ,pagenumberbox=\skillmon@pagenumberbox%
-]{tocline}{table}
-
-\DeclareTOCStyleEntry[%
-    ,dynnumwidth=true%
-    ,numwidth=2.38em%
-    ,numsep=\skillmon@numsep%
-    ,pagenumberbox=\skillmon@pagenumberbox%
-]{tocline}{figure}
-
-
-%% ----------------------- Default style
-% \makeatletter
- \ihead*{\includegraphics[height=14mm]{\Logoplain}}
-% \ohead{}  % clear the outer head
-% \chead{}
-%% \pagemark
-\ofoot*{\GetTranslation{page-of-pages}}  % the pagenumber in the outer part of the foot, also on plain pages
-% \ofoot{}  % the pagenumber in the outer part of the foot, also on plain pages
-% \cfoot{}%
-% \ifoot{} % Name and title beneath each other in the inner part of the foot
-% \makeatother
-%% -----------------------
-
-%====================== TITLE for BFH Thesis ===================================
-\makeatletter%
-\newcommand{\@titleWithSplendit}{%
-  \thispagestyle{empty}%
-  \storeareas\areadefaults
-  \areaset[current]{\paperwidth}{\paperheight}
-
-  \begin{titlepage}
-  {\parskip=0pt % switch off parskip
-
-  \titlesplendid
-
-  \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
-  \@ifauthorvariable{titleheadingcolor}{ % true
-    \noindent\textcolor{\vars@titleheadingcolor}{\Huge\bfseries\@title}
-  }{ % false
-    \noindent\textcolor{\@defaultheadingcolor}{\Huge\bfseries\@title}
-  }
-  \end{minipage}
-
-  \@ifauthorvariable{subtitle}{
-    \par\bigskip
-    \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
-    \@ifauthorvariable{titleheadingcolor}{ % true
-       \noindent\textcolor{\vars@titleheadingcolor}{\Large\bfseries\vars@subtitle}
-    }{ % false
-       \noindent\textcolor{\@defaultheadingcolor}{\Large\bfseries\vars@subtitle}
-    }
-    \end{minipage}
-  }{ }
-  
-  \par\vskip70pt
-  
-  \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
-  \textcolor{BFH-Gray}{\large
-    \begin{tabular}{@{}p{0.3\textwidth}|p{0.01\textwidth}l}%
-    \@ifauthorvariable{degreeprogramme}{%
-      \GetTranslation{Degreeprogramme} & &\vars@degreeprogramme\\
-    }{}% ENDIF
-		\GetTranslation{Author}  & & \@author \\
- 		\GetTranslation{Advisor}  &  & \vars@advisor \\
-    \@ifauthorvariable{coadvisor}{%	
-      \GetTranslation{Co-advisor} & &\vars@coadvisor\\
-    }{}% ENDIF
-		\@ifauthorvariable{projectpartner}{%
-      \GetTranslation{Project partner} & & \vars@projectpartner\\
-    }{}% ENDIF
-    \@ifauthorvariable{expert}{%
-      \GetTranslation{Expert} & & \vars@expert\\
-    }{}% ENDIF
-    \end{tabular}
-    }
-  \end{minipage}
-   
-  \par\vskip40pt
-  \hspace*{\titleborder@left}\begin{minipage}{\linewidth-\titleborder@left-2\parskip-\medskipamount-70pt}
-    \noindent\textcolor{BFH-Gray}{\large\GetTranslation{version-of-date}}
-  \end{minipage}
- 
- \vfill
-
- \titlefooter
- \par\vskip70pt
- } % end no parskip env
- \end{titlepage}
-
- \cleardoublepage
- \areadefaults
-
+\keys_define:nn {ptxcd/pub} {
+	class .choice:,
+	class/report .meta:n = {class=scrreprt},
+	class/scrreprt .code:n  = \tl_gset:Nn \g_ptxcd_pub_class_tl {scrreprt},
+	class/article .meta:n = {class=scrartcl},
+	class/scrartcl .code:n  = \tl_gset:Nn \g_ptxcd_pub_class_tl {scrartcl},
+	class/book .meta:n = {class=scrbook},
+	class/scrbook .code:n  = \tl_gset:Nn \g_ptxcd_pub_class_tl {scrbook},
+	class .initial:n = scrreprt,
+	department .choice:,
+	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
+	department .initial:n = default,
+	department / unknown .code:n = {
+			\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}
+		},
+	unknown .code:n = {\prop_gput:NVn \g_ptxcd_unknown_clsopts_prop \l_keys_key_tl {#1}},
 }
-\makeatother
+
+\ProcessKeysOptions{ptxcd/pub}
+
+\prop_map_inline:Nn \g_ptxcd_clsopts_prop {
+	\tl_if_empty:nTF {#2}
+	{\PassOptionsToClass  {#1} {\g_ptxcd_pub_class_tl}}
+	{\clist_map_inline:nn {#2} {\PassOptionsToClass  {#1=##1} {\g_ptxcd_pub_class_tl}}}
+}
+
+\LoadClass{\g_ptxcd_pub_class_tl}
+
+
+\prop_map_inline:Nn \g_ptxcd_unknown_clsopts_prop {
+	\cs_if_exist:cT {KV@KOMA.\g_ptxcd_pub_class_tl.cls@#1} {
+		\tl_if_empty:nTF {#2}
+		{\KOMAoptions{#1}}
+		{\KOMAoption{#1}{#2}}
+	}
+}
+
+\PassOptionsToPackage{type=thesis}{bfhlayout}
+\RequirePackage{bfhlayout}
+
+\def\advisor#1{\def\@advisor{#1}}
+\def\coadvisor#1{\def\@coadvisor{#1}}
+\def\projectpartner#1{\def\@projectpartner{#1}}
+\def\expert#1{\def\@expert{#1}}
+\def\degreeprogramme#1{\def\@degreeprogramme{#1}}
+
+\ExplSyntaxOff
+
+\providecommand{\doade}{German}
+\providecommand{\doafr}{French}
+\providecommand{\doaen}{English}
+
+\DeclareTranslationFallback{doa-heading}{Declaration of Authorship}
+\DeclareTranslation{German}{doa-heading}{Eigenständigkeitserklärung}
+\DeclareTranslation{French}{doa-heading}{D\'eclaration sur l'honneur}
+
+\DeclareTranslationFallback{doa-body}{I hereby declare that I have written this thesis independently and have not used any sources or aids other than those acknowledged.\par
+	All statements taken from other writings, either literally or in essence, have been marked as such.\par
+	I hereby agree that the present work may be reviewed in electronic form using appropriate software.}
+
+\DeclareTranslation{German}{doa-body}{Hiermit erkläre ich, dass ich die hier vorliegende Arbeit selbstständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt habe.\par
+	Sämtliche Ausführungen, die anderen Schriften wörtlich oder sinngemäß entnommen wurden, habe ich als solche kenntlich gemacht.\par
+	Hiermit stimme ich zu, dass die vorliegende Arbeit in elektronischer Form mit entsprechender Software überprüft wird.}
+
+\DeclareTranslation{French}{doa-body}{Je d\'eclare par la pr\'esente avoir r\'edig\'e cette thèse de mani\`ere ind\'ependante et n'avoir utilis\'e aucune autre source ou aide que celles qui sont mentionn\'ees.\par
+	Toutes les d\'eclarations tir\'ees d'autres \'ecrits, litt\'eralement ou en substance, ont \'et\'e marqu\'ees comme telles.\par
+	J'accepte par la pr\'esente que le pr\'esent travail puisse \^etre revu sous forme \'electronique \`a l'aide de logiciels appropri\'es.}
+
+%====================== Declaration of Authorship for BFH Thesis ===================================
+
+\makeatletter%
+\providecommand{\declarationOfAuthorship}{
+	\clearpage
+	\thispagestyle{plain}
+	\chapter*{\GetTranslation{doa-heading}}
+	\begingroup
+	\KOMAoptions{parskip=full}
+	\GetTranslation{doa-body}
+
+	\par\vskip4\baselineskip
+	\@date \hfill \@author
+	\par\vskip4\baselineskip
+
+	\hfill\rule[.4\textwidth]{.5\textwidth}{1pt}
+	\endgroup
+} % End declarationOfAuthorship
+\ExplSyntaxOn
+
+
+%custom config depends on department_str
+\file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}
+
+\endinput
+%End of class bfhthesis.cls
