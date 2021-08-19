@@ -195,7 +195,8 @@
 		]{title~rule}
 	\end{beamercolorbox}
 	\vskip.5\baselineskip
-	\begin{beamercolorbox}[#1]{title~page.bottom}
+	\begin{beamercolorbox}[wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,
+		rightskip=\beamer@rightmargin,#1]{title~page.bottom}
 		{\usebeamerfont{title}\inserttitle\par}%
 		\ifx\insertsubtitle\@empty%
 		\else%
