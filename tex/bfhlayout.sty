@@ -512,7 +512,7 @@
 	{\usekomafont{title}\@title\par}
 	\ifx\@subtitle\@empty\else{\medskip\usekomafont{subtitle}\@subtitle\par}\fi
 	\bigskip
-	\tl_if_eq:NnTF \g_ptxcd_pubType_tl {thesis} {
+	\exp_args:NV \tl_if_eq:nnTF \g_ptxcd_pubType_tl {thesis} {
 		 \begin{tabular}{@{}p{0.25\linewidth}@{\quad}p{\dimexpr.75\linewidth-1em}}%
 			\ifx\@degreeprogramme\@empty\else
 				\GetTranslation{Degreeprogramme} &\@degreeprogramme\\
