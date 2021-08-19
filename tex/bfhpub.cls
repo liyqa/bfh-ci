@@ -27,9 +27,6 @@
 	class/book .meta:n = {class=scrbook},
 	class/scrbook .code:n  = \tl_gset:Nn \g_ptxcd_pub_class_tl {scrbook},
 	class .initial:n = scrartcl,
-	type .choices:nn = {publication} {\tl_gset_eq:NN \g_ptxcd_pubType_tl \l_keys_choice_tl},%TODO
-	type / intern .code:n = {\keys_set:nn {ptxcd/pub}  {titlepage=false}},
-	type .initial:n = publication,
 	department .choice:,
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
 	department .initial:n = default,

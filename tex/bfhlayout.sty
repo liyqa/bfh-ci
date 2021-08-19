@@ -44,6 +44,9 @@
 	monolingual .meta:n = {logo-language=default},
 	logofile .tl_gset:N = \g_ptxcd_logofile_tl,
 	logofile .initial:n = example-image,
+	type .choices:nn = {publication,thesis} {\tl_gset_eq:NN \g_ptxcd_pubType_tl \l_keys_choice_tl},
+	type / intern .code:n = {\keys_set:nn {ptxcd/pub}  {titlepage=false}},
+	type .initial:n = publication,
 }
 
 \ExplSyntaxOff
@@ -505,18 +508,39 @@
 \newcommand*{\versionformat}[1]{\enskip(#1)}
 
 \cs_new:Nn 	\__ptxcd_print_title: {
-\usekomafont{disposition}
-{\usekomafont{title}\@title\par}
-\ifx\@subtitle\@empty\else{\medskip\usekomafont{subtitle}\@subtitle\par}\fi
-\bigskip
-\ifx\@subject\@empty\else{\usekomafont{subject}\@subject\par\smallskip}\fi
-\ifx\@author\@empty\else{\usekomafont{author}\@author\par\smallskip}\fi
-{
-\usekomafont{date}
-\ifx\@version\@empty\@date\else\GetTranslation{version-of-date}\fi
-\par\smallskip
-}
-\ifx\@publishers\@empty\else{\usekomafont{publishers}\@publishers\par}\fi
+	\usekomafont{disposition}
+	{\usekomafont{title}\@title\par}
+	\ifx\@subtitle\@empty\else{\medskip\usekomafont{subtitle}\@subtitle\par}\fi
+	\bigskip
+	\tl_if_eq:NnTF \g_ptxcd_pubType_tl {thesis} {
+		 \begin{tabular}{@{}p{0.25\linewidth}@{\quad}p{\dimexpr.75\linewidth-1em}}%
+			\ifx\@degreeprogramme\@empty\else
+				\GetTranslation{Degreeprogramme} &\@degreeprogramme\\
+			\fi
+			\GetTranslation{Author}  & \@author \\
+			\ifx\@advisor\@empty\else
+			\GetTranslation{Advisor}  & \@advisor \\
+			\fi
+			\ifx\@coadvisor\@empty\else
+				\GetTranslation{Co-advisor} &\@coadvisor\\
+			\fi
+			\ifx\@projectpartner\@empty\else
+				\GetTranslation{Project~partner} &\@projectpartner\\
+			\fi
+			\ifx\@expert\@empty\else
+				\GetTranslation{Expert} & \@expert\\
+			\fi
+		\end{tabular}\par\medskip
+	}{
+		\ifx\@subject\@empty\else{\usekomafont{subject}\@subject\par\smallskip}\fi
+		\ifx\@author\@empty\else{\usekomafont{author}\@author\par\smallskip}\fi
+	}
+	{
+		\usekomafont{date}
+		\ifx\@version\@empty\@date\else\GetTranslation{version-of-date}\fi
+		\par\smallskip
+	}
+	\ifx\@publishers\@empty\else{\usekomafont{publishers}\@publishers\par}\fi
 }
 
 \ExplSyntaxOff
