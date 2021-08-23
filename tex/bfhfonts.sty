@@ -1,10 +1,14 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bfhfonts}[2021/02/06 -- v1.0.0 BFH style package (fonts)]
+\ProvidesPackage{bfhfonts}[2021/08/10 v2.0.0 BFH-CI (fonts Module)]
 
 \RequirePackage{iftex}
 \RequirePackage{anyfontsize}
 
 \ifPDFTeX
+	\RequirePackage{nunito}
+	\let\sfdefault\rmdefault
+	\RequirePackage{sourceserifpro}
+	\RequirePackage[T1]{fontenc}
 \else
 	\RequirePackage{fontspec}
 	\IfFontExistsTF{UnitSlabPro}{
@@ -12,83 +16,24 @@
 			BoldFont=*-Bold,
 			ItalicFont=*-Italic,
 		]
-	}{}
+	}{
+		\RequirePackage{sourceserifpro}
+	}
 	\IfFontExistsTF{UnitRoundedPro}{
 		\setsansfont{UnitRoundedPro}[
-		BoldFont=*-Medi,
+			UprightFont =*-Light,
+			ItalicFont = *-LightItalic,
+			BoldFont=*,
 		]
-	}{}
+	}{
+		\setsansfont{Nunito}[
+		  UprightFont = *-Light,
+		  ItalicFont  = *-LightItalic,
+			BoldFont    = *,
+			BoldItalicFont = *-BoldItalic,
+		]
+	}
+	\newcommand*{\ltseries}{\fontseries{l}\selectfont}
 \fi
-
-
-% Alternatives?: Arev (very wide), Fira Sans (light), Iowa (``strange'' letter y)
-% https://en.bestfonts.pro/font/ossem
-% Computer Modern
-%\newcommand{\testfont}{ComputerModern}
-%\RequirePackage{cmbright} % cmbright ist a quite light font, compared to lucida
-%\newcommand{\printfont}{cmbright}% Print the font package
-%%
-% Arev
-%\newcommand{\testfont}{Arev}
-%\RequirePackage{arev} % Very wide
-%%
-% FiraSans
-%\newcommand{\testfont}{FiraSans}
-%\RequirePackage[sfdefault]{FiraSans}
-%\RequirePackage{newtxsf}
-%%
-% LX Fonts
-%\newcommand{\testfont}{LXFonts}
-%\RequirePackage{lxfonts}
-%%
-%% Kepler
-%\newcommand{\testfont}{Kepler}
-%\RequirePackage[sfmath]{kpfonts} %% sfmath option only to make math in sans serif. Probablye only for use when base font is sans serif.
-%\renewcommand*\familydefault{\sfdefault} %% Only if the base font of the document is to be sans serif
-%\newcommand{\testfont}{Helvetica/Arial}
-%\RequirePackage[helvet]{sfmath}
-%\RequirePackage[scaled=0.86]{beramono} % for code listings
-%\RequirePackage[scaled=1]{helvet}
-%% NewTX
-%\newcommand{\testfont}{New~TX}
-%\RequirePackage{newtxtext}
-%\RequirePackage{newtxmath}
-%\RequirePackage{newtxsf}
-%\RequirePackage{newtxtt}
-%\renewcommand*\familydefault{\sfdefault} %% Only if the base font of the document is to be sans serif
-%\renewcommand{\rmdefault}{\sfdefault}
-%\RequirePackage{sfmath}
-
-%\usepackage[T1]{fontenc}
-%\newcommand{\testfont}{LModern}
-%\usepackage{lmodern}
-%\usepackage[cm]{sfmath}
-%\renewcommand*\familydefault{\sfdefault}
-%\usepackage{lm-math}
-%\usepackage{newtxtext}
-%\usepackage{newtxmath}
-%\usepackage{newtxsf}
-
-
-%\RequirePackage[light,condensed,math]{kurier}
-%% --------  LX Fonts ----------------------------------------
-%\RequirePackage[scaled=.9]{lxfonts}
-%% -------------------------------------------------------
-%% --------  Roboto ----------------------------------------
-%\RequirePackage[rm,light]{roboto}   % Font package
-%% --------  AREV -------------------------------------------
-%\RequirePackage{arev}
-%\RequirePackage[T1]{fontenc}
-%% %% -------------------------------------------------------
-%% --------  LX Fire Sans ------------------------------------
-%\RequirePackage[sfdefault,scaled=.9]{FiraSans}
-%\RequirePackage{newtxsf}
-%% %% -------------------------------------------------------
-%% --- Iwona Light Condensed
-%\RequirePackage[light,condensed,math]{iwona}
-%% -------------------------------------------------------
-%% --------  LModern  ------------------------------------
-%\RequirePackage{lmodern}
-%\RequirePackage[T1]{fontenc}
 
 \endinput

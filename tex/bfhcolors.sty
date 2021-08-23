@@ -8,23 +8,23 @@
 \keys_define:nn {ptxcd/colors} {
 	colormode .choice:,
 	colormode / 4CU .code:n = {
-		\keys_set:nn {ptxcd/colors} {coated=false}
-		\PassOptionsToPackage{cmyk}{xcolor}
-		\tl_gset:Nn \g__ptxcd_colormode_tl {4CU}
-	},
+			\keys_set:nn {ptxcd/colors} {coated=false}
+			\PassOptionsToPackage{cmyk}{xcolor}
+			\tl_gset:Nn \g__ptxcd_colormode_tl {4CU}
+		},
 	colormode / 4CC .code:n = {
-		\keys_set:nn {ptxcd/colors} {coated=true}
-		\PassOptionsToPackage{cmyk}{xcolor}
-		\tl_gset:Nn \g__ptxcd_colormode_tl {4CC}
-	},
+			\keys_set:nn {ptxcd/colors} {coated=true}
+			\PassOptionsToPackage{cmyk}{xcolor}
+			\tl_gset:Nn \g__ptxcd_colormode_tl {4CC}
+		},
 	colormode / RGB .code:n = {
-		\PassOptionsToPackage{rgb}{xcolor}
-		\tl_gset:Nn \g__ptxcd_colormode_tl {RGB}
-	},
+			\PassOptionsToPackage{rgb}{xcolor}
+			\tl_gset:Nn \g__ptxcd_colormode_tl {RGB}
+		},
 	RGB .meta:n = {colormode=RGB},
 	rgb .meta:n = {colormode=RGB},
 	cmyk .meta:n = {colormode = 4UC},
-%	colormode .initial:n = RGB,% was soll default werden?
+	%	colormode .initial:n = RGB,% was soll default werden?
 	coated .bool_gset:N = \g_ptxcd_color_coated_bool,
 	coated .default:n = true,
 	coated .initial:n = false,
@@ -40,7 +40,7 @@
 \bool_if:NTF \g_ptxcd_color_coated_bool
 %coated definitions
 {
-	 % Primary colors
+	% Primary colors
 	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
 		Gray,105,125,145/0.55,0.00,0.00,0.50;%
 		Orange,250,165,0/0.00,0.20,1.00,0.00}
@@ -64,12 +64,12 @@
 }
 %uncoated definitions
 {
-% If the coated option was not passed, define the BFH colors in RGB and CMYK uncoated as the default.
-% Primary colors
+	% If the coated option was not passed, define the BFH colors in RGB and CMYK uncoated as the default.
+	% Primary colors
 	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
 		Gray,105,125,145/0.55,0.00,0.00,0.50;%
 		Orange,250,165,0/0.00,0.20,1.00,0.00}
-% Secondary colors
+	% Secondary colors
 	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
 		DarkGreen,85,100,85/0.60,0.20,0.60,0.35;%
 		MediumGreen,105,150,115/0.55,0.00,0.55,0.10;%
@@ -88,43 +88,19 @@
 		LightRed,255,145,125/0.05,0.50,0.45,0.05}%
 }
 
-% Colors for online applications (only available in RGB)
-\definecolorset[named]{RGB}{BFH-}{}{%
-  GrayPrimary,105,125,145;%
-  OrangePrimary,250,165,0;%
-  GrayLogo,105,125,145;%
-  OrangeLogo,250,195,0;%
-  CyanLogo,65,116,140;%
-  GrayText,75,100,125;%
-  Gray1,100,120,139;%
-  Gray2,162,174,185;%
-  Gray3,193,201,209;%
-  Gray4,224,228,232;%
-  Gray5,239,241,243;%
-  Orange1Text,189,126,0;%
-  Orange2Text,255,203,62;%
-  OrangeGraphic,250,165,0;%
-  GrayDark,60,60,60}
- 
 %Define the demo commands only if requested. Generally there's no use in defining these
 \bool_if:NT \g_ptxcd_color_demo_bool {
 	\newcommand\crule[1][black]{\textcolor{#1}{\rule{2em}{1em}}}
 	\newcommand\colorBox[1]{\crule[#1]\hspace{0.5em}\texttt{#1}}
 	\newcommand\bfhcolorPalette[1]{%
-	  \begin{tabular}{lll}
-	    \colorBox{BFH-DarkBlue} & \colorBox{BFH-MediumBlue} & \colorBox{BFH-LightBlue} \\
-	    \colorBox{BFH-DarkGreen} & \colorBox{BFH-MediumGreen} & \colorBox{BFH-LightGreen} \\
-	    \colorBox{BFH-DarkPurple} & \colorBox{BFH-MediumPurple} & \colorBox{BFH-LightPurple} \\
-	    \colorBox{BFH-DarkOcher} & \colorBox{BFH-MediumOcher} & \colorBox{BFH-LightOcher} \\
-	    \colorBox{BFH-DarkRed} & \colorBox{BFH-MediumRed} & \colorBox{BFH-LightRed} \\[1em]
-	    \colorBox{BFH-GrayDark} &  \colorBox{BFH-Gray} & \colorBox{BFH-GrayPrimary} \\
-	    \colorBox{BFH-GrayText} &  &  \\[1em]
-	    \colorBox{BFH-OrangeGraphic} & \colorBox{BFH-Orange} & \colorBox{BFH-OrangePrimary} \\
-	    \colorBox{BFH-Orange1Text} & \colorBox{BFH-Orange2Text}  \\[1em]
-	    \colorBox{BFH-Gray1} &  \colorBox{BFH-Gray2} & \colorBox{BFH-Gray3} \\
-	    \colorBox{BFH-Gray4} &  \colorBox{BFH-Gray5} &  \\[1em]
-	    \colorBox{BFH-CyanLogo} & \colorBox{BFH-OrangeLogo} &  \colorBox{BFH-GrayLogo}\\
-	  \end{tabular}
+		\begin{tabular}{lll}
+			\colorBox{BFH-DarkBlue}   & \colorBox{BFH-MediumBlue}   & \colorBox{BFH-LightBlue}   \\
+			\colorBox{BFH-DarkGreen}  & \colorBox{BFH-MediumGreen}  & \colorBox{BFH-LightGreen}  \\
+			\colorBox{BFH-DarkPurple} & \colorBox{BFH-MediumPurple} & \colorBox{BFH-LightPurple} \\
+			\colorBox{BFH-DarkOcher}  & \colorBox{BFH-MediumOcher}  & \colorBox{BFH-LightOcher}  \\
+			\colorBox{BFH-DarkRed}    & \colorBox{BFH-MediumRed}    & \colorBox{BFH-LightRed}    \\[1em]
+			\colorBox{BFH-GrayDark}   & \colorBox{BFH-Gray}         &                            \\
+		\end{tabular}
 	}
 }
 
