@@ -76,6 +76,8 @@
 \defbeamertemplate*{author~inst~sep}{BFH}{{\usebeamercolor{author~inst~sep}\usebeamerfont{author~inst~sep}\space|\space}}
 
 \defbeamertemplate*{author~in~title~page}{BFH}{
+	\begingroup
+	\usebeamerfont{author}
 	\ifx\insertauthor\@empty
 	\else
 		{\usebeamercolor[fg]{author}\usebeamerfont{author}\insertauthor}
@@ -88,6 +90,7 @@
 		\fi
 		{\usebeamercolor[fg]{institute}\usebeamerfont{institute}\insertinstitute}
 	\fi
+	\endgroup
 }
 
 \defbeamertemplate*{title~ page}{BFH}[1][]

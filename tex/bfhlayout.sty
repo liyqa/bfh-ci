@@ -130,19 +130,15 @@
 	\PassOptionsToPackage{invert-logo-colors=false}{bfhlogo}
 }
 
-\file_if_exist:nTF {bfhlogo.sty}
-{\RequirePackage{bfhlogo}}
-{
-	\dim_if_exist:NF \g__ptxcd_logo_height_dim {
-		\dim_new:N \g__ptxcd_logo_height_dim
-		\dim_gset:Nn \g__ptxcd_logo_height_dim {67.5pt}
-	}
-	\box_if_exist:NF \g__ptxcd_logo_box {
-		\box_new:N \g__ptxcd_logo_box
-	}
-	\tl_if_empty:NF \g_ptxcd_logofile_tl {
-		\hbox_gset:Nn \g__ptxcd_logo_box {\includegraphics[height=\g__ptxcd_logo_height_dim]{\g_ptxcd_logofile_tl}}
-	}
+\file_if_exist:nT {bfhlogo.sty}
+	{\RequirePackage{bfhlogo}}
+
+\dim_if_exist:NF \g__ptxcd_logo_height_dim {
+	\dim_new:N \g__ptxcd_logo_height_dim
+	\dim_gset:Nn \g__ptxcd_logo_height_dim {67.5pt}
+}
+\box_if_exist:NF \g__ptxcd_logo_box {
+	\box_new:N \g__ptxcd_logo_box
 }
 
 %% -----------------------

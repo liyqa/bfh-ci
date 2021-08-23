@@ -10,13 +10,14 @@
 
 \RequirePackage{bfhfonts}
 
+\ExplSyntaxOn
 \IfFileExists{bfhlogo.sty}{
 	\PassOptionsToPackage{variant=C}{bfhlogo}
 	\RequirePackage{bfhlogo}
 }{
-	%TODO warning
-	\box_new:N \l_ptxcd_logo_box
+	\box_new:N \g__ptxcd_logo_box
 }
+\ExplSyntaxOff
 
 
 \DeclareOptionBeamer{authorontitle}{

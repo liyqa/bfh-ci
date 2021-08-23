@@ -126,7 +126,6 @@
 \IfFileExists{bfhlogo.sty}{
 	\RequirePackage{bfhlogo}
 }{
-	%TODO warning
 	\box_new:N \g__ptxcd_logo_box
 }
 \RequirePackage{tikz}
