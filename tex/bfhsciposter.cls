@@ -67,6 +67,8 @@
 	logo / top .meta:n = {logo=head},
 	logo / bottom  .meta:n = {logo=foot},
 	logo .initial:n = foot,
+	logofile .tl_gset:N = \g_ptxcd_logofile_tl,
+	logofile .initial:n =,
 	coated .code:n = \bool_gset:Nn \g__ptxcd_color_coated_bool {#1}\PassOptionsToPackage{coated=#1}{bfhcolors},
 	title-style .choice:,
 	title-style / ruled .code:n = \bool_gset_true:N \g__ptxcd_ruled_title_bool,
@@ -115,24 +117,37 @@
 
 
 \ExplSyntaxOff
-\PassOptionsToPackage{DIV=10}{typearea}
-\LoadClass[parskip=half-]{scrartcl}
+\PassOptionsToClass{parskip=half-}{scrartcl}
+\LoadClass{scrartcl}
 
 % add switch?
 \PassOptionsToPackage{colormode=4CU}{bfhcolors}
 
 \RequirePackage{bfhfonts}
 
-\IfFileExists{bfhlogo.sty}{
-	\RequirePackage{bfhlogo}
-}{
+\ExplSyntaxOn
+\file_if_exist:nTF {bfhlogo.sty}
+	{\RequirePackage{bfhlogo}}
+	{
+		\tl_if_empty:NT \g_ptxcd_logofile_tl {
+			\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
+				{I~could~not~find~the~bfhlogo~package.}
+				{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
+			\msg_warning:nn {bfh-ci} {missing-bfhlogo}
+		}
+	}
+
+\box_if_exist:NF \g__ptxcd_logo_box {
 	\box_new:N \g__ptxcd_logo_box
 }
+
+\tl_if_empty:NF \g_ptxcd_logofile_tl {
+	\hbox_gset:Nn \g__ptxcd_logo_box {\includegraphics{\g_ptxcd_logofile_tl}}
+}
+\ExplSyntaxOff
+
 \RequirePackage{tikz}
 \usetikzlibrary{calc}
-
-
-
 
 \RequirePackage{tcolorbox}
 \tcbuselibrary{poster}
@@ -167,18 +182,12 @@
 \RequirePackage{bfhcolors}
 \RequirePackage{qrcode}
 
-%\dim_const:Nn \c_ptxcd_headrule_ht_dim {\c_ptxcd_rulesep_dim +\c_ptxcd_largerule_dim + \c_ptxcd_smallrule_dim}
 %Setup title
 \box_new:N \l_ptxcd_tmpa_box
 \box_new:N \g_ptxcd_titlegraphic_box
 \box_new:N \g_ptxcd_title_box
 \box_new:N \g_ptxcd_author_box
 \box_new:N \g_ptxcd_credit_box
-
-%\ptxcd_makeheadrule[
-%	width=\paperwidth-2\g_ptxcd_margin_dim,
-% 	color=identbarcolor
-%	]{ptxcd_headrule}
 
 \tl_new:N \g_ptxcd_thanks_tl
 \newcommand*{\ptxcd_title@footnote}[2][1]{
@@ -261,7 +270,7 @@
 }
 
 \providecommand*\authorandname{
-	\msg_warning:nnxxx{tudasciposter} {unknown-language}
+	\msg_warning:nnxxx{bfhsciposter} {unknown-language}
 	{\languagename} {\exp_not:N \authorandname} {und}
 	und
 }
@@ -337,7 +346,7 @@
 	\bool_if:NTF \g__ptxcd_LogoInHead_bool {
 		\node[inner~sep=\z@,anchor=south~west] (footerlogo) at (bottomleft) {\rule{0pt}{\g_ptxcd_footheight_dim}};
 	}{
-		\box_gresize_to_ht_plus_dp:Nn \g__ptxcd_logo_box {\g_ptxcd_footheight_dim}
+		\box_if_empty:NF \g__ptxcd_logo_box {\box_gresize_to_ht_plus_dp:Nn \g__ptxcd_logo_box {\g_ptxcd_footheight_dim}}
 		\node[anchor=south~ west, inner~ sep=\z@] (footerlogo) at (bottomleft) {
 			\box_use:N  \g__ptxcd_logo_box\rule{\footerhsep}{\z@}
 		};
@@ -427,7 +436,7 @@
 	\hbox_gset_to_wd:Nnn \g_ptxcd_title_box {\contentwidth} {
 		\usekomafont{disposition}\usekomafont{title}
 		\bool_if:NTF \g__ptxcd_LogoInHead_bool {
-				\box_gresize_to_ht:Nn \g__ptxcd_logo_box {\g_ptxcd_footheight_dim}
+				\box_if_empty:NF \g__ptxcd_logo_box {\box_gresize_to_ht:Nn \g__ptxcd_logo_box {\g_ptxcd_footheight_dim}}
 				\dim_set:Nn \l_tmpb_dim {\dim_max:nn {\box_wd:N \g_ptxcd_titlegraphic_box} {\box_wd:N \g__ptxcd_logo_box} - \g__ptxcd_titlegraphic_sep_dim}
 			}
 			{

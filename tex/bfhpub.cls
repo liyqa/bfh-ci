@@ -38,8 +38,6 @@
 
 \ProcessKeysOptions{ptxcd/pub}
 
-%\prop_show:N \g_ptxcd_clsopts_prop
-
 \prop_map_inline:Nn \g_ptxcd_clsopts_prop {
 	\tl_if_empty:nTF {#2}
 		{\PassOptionsToClass  {#1} {\g_ptxcd_pub_class_tl}}

@@ -43,7 +43,7 @@
 	bilingual .meta:n = {logo-language=de_fr},
 	monolingual .meta:n = {logo-language=default},
 	logofile .tl_gset:N = \g_ptxcd_logofile_tl,
-	logofile .initial:n = example-image,
+	logofile .initial:n =,
 	type .choices:nn = {publication,thesis} {\tl_gset_eq:NN \g_ptxcd_pubType_tl \l_keys_choice_tl},
 	type / intern .code:n = {\keys_set:nn {ptxcd/pub}  {titlepage=false}},
 	type .initial:n = publication,
@@ -130,15 +130,28 @@
 	\PassOptionsToPackage{invert-logo-colors=false}{bfhlogo}
 }
 
-\file_if_exist:nT {bfhlogo.sty}
+\file_if_exist:nTF {bfhlogo.sty}
 	{\RequirePackage{bfhlogo}}
+	{
+		\tl_if_empty:NT \g_ptxcd_logofile_tl {
+			\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
+				{I~could~not~find~the~bfhlogo~package.}
+				{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
+			\msg_warning:nn {bfh-ci} {missing-bfhlogo}
+		}
+	}
 
 \dim_if_exist:NF \g__ptxcd_logo_height_dim {
 	\dim_new:N \g__ptxcd_logo_height_dim
 	\dim_gset:Nn \g__ptxcd_logo_height_dim {67.5pt}
 }
+
 \box_if_exist:NF \g__ptxcd_logo_box {
-	\box_new:N \g__ptxcd_logo_box
+		\box_new:N \g__ptxcd_logo_box
+}
+
+\tl_if_empty:NF \g_ptxcd_logofile_tl {
+		\hbox_gset:Nn \g__ptxcd_logo_box {\includegraphics[height=\g__ptxcd_logo_height_dim]{\g_ptxcd_logofile_tl}}
 }
 
 %% -----------------------
