@@ -555,6 +555,23 @@
 \ExplSyntaxOff
 
 
+\providecommand*{\frontmatter}{%
+	\if@twoside\cleardoublepage\else\clearpage\fi
+	\@mainmatterfalse
+	\pagenumbering{roman}%
+}
+
+\providecommand*{\mainmatter}{%
+	\if@twoside\cleardoublepage\else\clearpage\fi
+	\@mainmattertrue
+	\pagenumbering{arabic}%
+}
+
+\providecommand*{\backmatter}{%
+	\if@twoside\cleardoublepage\else\clearpage\fi
+	\@mainmatterfalse
+}
+
 %% ============================== BFHtabular ==================================
 \colorlet{BFH-table}{BFH-LightGreen!10}
 \colorlet{BFH-tablehead}{BFH-LightGreen!50}
