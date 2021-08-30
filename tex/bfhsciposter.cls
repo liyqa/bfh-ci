@@ -135,6 +135,7 @@
 				{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
 			\msg_warning:nn {bfh-ci} {missing-bfhlogo}
 		}
+		\RequirePackage{graphicx}
 	}
 
 \box_if_exist:NF \g__ptxcd_logo_box {
