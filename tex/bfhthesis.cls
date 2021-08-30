@@ -88,23 +88,52 @@
 
 %====================== Declaration of Authorship for BFH Thesis ===================================
 
-\makeatletter%
-\providecommand{\declarationOfAuthorship}{
+\ExplSyntaxOn
+
+\dim_new:N \l_ptxcd_signature_dim
+\dim_set:Nn \l_ptxcd_signature_dim {5cm}
+
+\skip_new:N \l_ptxcd_signature_skip
+\skip_set:Nn \l_ptxcd_signature_skip {5mm}
+
+\newcommand*{\SignatureBox}[1]{%
+	\keyval_parse:NNn \__ptxcd_signature_no_image:n  \__ptxcd_signature_image:nn {#1}
+}
+
+
+\cs_new:Nn \__ptxcd_signature_no_image:n {
+  \__ptxcd_signature_image:nn {#1} {}
+}
+
+\cs_new:Nn \__ptxcd_signature_image:nn {
+	\parbox[b]{\l_ptxcd_signature_dim}{
+		\centering
+		\tl_if_empty:nF {#2} {{#2}}
+		\par\nointerlineskip\rule{\linewidth}{.3pt}\\\makebox[0pt][c]{#1}%
+	}%
+	\skip_horizontal:N \l_ptxcd_signature_skip
+}
+
+
+\NewDocumentCommand{\declarationOfAuthorship}{o}{
 	\clearpage
 	\thispagestyle{plain}
 	\chapter*{\GetTranslation{doa-heading}}
 	\begingroup
 	\KOMAoptions{parskip=full}
 	\GetTranslation{doa-body}
-
-	\par\vskip4\baselineskip
-	\@date \hfill \@author
-	\par\vskip4\baselineskip
-
-	\hfill\rule[.4\textwidth]{.5\textwidth}{1pt}
+	\begin{flushright}
+	\raisebox{1.3\baselineskip}{\@date}\hfill
+	\setlength{\baselineskip}{4\baselineskip}
+	\IfNoValueTF{#1}{
+		\seq_map_inline:Nn \g_ptxcd_author_seq {\SignatureBox{##1}}
+	}{
+		\SignatureBox{#1}
+	}
+	\end{flushright}
 	\endgroup
 } % End declarationOfAuthorship
-\ExplSyntaxOn
+
 
 
 %custom config depends on department_str
