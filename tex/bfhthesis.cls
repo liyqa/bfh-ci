@@ -96,6 +96,9 @@
 \skip_new:N \l_ptxcd_signature_skip
 \skip_set:Nn \l_ptxcd_signature_skip {5mm}
 
+\tl_new:N \g__ptxcd_signature_tl
+\newcommand*{\setupSignature}[1]{\tl_gset:Nn \g__ptxcd_signature_tl {#1}}
+
 \newcommand*{\SignatureBox}[1]{%
 	\keyval_parse:NNn \__ptxcd_signature_no_image:n  \__ptxcd_signature_image:nn {#1}
 }
@@ -126,7 +129,9 @@
 	\raisebox{1.3\baselineskip}{\@date}\hfill
 	\setlength{\baselineskip}{4\baselineskip}
 	\IfNoValueTF{#1}{
-		\seq_map_inline:Nn \g_ptxcd_author_seq {\SignatureBox{##1}}
+		\tl_if_empty:NTF \g__ptxcd_signature_tl
+			{\seq_map_inline:Nn \g_ptxcd_author_seq {\SignatureBox{##1}}}
+			{\exp_args:NV \SignatureBox \g__ptxcd_signature_tl}
 	}{
 		\SignatureBox{#1}
 	}
