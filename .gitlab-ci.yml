@@ -7,7 +7,7 @@ variables:
   BFH_EX_PATH_PREFIX: "doc/latex/bfh-ci/examples/"
   BFH_EX_ARCHIVE_NAME: "bfh-examples"
   BFH_EX_DIR: "examples"
-  BFH_TPL_PATH_PREFIX: "latex_templates"
+  BFH_TPL_PATH_PREFIX: "latex_templates/"
   BFH_TPL_ARCHIVE_NAME: "bfh-templates"
   BFH_TPL_DIR: "templates"
   BFH_ARCHIVE_TYPE: zip
