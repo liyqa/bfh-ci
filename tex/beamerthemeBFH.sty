@@ -4,38 +4,24 @@
 % ====================
 % Dependencies
 % ====================
+\mode<presentation>
 
-\PassOptionsToPackage{colormode=RGB}{bfhcolors}
-\RequirePackage{bfhcolors}
-
-\RequirePackage{bfhfonts}
-
-\IfFileExists{bfhlogo.sty}{
-	\PassOptionsToPackage{variant=C}{bfhlogo}
-	\RequirePackage{bfhlogo}
-}{
-	%TODO warning
-	\box_new:N \l_ptxcd_logo_box
+\DeclareOptionBeamer{logofile}{
+	\PassOptionsToPackage{logofile=#1}{beamerinnerthemeBFH}
 }
-
 
 \DeclareOptionBeamer{authorontitle}{
 	\PassOptionsToPackage{authorontitle=#1}{beamerinnerthemeBFH}
-	\csname tl_show:n\endcsname {opt-#1}
 }
+
+
 \ProcessOptionsBeamer
 
+\PassOptionsToPackage{colormode=RGB}{bfhcolors}
+\RequirePackage{bfhcolors}
+\RequirePackage{bfhfonts}
 
-
-\RequirePackage{exscale}
 \RequirePackage{ragged2e}
-\RequirePackage{changepage}
-\RequirePackage{calc}
-
-\RequirePackage{tikz}
-\usetikzlibrary{trees}
-\usetikzlibrary{mindmap}
-
 
 \usecolortheme{BFH}
 

@@ -10,7 +10,8 @@
 
 \ExplSyntaxOn
 \keys_define:nn {ptxcd/beamer} {
-	authorontitle .code:n = \PassOptionsToPackage{authorontitle=#1}{beamerinnerthemeBFH}
+	authorontitle .code:n = \PassOptionsToPackage{authorontitle=#1}{beamerinnerthemeBFH},
+	logofile .code:n = \PassOptionsToPackage{logofile=#1}{beamerinnerthemeBFH},
 }
 \ExplSyntaxOff
 

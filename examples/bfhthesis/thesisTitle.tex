@@ -9,7 +9,8 @@
 	,bibliography=totoc   % If enabled add bibliography to TOC
 	,listof=totoc         % If enabled add lists to TOC
 %	,bilingual
-	,monolingual
+	,monolingual,
+	invert-title
 ]{bfhthesis}              % KOMA-script report
 %---------------------------------------------------------------------------
 %---------------------------------------------------------------------------
@@ -56,11 +57,9 @@
 \usepackage{threeparttable}   % Table-Captions having the same width than the table
 \usepackage[most]{tcolorbox}
 
-\usepackage{bfhcolors}
 \usepackage{bfhboxes}
 \usepackage[ocher]{bfhterminal}
 \usepackage{bfhlistings}
-%\usepackage{bfhenvironments}
 
 \usepackage{parskip}
 
@@ -76,7 +75,7 @@
 \LetLtxMacro{\blindtextblindtext}{\blindtext}
 
 \RenewDocumentCommand{\blindtext}{O{\value{blindtext}}}{
-	\begingroup\color{BFH-GrayPrimary}\blindtextblindtext[#1]\endgroup
+	\begingroup\color{BFH-Gray}\blindtextblindtext[#1]\endgroup
 }
 %---------------------------------------------------------------------------
 % Glossary Package
@@ -132,16 +131,14 @@
 %\selectlanguage{ngerman}
 %\selectlanguage{english}
 %\selectlanguage{french}
-
+\frontmatter
 %----------------  BFH tile page   -----------------------------------------
 \maketitle
-
 %------------ TABLEOFCONTENTS ----------------
 \tableofcontents
 
 %------------ Pre START MAIN PART ------------
-\cleardoublepage
-\newpage
+\mainmatter
 
 %------------ START MAIN PART ----------------
 \chapter{First Thesis Chapter}
