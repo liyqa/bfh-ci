@@ -12,38 +12,64 @@
 \end{tabular}
 \end{center}
 
+% Example for a Table in BFH-Style with a simple Design
+\begin{table}[ht]
+   \centering
+   \begin{BFHtabular}{lll}
+      Stadtteil & Anzahl Personen & Ausländische
+      Bevölkerung\\\hline
+      Innere Stadt & \num{3748} & \SI{17.9}{\percent}\\\hline
+      Länggasse-Felsenau & \num{17976} & \SI{17.1}{\percent}\\\hline
+      Mattenhof-Weissenbühl & \num{26895} & \SI{22.4}{\percent}\\\hline
+      Kirchenfeld-Schlosshalde & \num{23384} & \SI{13.4}{\percent}\\\hline
+      Breitenrain-Lorraine & \num{24082} & \SI{19.4}{\percent}
+   \end{BFHtabular}
+   \caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
+	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
+   \label{tab:tab1}
+\end{table}
+
+\begin{table}[ht]
+   \centering
+   \colorlet{BFH-table}{BFH-MediumBlue!10}
+   \colorlet{BFH-tablehead}{BFH-MediumBlue!50}
+   \begin{BFHtabular}{lll}
+      Stadtteil & Anzahl Personen & Ausländische
+      Bevölkerung\\\hline
+      Innere Stadt & \num{3748} & \SI{17.9}{\percent}\\\hline
+      Länggasse-Felsenau & \num{17976} & \SI{17.1}{\percent}\\\hline
+      Mattenhof-Weissenbühl & \num{26895} & \SI{22.4}{\percent}\\\hline
+      Kirchenfeld-Schlosshalde & \num{23384} & \SI{13.4}{\percent}\\\hline
+      Breitenrain-Lorraine & \num{24082} & \SI{19.4}{\percent}
+   \end{BFHtabular}
+   \caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
+	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
+   \label{tab:tab1}
+\end{table}
+
+\begin{table}[ht]
+   \centering
+   \colorlet{BFH-table}{BFH-MediumRed!10}
+   \colorlet{BFH-tablehead}{BFH-MediumRed!50}
+   \begin{BFHtabular}{lll}
+      Stadtteil & Anzahl Personen & Ausländische
+      Bevölkerung\\\hline
+      Innere Stadt & \num{3748} & \SI{17.9}{\percent}\\\hline
+      Länggasse-Felsenau & \num{17976} & \SI{17.1}{\percent}\\\hline
+      Mattenhof-Weissenbühl & \num{26895} & \SI{22.4}{\percent}\\\hline
+      Kirchenfeld-Schlosshalde & \num{23384} & \SI{13.4}{\percent}\\\hline
+      Breitenrain-Lorraine & \num{24082} & \SI{19.4}{\percent}
+   \end{BFHtabular}
+   \caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
+	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
+   \label{tab:tab1}
+\end{table}
+
+
 \begin{description}
 \item[More about Tables] Further information about tables : \url{https://www.latex-tutorial.com/tutorials/tables/}
 \item[Long Tables] Further information about long tables : \url{https://www.overleaf.com/learn/latex/tables}
 \end{description}
-
-% Example for a Table in BFH-Style with a simple Design
-\begin{table}[ht]
-\renewcommand{\arraystretch}{2} % In order to set the correct linespacing.
-% Must be set here, since this also changes the linespacing for the array
-% environment
-\arrayrulecolor{white}
-	\begin{center}
- 		\rowcolors{1}{\seccolor!10}{\seccolor!10} % Rows with 10% of secondary color
-                                                          % See page 33 of the "BFH Markenmanual"
-	\begin{threeparttable}
-		\caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
-		Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
-	\begin{BFHtabular}{lll}
-	%	\toprule
-		Stadtteil & Anzahl Personen & Ausländische
-		Bevölkerung\\
-		Innere Stadt & \num{3748} & \SI{17.9}{\percent}\\\hline
-		Länggasse-Felsenau & \num{17976} & \SI{17.1}{\percent}\\\hline
-		Mattenhof-Weissenbühl & \num{26895} & \SI{22.4}{\percent}\\\hline
-		Kirchenfeld-Schlosshalde & \num{23384} & \SI{13.4}{\percent}\\\hline
-		Breitenrain-Lorraine & \num{24082} & \SI{19.4}{\percent}
-		%\bottomrule
-	\end{BFHtabular}
-	\label{tab:tab1}
-	\end{threeparttable}
-	\end{center}
-\end{table}
 
 
 \begin{center}
@@ -297,7 +323,6 @@ It is also possible to nest such environment and/or enumerate.
 \item $\cdots$
 \item $\cdots$
 \end{enumerate}
-\item $\cdots$
 \end{itemize}
 
 
@@ -366,14 +391,14 @@ Whit multicols \LaTeX\ package$\cdots$ well you may know.
 
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=.8\textwidth]{bg-masthead}
+  \includegraphics[width=.9\textwidth]{bg-masthead}
   \caption{An example of including a PDF figure.}
   \label{fig:expl_master}
 \end{figure}
 
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=.8\textwidth]{expl_bode}
+  \includegraphics[width=\textwidth]{expl_bode}
   \caption{An example of including a PDF figure.}
   \label{fig:expl_bode}
 \end{figure}

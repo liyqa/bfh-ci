@@ -1,19 +1,47 @@
 % ====================
 % Preamble
 % ====================
+\documentclass[
+  10pt,
+  %% -- feed over latexmk see readme
+%  final,
+%  paperNotes,
+%  tabletNotes,
+  english
+]{bfhbeamer}
 
-\title{Some fancy title: followed by some more text}
-\subtitle{Some sub title}
+% Include Packages
+\usepackage[french,ngerman,english]{babel}  % https://www.namsu.de/Extra/pa
 
-\author{Prof. Dr. S. Smart}
+\useoutertheme{BFH-sidebar}
 
-\institute[shortinst]{Bern University of Applied Sciences}
+% Der folgende Block ist nur bei pdfTeX auf Versionen vor April 2018 notwendig
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[utf8]{inputenc} %kompatibilität mit TeX Versionen vor April 2018
+\fi
 
-\subject{
-  Course: BTF0000\\
-  Hall\\
-  TEST
-}
+%Activate the output of a frame number:
+\setbeamertemplate{page number in head/foot}[framenumber]
+
+
+%% %---------------------------------------------------------------------------
+%% % Documents paths
+%% %---------------------------------------------------------------------------
+%% \makeatletter
+%% \def\input@path{{lectures/}}
+%% %or: \def\input@path{{/path/to/folder/}{/path/to/other/folder/}}
+%% \makeatother
+%---------------------------------------------------------------------------
+% Graphics paths
+%---------------------------------------------------------------------------
+\graphicspath{{lectures/}{pictures/}{figures/}}
+%---------------------------------------------------------------------------
+
+\usepackage{variables}
+
+%---------------------------------------------------------------------------
+\subtitle{Some sub title\\Hello World}
 
 \lecture[SAMPLE]{LaTex Sample Lecture}
 
@@ -27,11 +55,18 @@
 
 %%%---------------------------------------
 \begin{frame}[plain]
+ \setbeamertemplate{title page}[BFH-graphic]
+ \maketitle
+\end{frame}
+%%%---------------------------------------
+\begin{frame}[plain]
   \maketitle
 \end{frame}
 %%%---------------------------------------
-
-
+\begin{frame}[plain]
+  \setbeamertemplate{title page}[BFH-Orange]
+  \maketitle
+\end{frame}
 %%%---------------------------------------
 \section{Some Section Title}
 %%%---------------------------------------

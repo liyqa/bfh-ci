@@ -2,17 +2,16 @@
 % define document class
 \PassOptionsToPackage{table}{xcolor}
 \documentclass[
-	a4paper               % paper format
-%	,10.5pt               % fontsize
-%	,BCOR=18mm            % Binding correction
-%	,twoside
-	,bibliography=totoc   % If enabled add bibliography to TOC
-	,listof=totoc         % If enabled add lists to TOC
-%	,bilingual
-	,monolingual,
+	BCOR=15mm,            % Binding correction
+	twoside,
+%        openright,
+        headings=openright,
+	bibliography=totoc,   % If enabled add bibliography to TOC
+	listof=totoc,         % If enabled add lists to TOC
+        class=scrreprt,
+	monolingual,
 	invert-title
-]{bfhthesis}              % KOMA-script report
-%---------------------------------------------------------------------------
+]{bfhthesis}             
 %---------------------------------------------------------------------------
 % Documents paths
 %---------------------------------------------------------------------------
@@ -28,33 +27,23 @@
 \usepackage{amsthm}           % enhanced version of latex's newtheorem
 \usepackage{amsfonts}         % set of miscellaneous TeX fonts that augment the standard CM
 \usepackage{amssymb}          % mathematical special characters
-\usepackage{colortbl}
-\usepackage{etoolbox}
-\usepackage{tocvsec2}         % provides means of controlling the sectional numbering
 
-\usepackage{epstopdf}         % Converting to PDF
+\usepackage{abstract}
 
-\usepackage{textcomp}         % additional symbols
 \usepackage{siunitx}
 
 \usepackage{graphicx}         % integration of images
 \usepackage{float}            % floating objects
 
 \usepackage{caption}          % for captions of figures and tables
-\usepackage{booktabs}         % package for nicer tables
 \usepackage{cite}             % use bibtex
 \usepackage{wrapfig}
 
 \usepackage{exscale}          % mathematical size corresponds to textsize
 \usepackage{multirow}         % multirow emables combining rows in tables
-\usepackage{pdflscape}        % allow switching to landscape
-\usepackage{tabularx}
-\usepackage{enumitem}
-\usepackage{abstract}
 \usepackage{multicol}
   
 \usepackage{longtable}
-\usepackage{threeparttable}   % Table-Captions having the same width than the table
 \usepackage[most]{tcolorbox}
 
 \usepackage{bfhboxes}
@@ -96,6 +85,8 @@
 %---------------------------------------------------------------------------
 % Makeindex Package
 %---------------------------------------------------------------------------
+\usepackage{makeidx}
+\makeindex
 %\usepackage{imakeidx}          % To produce index
 %\makeindex[columns=2,intoc]    % Index-Initialisation
 %\makeindex[columns=3,columnseprule,columnsep,intoc]
@@ -103,7 +94,6 @@
 % Hyperref Package (Create links in a pdf)
 %---------------------------------------------------------------------------
 \usepackage[
-%	,ngerman
 	,bookmarks
 	,plainpages=false
 	,pdfpagelabels
@@ -126,31 +116,37 @@
 
 %---------------------------------------------------------------------------
 \begin{document}
-%---------------------  Choose apropriate language -------------------------
-% --- use "main=LANG" for documents primary language
-%\selectlanguage{ngerman}
-%\selectlanguage{english}
-%\selectlanguage{french}
+%------------ START FRONT PART ------------
 \frontmatter
 %----------------  BFH tile page   -----------------------------------------
 \maketitle
+%------------ ABSTRACT        ----------------
+\input{content/abstract}
+\cleardoublepage
 %------------ TABLEOFCONTENTS ----------------
 \tableofcontents
 
-%------------ Pre START MAIN PART ------------
+%------------ START MAIN PART ------------
 \mainmatter
 
-%------------ START MAIN PART ----------------
 \chapter{First Thesis Chapter}
 \input{content/introduction}
-\cleardoublepage
 \input{content/methods}
 \input{content/results}
+
 \chapter{Second Thesis Chapter}
 \input{content/expl_fragments}
 \input{content/discussion}
 
+%------------ Authorship declaration translated to main language ------------
 \declarationOfAuthorship
+
+%------------ START BACK PART ------------
+\backmatter
+%------------ Bibliography ----------------
+\cleardoublepage
+\bibliographystyle{unsrt}
+\bibliography{project}      % the project.bib file gets loaded
 
 %------------ List of Figures ------------
 \listoffigures
@@ -162,20 +158,11 @@
 \lstlistoflistings 
  
 %------------ Glossary -------------------
-\cleardoublepage
 \printglossary\addcontentsline{toc}{section}{\glossaryname}
 
- 
 %------------ Index ----------------------
-%\cleardoublepage
-%\printindex
-
-%------------ Bibliography ----------------
 \cleardoublepage
-\bibliographystyle{unsrt}
-%\bibliographystyle{plain}
-%\bibliographystyle{acm}
-\bibliography{project}      % the project.bib file gets loaded
+\printindex
 %------------ Annex ----------------	
 %\appendix
 %\settocdepth{section}
