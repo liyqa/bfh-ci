@@ -3,29 +3,9 @@
 %%
 %%
 \RequirePackage{bfhcolors}
-\RequirePackage[most]{tcolorbox}
-%%
-%% Usage of "bfh_vbox" :
-%% \begin{bfh_vbox}{TITLE} Some Text \end{bfh_vbox}
-%% \begin{bfh_vbox}[SOME_COLOR]{TITLE} Some Text \end{bfh_vbox}
-%%
-\newtcolorbox{bfh_vbox}[2][BFH-MediumGreen]{%
-  enhanced,
-  boxsep=1.5pt,
-  arc=.45ex,
-  colback=#1!30,
-  colframe=#1!50,
-  boxrule=1pt,
-  leftrule=25pt,
-  overlay unbroken and first ={%
-    \node[rotate=90,
-          minimum width=24mm,
-          anchor=south,
-          font=\normalsize\sffamily\bfseries,
-          yshift=-18pt,
-          white]
-    at (frame.west) {#2}; }%
- }%
+\RequirePackage{fontawesome}
+\PassOptionsToPackage{most}{tcolorbox}
+\RequirePackage{tcolorbox}
 %%
 %% Usage of "bfh_hbox" :
 %% \begin{bfh_hbox}{TITLE} Some Text \end{bfh_hbox}
@@ -34,9 +14,144 @@
 \newtcolorbox{bfh_hbox}[2][BFH-MediumGreen]{%
   enhanced,
   boxsep=1.5pt,
-  arc=.45ex,
-  colback=#1!30,
+  arc=.25ex,
+  colback=#1!10,
   colframe=#1!50,
   boxrule=1pt,
-  title={\normalsize\sffamily\bfseries#2}
+  title={\normalsize\sffamily\bfseries#2},
 }%
+
+\colorlet{BFH-warnbox}{BFH-Orange!10}
+\colorlet{BFH-warnboxframe}{BFH-Orange!50}
+
+\newtcolorbox{bfhWarnBox}{%
+  enhanced,
+  boxsep=1.5pt,
+  arc=.25ex,
+  colback=BFH-warnbox,
+  colframe=BFH-warnboxframe,
+  boxrule=1pt,
+  leftrule=24pt,
+  overlay unbroken and first ={%
+    \node[rotate=0,
+          minimum width=24mm,
+          anchor=south,
+          font=\normalsize\sffamily\bfseries,
+          yshift=-8pt,
+          xshift=12pt,
+          white]
+    at (frame.west) {\large\faWarning}; }%
+}%
+
+\colorlet{BFH-alertbox}{BFH-DarkRed!10}
+\colorlet{BFH-alertboxframe}{BFH-DarkRed!50}
+
+\newtcolorbox{bfhAlertBox}{%
+  enhanced,
+  boxsep=1.5pt,
+  arc=.25ex,
+  colback=BFH-alertbox,
+  colframe=BFH-alertboxframe,
+  boxrule=1pt,
+  leftrule=24pt,
+  overlay unbroken and first ={%
+    \node[rotate=0,
+          minimum width=24mm,
+          anchor=south,
+          font=\normalsize\sffamily\bfseries,
+          yshift=-8pt,
+          xshift=12pt,
+          white]
+    at (frame.west) {\large\faExclamationCircle}; }%
+}%
+
+%faMinusCircle
+
+\colorlet{BFH-notebox}{BFH-MediumBlue!10}
+\colorlet{BFH-noteboxframe}{BFH-MediumBlue!50}
+
+\newtcolorbox{bfhNoteBox}{%
+  enhanced,
+  boxsep=1.5pt,
+  arc=.25ex,
+  colback=BFH-notebox,
+  colframe=BFH-noteboxframe,
+  boxrule=1pt,
+  leftrule=24pt,
+  overlay unbroken and first ={%
+    \node[rotate=0,
+          minimum width=24mm,
+          anchor=south,
+          font=\normalsize\sffamily\bfseries,
+          yshift=-8pt,
+          xshift=12pt,
+          white]
+    at (frame.west) {\large\faInfoCircle}; }%
+ }%
+
+\colorlet{BFH-recyclebox}{BFH-MediumGreen!10}
+\colorlet{BFH-recycleframe}{BFH-MediumGreen!50}
+
+\newtcolorbox{bfhRecycleBox}{%
+  enhanced,
+  boxsep=1.5pt,
+  arc=.25ex,
+  colback=BFH-recyclebox,
+  colframe=BFH-recycleframe,
+  boxrule=1pt,
+  leftrule=24pt,
+  overlay unbroken and first ={%
+    \node[rotate=0,
+          minimum width=24mm,
+          anchor=south,
+          font=\normalsize\sffamily\bfseries,
+          yshift=-10pt,
+          xshift=12pt,
+          white]
+    at (frame.west) {\large\faRecycle}; }%
+ }%
+
+\colorlet{BFH-readbox}{BFH-MediumPurple!10}
+\colorlet{BFH-readboxframe}{BFH-MediumPurple!50}
+
+\newtcolorbox{bfhReadBox}{%
+  enhanced,
+  boxsep=1.5pt,
+  arc=.25ex,
+  colback=BFH-readbox,
+  colframe=BFH-readboxframe,
+  boxrule=1pt,
+  leftrule=24pt,
+  overlay unbroken and first ={%
+    \node[rotate=0,
+          minimum width=24mm,
+          anchor=south,
+          font=\normalsize\sffamily\bfseries,
+          yshift=-9pt,
+          xshift=12pt,
+          white]
+    at (frame.west) {\large\faBook}; }%
+}%
+
+\colorlet{BFH-processingbox}{BFH-MediumOcher!10}
+\colorlet{BFH-processingboxframe}{BFH-MediumOcher!50}
+
+\newtcolorbox{bfhProcessingBox}{%
+  enhanced,
+  boxsep=1.5pt,
+  arc=.25ex,
+  colback=BFH-processingbox,
+  colframe=BFH-processingboxframe,
+  boxrule=1pt,
+  leftrule=24pt,
+  overlay unbroken and first ={%
+    \node[rotate=0,
+          minimum width=24mm,
+          anchor=south,
+          font=\normalsize\sffamily\bfseries,
+          yshift=-10pt,
+          xshift=12pt,
+          white]
+    at (frame.west) {\large\faCogs}; }%
+}%
+

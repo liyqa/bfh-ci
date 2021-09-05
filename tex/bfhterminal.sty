@@ -1,82 +1,71 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{bfhterminal}[2021/02/03 -- v1.0.0 BFH decorator package (terminal)]
-%%
-%%
+
 \RequirePackage{bfhcolors}
-\RequirePackage{graphicx}
-%% Hack to fix issue with float env used in listings package
-%% ref. : https://tex.stackexchange.com/questions/51867/koma-warning-about-toc
-\RequirePackage{scrhack}
-\RequirePackage{listings}
-\RequirePackage{tikz}
-%%
-%%
-\newcommand{\backgroundcolor@terminal}{BFH-Gray!50}
-\newcommand{\bordercolor@terminal}{BFH-Gray}
-\newcommand{\headercolor@terminal}{BFH-Orange}
-\newcommand{\textcolor@terminal}{white}
-%%
-%%
-\DeclareOption{unified}{%
-  \renewcommand{\backgroundcolor@terminal}{BFH-Gray!50}
-  \renewcommand{\bordercolor@terminal}{BFH-Gray}
-  \renewcommand{\headercolor@terminal}{BFH-Gray}
-  \renewcommand{\textcolor@terminal}{white}
-  }%
-\DeclareOption{green}{%
-  \renewcommand{\backgroundcolor@terminal}{BFH-MediumGreen!20}
-  \renewcommand{\bordercolor@terminal}{BFH-MediumGreen}
-  \renewcommand{\headercolor@terminal}{BFH-MediumGreen}
-  \renewcommand{\textcolor@terminal}{BFH-Gray}
-  }%
-\DeclareOption{blue}{%
-  \renewcommand{\backgroundcolor@terminal}{BFH-DarkBlue!50}
-  \renewcommand{\bordercolor@terminal}{BFH-DarkBlue}
-  \renewcommand{\headercolor@terminal}{BFH-DarkBlue}
-  \renewcommand{\textcolor@terminal}{white}
-  }%
-\DeclareOption{ocher}{%
-  \renewcommand{\backgroundcolor@terminal}{BFH-MediumOcher!50}
-  \renewcommand{\bordercolor@terminal}{BFH-MediumOcher}
-  \renewcommand{\headercolor@terminal}{BFH-MediumOcher}
-  \renewcommand{\textcolor@terminal}{black}
-  }%
-\DeclareOption*{\PackageWarning{examplepackage}{Unknown '\CurrentOption'}}
-\ProcessOptions\relax
-%%
-\usetikzlibrary{shapes}
-%%
-%%
-\lstdefinestyle{terminal}{%
-  basicstyle=\ttfamily\normalsize\bfseries
- ,breaklines=true
- ,backgroundcolor=\color{\backgroundcolor@terminal}
- ,rulecolor=\color{\backgroundcolor@terminal}
- ,numbers=none
- ,framesep=0pt
- ,framerule=0pt
- ,xleftmargin=10pt
- ,frame=lb
- ,frameround=fffff
- ,extendedchars=true,
- ,showstringspaces=false
-}%
-%%   
-\newsavebox\terminalbox
-\lstnewenvironment{terminal}[1][]
-  {\lstset{style=terminal,#1}\setbox\terminalbox=\vbox\bgroup\hsize=0.8\textwidth}
-  {\egroup
-   \lst@NewLine
-   \tikzstyle{terminal} = [
-    draw=\bordercolor@terminal, text=\textcolor@terminal, fill=\backgroundcolor@terminal, very thick,
-    rectangle, inner sep=2pt, inner ysep=8pt
-   ]
-   \tikzstyle{terminalTitle} = [
-     fill=\backgroundcolor@terminal, text=\textcolor@terminal, very thick, font=\ttfamily\normalsize\bfseries, draw=\headercolor@terminal
-   ]
-   \noindent\resizebox{\textwidth}{!}{ % This line fits the box to textwidth
-   \begin{tikzpicture}
-   \node [terminal, rounded corners] (box){\usebox{\terminalbox}};
-   \node[terminalTitle, rounded corners, right=10pt] at (box.north west) {tty: /bin/bash};
-   \end{tikzpicture}}
-} %
+
+\RequirePackage{tcolorbox}
+\RequirePackage{url}
+
+\tcbuselibrary{skins,xparse,listings}
+
+\colorlet{ubuntu-terminalBackground}{violet!50!black}
+\colorlet{ubuntu-terminalText}{white}
+\colorlet{ubuntu-terminalFrame}{gray!65!black}
+\colorlet{ubuntu-terminalFirstBullet}{orange}
+\colorlet{ubuntu-terminalSecondBullet}{gray}
+\colorlet{ubuntu-terminalThirdBullet}{gray}
+
+\newtcblisting{ubuntu}{ %
+  colback=ubuntu-terminalBackground,
+  colupper=ubuntu-terminalText,
+  colframe=ubuntu-terminalFrame,
+  listing only,
+  listing options={style=tcblatex,language=sh,escapeinside=``,},
+  size=small,
+  halign title=flush left,
+  title={\textcolor{ubuntu-terminalFirstBullet}{\huge{$\bullet$}}{\textcolor{ubuntu-terminalSecondBullet}{\huge{$\bullet$}}}{\textcolor{ubuntu-terminalThirdBullet}{\huge{$\bullet$}}}},
+  every listing line={\thePrompt{}}
+} %%
+
+\newcommand{\setupLinuxPrompt}[1]{\pgfkeys{/terminal/.cd,host=ubuntu,#1}%
+  \gdef\thePrompt{\textcolor{\TerminalColor}{\small\ttfamily\bfseries \TerminalUser\url{@}\TerminalHost{\textcolor{ubuntu-terminalText}:}\textcolor{ubuntu-terminalText}{\url{~}}{\textcolor{ubuntu-terminalText}\TerminalPromptChar}\,}}
+} %%
+
+\colorlet{macosx-terminalBackground}{white}
+\colorlet{macosx-terminalText}{black}
+\colorlet{macosx-terminalFrame}{gray!25}
+\colorlet{macosx-terminalFirstBullet}{red!65}
+\colorlet{macosx-terminalSecondBullet}{orange!52!yellow}
+\colorlet{macosx-terminalThirdBullet}{green!80!black}
+
+\newtcblisting{macos}{ %
+  colback=macosx-terminalBackground,
+  colupper=macosx-terminalText,
+  colframe=macosx-terminalFrame,
+  listing only,
+  listing options={style=tcblatex,language=sh,escapeinside=``},
+  size=small,
+  halign title=flush left,
+  title={\textcolor{macosx-terminalFirstBullet}{\huge\ttfamily\bfseries{$\bullet$}\textcolor{macosx-terminalSecondBullet}{\huge\ttfamily\bfseries{$\bullet$}\textcolor{macosx-terminalThirdBullet}{\huge\ttfamily\bfseries{$\bullet$}}}}}, 
+  every listing line={\thePrompt{}}
+}
+
+\newcommand{\setupOSXPrompt}[1]{\pgfkeys{/terminal/.cd,host=macintosh,#1}%
+  \gdef\thePrompt{\textcolor{\TerminalColor}{\small\ttfamily\bfseries \TerminalUser\url{@}\TerminalHost{\textcolor{macosx-terminalText}:}\textcolor{macosx-terminalText}{\url{~}}{\textcolor{macosx-terminalText}\TerminalPromptChar}\,}}
+} %%
+
+
+\pgfkeys{
+  /terminal/.cd,
+  user/.code={\gdef\TerminalUser{#1}},user={},
+  host/.code={\gdef\TerminalHost{#1}},host={},
+  color/.code={\gdef\TerminalColor{#1}},color=whyite,
+  prompt char/.code={\gdef\TerminalPromptChar{#1}},
+  prompt char=\$,
+  root/.style={user=root,color=BFH-MediumRed,prompt char=\#},
+  student/.style={user=student,color=BFH-LightGreen,prompt char=\$},
+  remote/.style={user=user,host=remotehost,color=BFH-LightPurple,prompt char=\$},
+} %%
+
+\newcommand{\StartConsole}{\gdef\thePrompt{}}
+
