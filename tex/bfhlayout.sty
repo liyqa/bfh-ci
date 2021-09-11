@@ -383,7 +383,10 @@
 				\dim_compare:nT {\g__ptxcd_titleimage_ht_dim > .75\paperheight} {\bool_gset_true:N \g__ptxcd_tmp_bool}
 				\bool_if:NTF \g__ptxcd_tmp_bool
 				{
+					\begingroup
+					\colorlet{BFH-Title}{BFH-titlefg}
 					\__ptxcd_print_title:
+					\endgroup
 					\bool_gset_false:N \g__ptxcd_tmp_bool
 				} {
 					\bool_gset_true:N \g__ptxcd_tmp_bool

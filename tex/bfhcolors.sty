@@ -6,6 +6,9 @@
 \tl_gset:Nn \g__ptxcd_colormode_tl {RGB}%default color mode?
 
 \keys_define:nn {ptxcd/colors} {
+	coated .bool_gset:N = \g_ptxcd_color_coated_bool,
+	coated .default:n = true,
+	coated .initial:n = false,
 	colormode .choice:,
 	colormode / 4CU .code:n = {
 			\keys_set:nn {ptxcd/colors} {coated=false}
@@ -23,11 +26,8 @@
 		},
 	RGB .meta:n = {colormode=RGB},
 	rgb .meta:n = {colormode=RGB},
-	cmyk .meta:n = {colormode = 4UC},
-	%	colormode .initial:n = RGB,% was soll default werden?
-	coated .bool_gset:N = \g_ptxcd_color_coated_bool,
-	coated .default:n = true,
-	coated .initial:n = false,
+	cmyk .meta:n = {colormode = 4CU},
+	colormode .initial:n = 4CU,% was soll default werden?
 	demo .bool_gset:N = \g_ptxcd_color_demo_bool,
 	demo .initial:n = false,
 	demo .default:n = true,
