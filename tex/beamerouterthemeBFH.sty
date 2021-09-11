@@ -1,6 +1,7 @@
 
 \RequirePackage{l3keys2e}
 
+\mode<presentation>
 \ExplSyntaxOn
 
 \bool_new:N \g__ptxcd_footline_title_bool
@@ -53,5 +54,7 @@
 		\if@tempswa\else\vskip-.3cm\fi% set inside beamercolorbox... evil here...
 	\end{beamercolorbox}%
 }
+
+\mode<all>
 
 \endinput

@@ -36,10 +36,7 @@
 }
 \ExplSyntaxOff
 
-\expandafter\ifx\csname normalsize\endcsname\relax
-\else
-\endinput
-\fi
+\@ifpackageloaded{beamerarticle.sty}{\endinput}{}
 
 %% Option Processing END
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
