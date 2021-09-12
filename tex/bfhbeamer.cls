@@ -33,10 +33,9 @@
 \ExplSyntaxOn
 \bool_if:NT \g__ptxcd_beamerarticle_bool {
 	\LoadClassWithOptions{bfhpub}
+	\endinput
 }
 \ExplSyntaxOff
-
-\@ifpackageloaded{beamerarticle.sty}{\endinput}{}
 
 %% Option Processing END
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
