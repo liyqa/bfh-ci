@@ -3,7 +3,7 @@
 
 \RequirePackage{l3keys2e}
 \tl_new:N \g__ptxcd_colormode_tl
-\tl_gset:Nn \g__ptxcd_colormode_tl {RGB}%default color mode?
+\tl_gset:Nn \g__ptxcd_colormode_tl {4CU}
 
 \keys_define:nn {ptxcd/colors} {
 	coated .bool_gset:N = \g_ptxcd_color_coated_bool,
@@ -42,50 +42,50 @@
 {
 	% Primary colors
 	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
-		Gray,105,125,145/0.55,0.00,0.00,0.50;%
-		Orange,250,165,0/0.00,0.20,1.00,0.00}
+		Gray,105,125,145/0.55,0,0,0.6;%
+		Orange,250,195,0/0.00,0.25,1,0}
 	% Secondary colors
 	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
-		DarkGreen,85,100,85/0.65,0.30,0.65,0.30;%
-		MediumGreen,105,150,115/0.50,0.00,0.40,0.15;%
-		LightGreen,140,175,130/0.35,0.00,0.35,0.10;%
-		DarkBlue,80,110,150/0.70,0.40,0.00,0.20;%
-		MediumBlue,105,155,190/0.60,0.25,0.00,0.00;%
-		LightBlue,135,185,200/0.40,0.05,0.05,0.05;%
-		DarkPurple,100,80,120/0.50,0.60,0.00,0.35;%
-		MediumPurple,130,90,125/0.25,0.55,0.00,0.30;%
-		LightPurple,160,135,170/0.30,0.40,0.00,0.00;%
-		DarkOcher,120,100,80/0.20,0.30,0.40,0.35;%
-		MediumOcher,150,130,95/0.10,0.20,0.40,0.25;%
-		LightOcher,185,145,100/0.10,0.25,0.40,0.05;%
-		DarkRed,180,20,40/0.15,1.00,0.80,0.10;%
-		MediumRed,210,90,80/0.05,0.75,0.60,0.10;%
-		LightRed,255,145,125/0.05,0.50,0.45,0.10}%
+		DarkGreen,85,100,85/.65,.3,.65,.3;%
+		MediumGreen,105,150,115/.5,0,.4,.15;%
+		LightGreen,140,175,130/.35,0,.35,.10;%
+		DarkBlue,80,110,150/.7,.4,0,.2;%
+		MediumBlue,105,155,190/.6,.25,0,0;%
+		LightBlue,135,185,200/.40,.05,.05,.05;%
+		DarkPurple,100,80,120/.5,.6,0,.35;%
+		MediumPurple,130,90,125/.25,.55,0,.3;%
+		LightPurple,160,135,170/.3,.4,0,0;%
+		DarkOcher,120,100,80/.2,.3,.4,.35;%
+		MediumOcher,150,130,95/.1,.2,.4,.25;%
+		LightOcher,185,145,100/.1,.25,.40,.05;%
+		DarkRed,180,20,40/.15,1,.8,.1;%
+		MediumRed,210,90,80/.05,.75,.6,.1;%
+		LightRed,255,145,125/.05,.50,.45,.1}%
 }
 %uncoated definitions
 {
 	% If the coated option was not passed, define the BFH colors in RGB and CMYK uncoated as the default.
 	% Primary colors
 	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
-		Gray,105,125,145/0.55,0.00,0.00,0.50;%
-		Orange,250,165,0/0.00,0.20,1.00,0.00}
+		Gray,105,125,145/0.55,0,0,.5;%
+		Orange,250,195,0/0,0.2,1,0}
 	% Secondary colors
 	\definecolorset[named]{RGB/cmyk}{BFH-}{}{%
-		DarkGreen,85,100,85/0.60,0.20,0.60,0.35;%
-		MediumGreen,105,150,115/0.55,0.00,0.55,0.10;%
-		LightGreen,140,175,130/0.40,0.00,0.50,0.05;%
-		DarkBlue,80,110,150/0.70,0.40,0.00,0.15;%
-		MediumBlue,105,155,190/0.55,0.10,0.00,0.10;%
-		LightBlue,135,185,200/0.40,0.00,0.10,0.05;%
-		DarkPurple,100,80,120/0.60,0.80,0.05,0.15;%
-		MediumPurple,130,90,125/0.35,0.70,0.10,0.15;%
-		LightPurple,160,135,170/0.30,0.45,0.05,0.00;%
-		DarkOcher,120,100,80/0.35,0.45,0.65,0.25;%
-		MediumOcher,150,130,95/0.25,0.30,0.60,0.15;%
-		LightOcher,185,145,100/0.10,0.25,0.60,0.10;%
-		DarkRed,180,20,40/0.05,1.00,0.80,0.05;%
-		MediumRed,210,90,80/0.00,0.75,0.60,0.10;%
-		LightRed,255,145,125/0.05,0.50,0.45,0.05}%
+		DarkGreen,85,100,85/.6,.2,.6,.35;%
+		MediumGreen,105,150,115/.55,0,.55,.10;%
+		LightGreen,140,175,130/.4,0,.5,.05;%
+		DarkBlue,80,110,150/.70,.40,0,.15;%
+		MediumBlue,105,155,190/.55,.1,0,.1;%
+		LightBlue,135,185,200/.4,0,.10,.05;%
+		DarkPurple,100,80,120/.6,.8,.05,.15;%
+		MediumPurple,130,90,125/.35,.7,.1,.15;%
+		LightPurple,160,135,170/.3,.45,.05,0;%
+		DarkOcher,120,100,80/.35,.45,.65,.25;%
+		MediumOcher,150,130,95/.25,.3,.6,.15;%
+		LightOcher,185,145,100/.1,.25,.6,.1;%
+		DarkRed,180,20,40/.05,1,.8,.05;%
+		MediumRed,210,90,80/0,.75,.6,.1;%
+		LightRed,255,145,125/.05,.5,.45,.05}%
 }
 
 %Define the demo commands only if requested. Generally there's no use in defining these
