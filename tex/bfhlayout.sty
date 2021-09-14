@@ -40,13 +40,15 @@
 	titleimage-ratio / 1011 .code:n = \tl_gset:Nn \g_ptxcd_titleimage_ratio_tl {0.909090},
 	titleimage-ratio .initial:n = 12,
 	logo-language .code:n = \PassOptionsToPackage{language=#1}{bfhlogo},
+	trilingual .meta:n = {logo-language=de_fr_en},
 	bilingual .meta:n = {logo-language=de_fr},
 	monolingual .meta:n = {logo-language=default},
 	logofile .tl_gset:N = \g_ptxcd_logofile_tl,
 	logofile .initial:n =,
-	type .choices:nn = {publication,thesis} {\tl_gset_eq:NN \g_ptxcd_pubType_tl \l_keys_choice_tl},
+	type .choices:nn = {publication,thesis,beamerarticle} {\tl_gset_eq:NN \g_ptxcd_pubType_tl \l_keys_choice_tl},
 	type / intern .code:n = {\keys_set:nn {ptxcd/pub}  {titlepage=false}},
 	type .initial:n = publication,
+	beamerarticle .meta:n = {type=beamerarticle}
 }
 
 \ExplSyntaxOff
@@ -164,31 +166,6 @@
 \dim_new:N \g_ptxcd_rule_arc_dim
 \file_input:n {bfh-a\int_eval:n {\g_ptxcd_paper_int -1} paper.clo}
 \ptxcd_setup_base_sizes:
-\ExplSyntaxOff
-%%
-%% Variables for titlepages other than the standard ones (like \title, \date, \author, etc)
-%%
-%%
-%% AuthorVariable declarations
-%%
-%%  This class exposes the following variables to authors for use in the template.
-%%	All variables are optional.
-%%
-%%  \institution{}             --- The company name i.e. Bern University of Applied Sciences
-%%  \department{}              --- The department i.e. Engineering and Information Technology
-%%  \institute{}               --- The instidute or faculty i.e. Micro and Medical Technology
-%%  \subtitle{}                --- A document Subtitle used for some document types
-%%  \version{}                 --- (optional) Document version used on some documents when supplied
-%%  \titlegraphic*{}              --- (optional) Document titel page image used on some documents when supplied
-%%%%%%%%%%%%%%%%%%%%%%%
-%% General Variable Definitions
-%%%%%%%%%%%%%%%%%%%%%%%
-\def\institution#1{\def\@institution{#1}}
-\institution{\GetTranslation{Bern University of Applied Sciences}}
-\def\department#1{\def\@department{#1}}
-\def\institute#1{\def\@institute{#1}}
-\def\version#1{\def\@version{#1}}
-\ExplSyntaxOff
 %% ============================== BFH Item List ==============================
 %%
 \@ifundefined {scr@fnt@labelitemi}{\newkomafont{labelitemi}{}}{}
@@ -406,7 +383,10 @@
 				\dim_compare:nT {\g__ptxcd_titleimage_ht_dim > .75\paperheight} {\bool_gset_true:N \g__ptxcd_tmp_bool}
 				\bool_if:NTF \g__ptxcd_tmp_bool
 				{
+					\begingroup
+					\colorlet{BFH-Title}{BFH-titlefg}
 					\__ptxcd_print_title:
+					\endgroup
 					\bool_gset_false:N \g__ptxcd_tmp_bool
 				} {
 					\bool_gset_true:N \g__ptxcd_tmp_bool
@@ -592,6 +572,42 @@
 	\begin{tabular}[#1]{#2}%
 		\rowcolor{BFH-tablehead}%
 		}{\end{tabular}}
+	
+%type dependent config
+\ExplSyntaxOn
+\file_if_exist_input:n {bfh-\g_ptxcd_pubType_tl.cfg}
+\ExplSyntaxOff
+
+%%
+%% Variables for titlepages other than the standard ones (like \title, \date, \author, etc)
+%%
+%%
+%% AuthorVariable declarations
+%%
+%%  This class exposes the following variables to authors for use in the template.
+%%	All variables are optional.
+%%
+%%  \institution{}             --- The company name i.e. Bern University of Applied Sciences
+%%  \department{}              --- The department i.e. Engineering and Information Technology
+%%  \institute{}               --- The instidute or faculty i.e. Micro and Medical Technology
+%%  \subtitle{}                --- A document Subtitle used for some document types
+%%  \version{}                 --- (optional) Document version used on some documents when supplied
+%%  \titlegraphic*{}              --- (optional) Document titel page image used on some documents when supplied
+%%%%%%%%%%%%%%%%%%%%%%%
+%% General Variable Definitions
+%%%%%%%%%%%%%%%%%%%%%%%
+\providecommand*{\institution}[1]{\def\@institution{#1}}
+\institution{\GetTranslation{Bern University of Applied Sciences}}
+
+\providecommand*{\department}[1]{\def\@department{#1}}
+\department{}
+
+\providecommand*{\institute}[2][]{\def\@institute{#2}}
+\institute{}
+
+\providecommand*{\version}[1]{\def\@version{#1}}
+\version{}
+
 
 \endinput
 %end of package bfhlayout.sty

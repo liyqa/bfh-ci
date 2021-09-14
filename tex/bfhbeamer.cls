@@ -12,6 +12,7 @@
 \keys_define:nn {ptxcd/beamer} {
 	authorontitle .code:n = \PassOptionsToPackage{authorontitle=#1}{beamerinnerthemeBFH},
 	logofile .code:n = \PassOptionsToPackage{logofile=#1}{beamerinnerthemeBFH},
+	beamerarticle .bool_gset:N = \g__ptxcd_beamerarticle_bool,
 }
 \ExplSyntaxOff
 
@@ -28,6 +29,13 @@
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
 \ProcessKeysOptions{ptxcd/beamer}
 \ProcessOptions\relax
+
+\ExplSyntaxOn
+\bool_if:NT \g__ptxcd_beamerarticle_bool {
+	\LoadClassWithOptions{bfhpub}
+	\endinput
+}
+\ExplSyntaxOff
 
 %% Option Processing END
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

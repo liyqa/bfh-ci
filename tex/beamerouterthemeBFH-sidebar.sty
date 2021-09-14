@@ -1,4 +1,5 @@
 
+\mode<presentation>
 \useoutertheme{BFH}
 \useoutertheme[height=0pt,width=20mm,right]{sidebar}
 
@@ -22,7 +23,6 @@
 			\vskip1.5em%
 			\hskip3pt%
 			\usebeamercolor[fg]{title in sidebar}%
-			%TODO undefined
 			\insertshorttitle[width=18mm,center,respectlinebreaks]\par%
 			\vskip1.25em%
 		}%
@@ -52,11 +52,19 @@
 			\par
 			\vskip\fill
 			\hskip3pt
-			\usebeamertemplate{revision in sidebar}
+			\usebeamertemplate{version in sidebar}
 			\null
 		}
 	\end{beamercolorbox}
 }
 
+\setbeamertemplate*{version in sidebar}{
+	\ifx\insertversion\@empty
+	\else
+	\begingroup\usebeamerfont{version in sidebar}\insertversion\endgroup
+	\fi
+}
+
+\mode<all>
 
 \endinput

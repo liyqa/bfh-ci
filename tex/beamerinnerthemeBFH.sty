@@ -12,15 +12,19 @@
 	authorontitle .default:n = true,
 	logofile .tl_gset:N = \g_ptxcd_logofile_tl,
 	logofile .initial:n =,
+	enforce-title-logo .bool_gset:N = \g_ptxcd_enforce_titlelogo_bool,
+	enforce-title-logo .initial:n = false,
 }
 \ProcessKeysOptions{ptxcd/beamer/inner}
 
 
 %logo setup & fallback
-\PassOptionsToPackage{variant=C}{bfhlogo}
+\PassOptionsToPackage{variant=C,init-inverted=true,height=\g__ptxcd_logo_height_dim}{bfhlogo}
 
 \file_if_exist:nTF {bfhlogo.sty}
-	{\RequirePackage{bfhlogo}}
+	{
+		\RequirePackage{bfhlogo}
+	}
 	{
 		\tl_if_empty:NT \g_ptxcd_logofile_tl {
 			\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
@@ -32,12 +36,13 @@
 
 \box_if_exist:NF \g__ptxcd_logo_box {
 	\box_new:N \g__ptxcd_logo_box
+	\box_new:N \g__ptxcd_inverted_logo_box
 }
 
 \tl_if_empty:NF \g_ptxcd_logofile_tl {
 	\hbox_gset:Nn \g__ptxcd_logo_box {\includegraphics[height=\g__ptxcd_logo_height_dim]{\g_ptxcd_logofile_tl}}
+	\box_gset_eq:NN \g__ptxcd_inverted_logo_box \g__ptxcd_logo_box
 }
-
 
 \box_new:N \l__ptxcd_titlegraphic_box
 \box_new:N \l__ptxcd_titlehead_box
@@ -89,9 +94,9 @@
 	}
 }
 
-\defbeamertemplate*{title~page~logo}{BFH}{
+\defbeamertemplate*{title~page~logo}{BFH}[1][\g__ptxcd_logo_box]{
 	\skip_vertical:n {.333\g__ptxcd_logo_height_dim }
-	\leavevmode\box_use:N \g__ptxcd_logo_box\par\nointerlineskip
+	\leavevmode\box_use:N #1\par\nointerlineskip
 	\skip_vertical:n {\c_zero_dim plus 1 fill}
 }
 
@@ -119,6 +124,7 @@
 {
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
+	\vbox to \paperheight{
 	\begin{beamercolorbox}[
 			ht=.65\paperheight,
 			wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,
@@ -128,6 +134,10 @@
 			#1
 		]{title~page}
 		\vbox_to_ht:nn {.65\paperheight} {
+		\bool_if:NT \g_ptxcd_enforce_titlelogo_bool {
+			\setbeamertemplate{title~page~logo}[BFH][\g__ptxcd_inverted_logo_box]
+			\usebeamertemplate{title~page~logo}
+		}
 		\skip_vertical:n {.833\g__ptxcd_logo_height_dim plus 1 fill}
 		\usebeamerfont{title}\inserttitle\par%
 		\ifx\insertsubtitle\@empty%
@@ -154,12 +164,18 @@
 			wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 		]{title~rule}
 	\end{beamercolorbox}
+	\ifbeamer@plainframe
+		\vspace*{\fill}
+		\usebeamertemplate{footline}\par
+	\fi
+	}
 }
 
 \defbeamertemplate{title~ page}{BFH-Orange}[1][]
 {
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
+	\vbox to \paperheight{
 	\begin{beamercolorbox}[
 			ht=.8\paperheight,
 			dp=0pt,
@@ -193,6 +209,11 @@
 			wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 		]{title~rule.invert}
 	\end{beamercolorbox}
+	\ifbeamer@plainframe
+		\vspace*{\fill}
+		\usebeamertemplate{footline}\par
+	\fi
+	}
 }
 
 \defbeamertemplate{title~ page}{BFH-graphic}[1][]
@@ -201,6 +222,7 @@
 	\nointerlineskip
 	\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {.65\paperheight}
 	\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
+	\vbox_to_ht:nn {\paperheight}{
 	\begin{beamercolorbox}[
 			wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,
 			ht=0pt,
@@ -238,6 +260,11 @@
 			\usebeamertemplate{author~in~title~page}
 		}
 	\end{beamercolorbox}
+	\ifbeamer@plainframe
+		\vspace*{\fill}
+		\usebeamertemplate{footline}\par
+	\fi
+	}
 }
 
 \defbeamertemplate{title~ page}{BFH-fullgraphic}[1][]
@@ -246,6 +273,7 @@
 	\nointerlineskip
 	\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {\paperheight}
 	\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
+	\vbox_to_ht:nn {\paperheight}{
 	\begin{beamercolorbox}[wd=\l__ptxcd_titlegraphic_wd_dim,ht=0pt,dp=0pt,vmode]{title~page}
 		\raisebox{-\height}{\inserttitlegraphic}
 	\end{beamercolorbox}
@@ -286,12 +314,19 @@
 		}
 		}
 	\end{beamercolorbox}
+	\ifbeamer@plainframe
+		\vspace*{\fill}
+		\usebeamertemplate{footline}\par
+	\fi
+	}
 }
+
 
 \defbeamertemplate*{section~page}{BFH}
 {
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
+	\vbox_to_ht:nn {\paperheight} {
 	\begin{beamercolorbox}[ht=.65\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
 		\vbox_to_ht:nn {.65\paperheight} {
 			\skip_vertical:n {.333\g__ptxcd_logo_height_dim plus 1 fill}
@@ -305,12 +340,18 @@
 	\nointerlineskip
 	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 	\end{beamercolorbox}
+	\ifbeamer@plainframe
+		\vspace*{\fill}
+		\usebeamertemplate{footline}\par
+	\fi
+	}
 }
 
 
 \defbeamertemplate{section~page}{BFH-ruled}
 {
 	\vskip-\beamer@frametopskip\relax
+	\vbox_to_ht:nn {\paperheight}{
 	\vspace*{.1\paperheight}
 	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 	\end{beamercolorbox}
@@ -329,6 +370,11 @@
 	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 	\end{beamercolorbox}
 	\vfill
+	\ifbeamer@plainframe
+		\vspace*{\fill}
+		\usebeamertemplate{footline}\par
+	\fi
+	}
 }
 
 \cs_new:Nn \__ptxcd_block_begin:n {
@@ -366,6 +412,10 @@
 \defbeamertemplate*{itemize~item}{BFH}{\usebeamerfont*{itemize~item}\raise\dimexpr.4\ht\strutbox-.4ex\hbox{\rule{.8ex}{.8ex}}}
 \defbeamertemplate*{itemize~subitem}{BFH}{\usebeamerfont*{itemize~item}\setlength{\fboxsep}{\z@}\setlength{\fboxrule}{1pt}\raise\dimexpr.4\ht\strutbox-.2ex-\fboxrule\hbox{\fbox{\color{bg}\rule{.4ex}{.4ex}}}}
 \defbeamertemplate*{itemize~subsubitem}{BFH}{\usebeamerfont*{itemize~subitem}\hbox{--}}
+
+\def\maketitle{
+	\ifbeamer@inframe\titlepage\else\frame[plain]{\titlepage}\fi
+}
 
 
 \mode<all>

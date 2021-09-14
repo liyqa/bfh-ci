@@ -15,15 +15,7 @@
 
 \ProcessOptionsBeamer
 
-\PassOptionsToPackage{colormode=RGB}{bfhcolors}
-\RequirePackage{bfhcolors}
-\RequirePackage{bfhfonts}
-
 \RequirePackage{ragged2e}
-
-\usecolortheme{BFH}
-
-%\useinnertheme{default}
 
 \usefonttheme{BFH}
 \usecolortheme{BFH}
@@ -33,41 +25,18 @@
 % ====================
 \mode<presentation>
 
-\newcommand\insertrevision{}  % Empty by default.
-\newcommand\revision[1]{\renewcommand\insertrevision{#1}}
+\newcommand\version[1]{\def\insertversion{#1}}
+\version{}
 
 
 % ====================
 % Elements
 % ====================
 
-%% % List
-%% \makeatletter
-%% \def\@listi{\leftmargin\leftmarginii
-%% \topsep 1ex % spacing before
-%% \parsep 0\p@ \@plus\p@
-%% \itemsep 0.5ex} % spacing between
-%% \makeatother
 
 \setbeamertemplate{section in toc}{{\normalsize\color{BFH-Orange}$\blacktriangleright$}~\inserttocsection}
-%\setbeamertemplate{subsection in toc}{\hskip5pt{\small\color{BFH-OrangePrimary}$\blacktriangleright$}~~\inserttocsubsection\\}
 \setbeamertemplate{itemize items}{{\footnotesize\color{BFH-Orange}$\blacktriangleright$}~}
-%\setbeamertemplate{enumerate items}[default]
 
-%\setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{bibliography item}[text]
-
-
-% Equation
-\setlength\belowdisplayshortskip{2ex}
-
-% Caption
-%\setbeamertemplate{caption}[numbered]
-%\setbeamertemplate{caption label separator}[period]
-%\setlength{\abovecaptionskip}{2ex}
-%\setlength{\belowcaptionskip}{1ex}
-
-% Bibliography
 \setbeamertemplate{bibliography item}[text]
 
 % Navigation
@@ -78,12 +47,9 @@
 % ====================
 
 
-
 \usetheme{BFH}
 \useinnertheme{BFH}
 \useoutertheme{BFH}
 
 
 \mode<all>
-
-\makeatother
