@@ -12,15 +12,19 @@
 	authorontitle .default:n = true,
 	logofile .tl_gset:N = \g_ptxcd_logofile_tl,
 	logofile .initial:n =,
+	enforce-title-logo .bool_gset:N = \g_ptxcd_enforce_titlelogo_bool,
+	enforce-title-logo .initial:n = false,
 }
 \ProcessKeysOptions{ptxcd/beamer/inner}
 
 
 %logo setup & fallback
-\PassOptionsToPackage{variant=C}{bfhlogo}
+\PassOptionsToPackage{variant=C,init-inverted=true,height=\g__ptxcd_logo_height_dim}{bfhlogo}
 
 \file_if_exist:nTF {bfhlogo.sty}
-	{\RequirePackage{bfhlogo}}
+	{
+		\RequirePackage{bfhlogo}
+	}
 	{
 		\tl_if_empty:NT \g_ptxcd_logofile_tl {
 			\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
@@ -32,12 +36,13 @@
 
 \box_if_exist:NF \g__ptxcd_logo_box {
 	\box_new:N \g__ptxcd_logo_box
+	\box_new:N \g__ptxcd_inverted_logo_box
 }
 
 \tl_if_empty:NF \g_ptxcd_logofile_tl {
 	\hbox_gset:Nn \g__ptxcd_logo_box {\includegraphics[height=\g__ptxcd_logo_height_dim]{\g_ptxcd_logofile_tl}}
+	\box_gset_eq:NN \g__ptxcd_inverted_logo_box \g__ptxcd_logo_box
 }
-
 
 \box_new:N \l__ptxcd_titlegraphic_box
 \box_new:N \l__ptxcd_titlehead_box
@@ -89,9 +94,9 @@
 	}
 }
 
-\defbeamertemplate*{title~page~logo}{BFH}{
+\defbeamertemplate*{title~page~logo}{BFH}[1][\g__ptxcd_logo_box]{
 	\skip_vertical:n {.333\g__ptxcd_logo_height_dim }
-	\leavevmode\box_use:N \g__ptxcd_logo_box\par\nointerlineskip
+	\leavevmode\box_use:N #1\par\nointerlineskip
 	\skip_vertical:n {\c_zero_dim plus 1 fill}
 }
 
@@ -129,6 +134,10 @@
 			#1
 		]{title~page}
 		\vbox_to_ht:nn {.65\paperheight} {
+		\bool_if:NT \g_ptxcd_enforce_titlelogo_bool {
+			\setbeamertemplate{title~page~logo}[BFH][\g__ptxcd_inverted_logo_box]
+			\usebeamertemplate{title~page~logo}
+		}
 		\skip_vertical:n {.833\g__ptxcd_logo_height_dim plus 1 fill}
 		\usebeamerfont{title}\inserttitle\par%
 		\ifx\insertsubtitle\@empty%
