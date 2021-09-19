@@ -29,6 +29,9 @@
 
 \newcommand{\setupLinuxPrompt}[1]{\pgfkeys{/terminal/.cd,host=ubuntu,#1}%
   \gdef\thePrompt{\textcolor{\TerminalColor}{\small\ttfamily\bfseries \TerminalUser\url{@}\TerminalHost{\textcolor{ubuntu-terminalText}:}\textcolor{ubuntu-terminalText}{\url{~}}{\textcolor{ubuntu-terminalText}\TerminalPromptChar}\,}}
+  \lstset{backgroundcolor=}
+  \lstset{frame=}
+  \lstset{numberstyle=}
 } %%
 
 \colorlet{macosx-terminalBackground}{white}
