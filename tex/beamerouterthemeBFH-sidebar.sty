@@ -44,24 +44,26 @@
 	\begin{beamercolorbox}[wd=\dimexpr\beamer@sidebarwidth-1.5pt\relax,vmode]{sidebar}
 		\vbox to \paperheight{
 			\vskip\baselineskip
-			\usebeamertemplate{title in sidebar}
-			\usebeamertemplate{author in sidebar}
-			\usebeamertemplate{logo in sidebar}
+			\usebeamertemplate*{title in sidebar}
+			\usebeamertemplate*{author in sidebar}
+			\usebeamertemplate*{logo in sidebar}
 			\vskip20pt%
 			\insertverticalnavigation{15mm}%
 			\par
 			\vskip\fill
-			\hskip3pt
-			\usebeamertemplate{version in sidebar}
+			\usebeamertemplate*{version in sidebar}\par
+			\vskip .1\paperheight
 			\null
 		}
 	\end{beamercolorbox}
 }
 
-\setbeamertemplate*{version in sidebar}{
+\defbeamertemplate*{version in sidebar}{BFH-sidebar}{
 	\ifx\insertversion\@empty
 	\else
-	\begingroup\usebeamerfont{version in sidebar}\insertversion\endgroup
+	\hskip3pt%
+	\insertversion\par
+	\vskip1.25em%
 	\fi
 }
 

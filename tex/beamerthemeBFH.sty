@@ -15,19 +15,8 @@
 
 \ProcessOptionsBeamer
 
-\RequirePackage{ragged2e}
-
 \usefonttheme{BFH}
 \usecolortheme{BFH}
-
-% ====================
-% Macros
-% ====================
-\mode<presentation>
-
-\newcommand\version[1]{\def\insertversion{#1}}
-\version{}
-
 
 % ====================
 % Elements
@@ -53,3 +42,10 @@
 
 
 \mode<all>
+
+\newcommand\version[1]{\gdef\insertversion{\versionformat{#1}}}
+\version{}
+
+\newcommand*{\versionformat}[1]{v#1}
+
+\endinput
