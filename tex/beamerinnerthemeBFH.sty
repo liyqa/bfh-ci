@@ -347,7 +347,6 @@
 	}
 }
 
-
 \defbeamertemplate{section~page}{BFH-ruled}
 {
 	\vskip-\beamer@frametopskip\relax
@@ -417,6 +416,9 @@
 	\ifbeamer@inframe\titlepage\else\frame[plain]{\titlepage}\fi
 }
 
+\def\sectionpage{
+	\ifbeamer@inframe\usebeamertemplate*{section~page}\else\frame[plain]{\usebeamertemplate*{section~page}}\fi
+}
 
 \mode<all>
 

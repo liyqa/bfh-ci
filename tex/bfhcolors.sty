@@ -27,12 +27,10 @@
 	RGB .meta:n = {colormode=RGB},
 	rgb .meta:n = {colormode=RGB},
 	cmyk .meta:n = {colormode = 4CU},
-	colormode .initial:n = 4CU,% was soll default werden?
 	demo .bool_gset:N = \g_ptxcd_color_demo_bool,
 	demo .initial:n = false,
 	demo .default:n = true,
 }
-
 \ProcessKeysOptions{ptxcd/colors}
 
 \RequirePackage{xcolor}
