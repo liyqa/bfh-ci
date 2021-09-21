@@ -21,6 +21,7 @@
   colframe=ubuntu-terminalFrame,
   listing only,
   listing options={style=tcblatex,language=sh,escapeinside=``,},
+  listing inputencoding=utf8,
   size=small,
   halign title=flush left,
   title={\textcolor{ubuntu-terminalFirstBullet}{\huge{$\bullet$}}{\textcolor{ubuntu-terminalSecondBullet}{\huge{$\bullet$}}}{\textcolor{ubuntu-terminalThirdBullet}{\huge{$\bullet$}}}},
@@ -47,6 +48,7 @@
   colframe=macosx-terminalFrame,
   listing only,
   listing options={style=tcblatex,language=sh,escapeinside=``},
+  listing inputencoding=utf8,
   size=small,
   halign title=flush left,
   title={\textcolor{macosx-terminalFirstBullet}{\huge\ttfamily\bfseries{$\bullet$}\textcolor{macosx-terminalSecondBullet}{\huge\ttfamily\bfseries{$\bullet$}\textcolor{macosx-terminalThirdBullet}{\huge\ttfamily\bfseries{$\bullet$}}}}}, 
@@ -56,7 +58,6 @@
 \newcommand{\setupOSXPrompt}[1]{\pgfkeys{/terminal/.cd,host=macintosh,#1}%
   \gdef\thePrompt{\textcolor{\TerminalColor}{\small\ttfamily\bfseries \TerminalUser\url{@}\TerminalHost{\textcolor{macosx-terminalText}:}\textcolor{macosx-terminalText}{\url{~}}{\textcolor{macosx-terminalText}\TerminalPromptChar}\,}}
 } %%
-
 
 \pgfkeys{
   /terminal/.cd,
