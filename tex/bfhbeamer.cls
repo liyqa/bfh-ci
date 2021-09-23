@@ -68,12 +68,12 @@
 
 	\RequirePackage{pgfpages}
 
-	 \expandafter\ifx\csname pgfpages@box@7\endcsname\relax%
+	\expandafter\ifx\csname pgfpages@box@7\endcsname\relax%
 	\expandafter\newbox\csname pgfpages@box@7\endcsname%
-		 \expandafter\ifx\csname pgfpages@box@8\endcsname\relax%
+	\expandafter\ifx\csname pgfpages@box@8\endcsname\relax%
 	\expandafter\newbox\csname pgfpages@box@8\endcsname%
 
-	\pgfpagesdeclarelayout{3~on~1~with~notes}{
+	\pgfpagesdeclarelayout{3~slides~on~1~with~notes}{
 		\edef\pgfpageoptionheight{\the\paperheight}
 		\edef\pgfpageoptionwidth{\the\paperwidth}
 		\def\pgfpageoptionborder{1pt}
@@ -199,7 +199,7 @@
 		\fi%
 		\beamer@resumemode}
 	\beamer@twoscreensnotestrue
-	\pgfpagesuselayout{3~on~1~with~notes}[a4paper,second~right]
+	\pgfpagesuselayout{3~slides~on~1~with~notes}[a4paper,second~right]
 
 }
 \ExplSyntaxOff
