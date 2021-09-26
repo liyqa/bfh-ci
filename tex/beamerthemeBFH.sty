@@ -40,12 +40,13 @@
 \useinnertheme{BFH}
 \useoutertheme{BFH}
 
+\newcommand*{\version}[1]{\gdef\insertversion{\versionformat{#1}}}
+\newcommand*{\versionformat}[1]{v#1}
+\version{}
 
 \mode<all>
 
-\newcommand\version[1]{\gdef\insertversion{\versionformat{#1}}}
-\version{}
 
-\newcommand*{\versionformat}[1]{v#1}
+
 
 \endinput
