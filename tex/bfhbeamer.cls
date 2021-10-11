@@ -12,6 +12,7 @@
 \keys_define:nn {ptxcd/beamer} {
 	authorontitle .code:n = \PassOptionsToPackage{authorontitle=#1}{beamerinnerthemeBFH},
 	logofile .code:n = \PassOptionsToPackage{logofile=#1}{beamerinnerthemeBFH},
+	enforce-title-logo .code:n = \PassOptionsToPackage{enforce-title-logo=#1}{beamerinnerthemeBFH},
 	beamerarticle .bool_gset:N = \g__ptxcd_beamerarticle_bool,
 	printnotes .bool_gset:N = \g__ptxcd_printnotes_bool,
 	printnotes .initial:n = false,
