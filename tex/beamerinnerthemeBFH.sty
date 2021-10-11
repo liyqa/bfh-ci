@@ -61,8 +61,8 @@
 	\dim_new:N \g__ptxcd_beamer_sep_dim
 }
 
-
-
+\newcommand*{\partnerlogo}[1]{\def\insertpartnerlogo{\def\logoheight{\g__ptxcd_logo_height_dim}#1}}
+\partnerlogo{}
 
 \RenewDocumentCommand{\titlegraphic}{sm}{
 	\IfBooleanTF{#1}{
@@ -96,7 +96,13 @@
 
 \defbeamertemplate*{title~page~logo}{BFH}[1][\g__ptxcd_logo_box]{
 	\skip_vertical:n {.333\g__ptxcd_logo_height_dim }
-	\leavevmode\box_use:N #1\par\nointerlineskip
+	\leavevmode\box_use:N #1
+	\ifx\insertpartnerlogo\@empty
+	\else
+	\hfill
+	\raisebox{\dim_eval:n {-\height+\box_ht:N #1}}[0pt][0pt]{\insertpartnerlogo}
+	\fi
+	\par\nointerlineskip
 	\skip_vertical:n {\c_zero_dim plus 1 fill}
 }
 
