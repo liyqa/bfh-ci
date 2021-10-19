@@ -9,6 +9,8 @@
 \int_new:N \g_ptxcd_paper_int
 \tl_new:N \g_ptxcd_titleimage_ratio_tl
 \bool_new:N \g__ptxcd_tmp_bool
+\bool_new:N \g_ptxcd_geometry_bool
+\bool_new:N \g_ptxcd_margins_bool
 
 \keys_define:nn {ptxcd/layout} {
 	%twoside -> geometry + class
@@ -17,15 +19,15 @@
 			\bool_gset_true:N \g_ptxcd_margins_bool
 			\bool_gset_false:N \g_ptxcd_geometry_bool
 		},
-	%	margins / offical .code:n ={
-	%		\bool_gset_false:N \g_ptxcd_custommargins_bool
-	%		\bool_gset_true:N \g_ptxcd_geometry_bool
-	%	},
+	margins / official .code:n ={
+		\bool_gset_true:N \g_ptxcd_margins_bool
+		\bool_gset_true:N \g_ptxcd_geometry_bool
+	},
 	margins / default .meta:n =  {margins=typearea},
 	margins .initial:n = default,
 	invert-title .bool_gset:N = \g__ptxcd_title_inverted_bool,
 	invert-title .initial:n = false,
-	paper .choices:nn = {a0,a1,a2,a3,a4,a5,a6}{
+	paper .choices:nn = {a0,a1,a2,a3,a4,a5}{
 			\int_gset_eq:NN \g_ptxcd_paper_int  \l_keys_choice_int
 			\exp_args:Nx \PassOptionsToPackage{paper=\l_keys_choice_tl}{typearea}
 			\exp_args:Nx \PassOptionsToPackage{\l_keys_choice_tl paper}{geometry}
@@ -47,12 +49,77 @@
 	logofile .initial:n =,
 	type .choices:nn = {publication,thesis,beamerarticle} {\tl_gset_eq:NN \g_ptxcd_pubType_tl \l_keys_choice_tl},
 	type / intern .code:n = {\keys_set:nn {ptxcd/pub}  {titlepage=false}},
+	type / factsheet .code:n = {}
 	type .initial:n = publication,
-	beamerarticle .meta:n = {type=beamerarticle}
+	beamerarticle .meta:n = {type=beamerarticle},
+	landscape .bool_gset:N = \g_ptxcd_landscape_bool,
+	landscape .initial:n = false,
 }
 
-\ExplSyntaxOff
+
 \ProcessKeysOptions{ptxcd/layout}
+
+\dim_new:N \g_ptxcd_columnSep_dim
+\dim_gset:Nn \g_ptxcd_columnSep_dim {4mm}
+%%
+\bool_if:NT \g_ptxcd_geometry_bool {
+		\bool_if:NT \g_ptxcd_margins_bool {
+				%a4
+			\int_compare:nTF {\g_ptxcd_paper_int=5}
+			{
+				\bool_if:NTF \g_ptxcd_landscape_bool {
+					\dim_gset:Nn \g_ptxcd_topMargin_dim {12mm}
+					\dim_gset:Nn \g_ptxcd_bottomMargin_dim {14mm}
+					\dim_gset:Nn \g_ptxcd_innerMargin_dim {14mm}
+					\dim_gset:Nn \g_ptxcd_outerMargin_dim {11mm}
+				}{
+					\dim_gset:Nn \g_ptxcd_topMargin_dim {12mm}
+					\dim_gset:Nn \g_ptxcd_bottomMargin_dim {13mm}
+					\dim_gset:Nn \g_ptxcd_innerMargin_dim {16mm}
+					\dim_gset:Nn \g_ptxcd_outerMargin_dim {12mm}
+				}
+			}{
+				%a0, a1, a2,a3
+				\int_compare:nT {1<=\g_ptxcd_paper_int<=4}
+				{
+					\int_case:nn {\g_ptxcd_paper_int}
+					{
+							{1} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {39mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {12mm}}
+							{2} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {28mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {9mm}}
+							{3} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {20mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {6mm}}
+							{4} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {14mm}}
+					}
+					\dim_gset_eq:NN \g_ptxcd_bottomMargin_dim \g_ptxcd_outerMargin_dim
+					\dim_gset_eq:NN \g_ptxcd_innerMargin_dim \g_ptxcd_outerMargin_dim
+					\dim_gset_eq:NN \g_ptxcd_topMargin_dim \g_ptxcd_outerMargin_dim
+				}
+				%a5
+				\int_compare:nT {\g_ptxcd_paper_int<=6}
+				{
+					\bool_if:NTF \g_ptxcd_landscape_bool {
+						\dim_gset:Nn \g_ptxcd_topMargin_dim {7mm}
+						\dim_gset:Nn \g_ptxcd_bottomMargin_dim {13mm}
+						\dim_gset:Nn \g_ptxcd_innerMargin_dim {15mm}
+						\dim_gset:Nn \g_ptxcd_outerMargin_dim {10mm}
+					}{
+						\dim_gset:Nn \g_ptxcd_topMargin_dim {7mm}
+						\dim_gset:Nn \g_ptxcd_bottomMargin_dim {11mm}
+						\dim_gset:Nn \g_ptxcd_innerMargin_dim {14mm}
+						\dim_gset:Nn \g_ptxcd_outerMargin_dim {9.75mm}
+					}
+				}
+			}
+		}
+	\RequirePackage{geometry}
+	\geometry{
+		top=\g_ptxcd_topMargin_dim,
+		inner=\g_ptxcd_innerMargin_dim,
+		outer=\dim_eval:n {\g_ptxcd_outerMargin_dim},
+		bottom=\g_ptxcd_bottomMargin_dim,
+		columnsep= \g_ptxcd_columnSep_dim,
+	}
+}
+\ExplSyntaxOff
 %%
 %% Loading necessary packages
 %% For Colors
