@@ -30,8 +30,9 @@
 	department / unknown .code:n = {
 		\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}
 	},
-	unknown .code:n = {\prop_gput:NVn \g_ptxcd_unknown_clsopts_prop \l_keys_key_tl {#1}},
+	type / factsheet .meta:n = {class=scrartcl},
 	beamerarticle .code:n = \PassOptionsToPackage{type=beamerarticle}{bfhlayout},
+	unknown .code:n = {\prop_gput:NVn \g_ptxcd_unknown_clsopts_prop \l_keys_key_tl {#1}},
 }
 
 \ProcessKeysOptions{ptxcd/pub}
