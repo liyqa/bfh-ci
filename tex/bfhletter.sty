@@ -13,7 +13,6 @@
 
 \ProcessKeysOptions{ptxcd/letter}
 
-
 \RequirePackage{scrletter}
 
 \RequirePackage{graphicx}
@@ -29,13 +28,13 @@
 \RequirePackage{geometry}
 \AtBeginLetter{
 	\newgeometry{
-	includehead=false,
-	includefoot=false,
-	top=44.7mm,
-	bottom=21.8mm,
-	left=25.3mm,
-	right=36.7mm,
-	footskip=\dimexpr12.7mm-8bp\relax
+		includehead=false,
+		includefoot=false,
+		top=44.7mm,
+		bottom=21.8mm,
+		left=25.3mm,
+		right=36.7mm,
+		footskip=\dimexpr12.7mm-8bp\relax
 	}
 	\makeatletter
 	\input{bfhlettersize9.5pt.clo}
@@ -44,11 +43,10 @@
 \AtEndLetter{\restoregeometry}
 
 \setkomavar{firsthead}{%
-\if@logo
-\rlap{\usekomavar{fromlogo}}%
-\fi
+	\if@logo
+		\rlap{\usekomavar{fromlogo}}%
+	\fi
 }
-
 
 \ExplSyntaxOn
 
@@ -104,9 +102,9 @@
 		}
 	}
 	\par\vspace{.5\baselineskip}
-		\clist_map_inline:nn {fromemail, fromurl}{
+	\clist_map_inline:nn {fromemail, fromurl}{
 		\Ifkomavarempty{##1}{}{
-		\Ifkomavarempty*{##1}{}{\usekomavar*{##1}\space}\usekomavar{##1}\par
+			\Ifkomavarempty*{##1}{}{\usekomavar*{##1}\space}\usekomavar{##1}\par
 		}
 	}
 	\strut\seq_use:Nn  \g__ptxcd_reffields_seq {}
@@ -114,24 +112,20 @@
 
 \seq_new:N  \g__ptxcd_reffields_seq
 
-
 \tl_const:Nn \ptxcd_reffield_separator_tl {\\}
-
-
 
 \setkomavar{location}{\parbox[t][\useplength{locheight}][t]{\useplength{locwidth}}{\__ptxcd_locfield:}}
 
 \RequirePackage{bfhfonts}
 
 \cs_if_exist_use:NT \fontspec_font_if_exist:nT {{LucidaSansOT.otf} {
-	\setsansfont[
-		Ligatures=TeX,
-		ItalicFont=LucidaSansOT-Italic.otf,
-		BoldFont=LucidaSansOT-Demi.otf,
-		BoldItalicFont=LucidaSansOT-DemiItalic.otf,
-	]{LucidaSansOT.otf}
-}}
-
+			\setsansfont[
+				Ligatures=TeX,
+				ItalicFont=LucidaSansOT-Italic.otf,
+				BoldFont=LucidaSansOT-Demi.otf,
+				BoldItalicFont=LucidaSansOT-DemiItalic.otf,
+			]{LucidaSansOT.otf}
+		}}
 
 \renewcommand*{\familydefault}{\sfdefault}
 
@@ -139,27 +133,26 @@
 
 \if@refline
 \else
-\renewcommand*{\@datefield}{%
-	{%
-		\setparsizes{\z@}{\z@}{\z@ plus 1fil}\par@updaterelative
-		\@setplength{refwidth}{\useplength{locwidth}}%
-		\@setplength{refhpos}{-\useplength{lochpos}}%
-		\@tempswafalse
-		\move@topt\vskip\useplength{refvpos}%
-		\@tempswafalse
-		\rlap{\noindent\move@topl\hskip\useplength{refhpos}%
-			\vbox{\hsize\useplength{refwidth}%
-				\noindent
-				{\usekomafont{placeanddate}{\Ifkomavarempty{place}{}{%
-						\usekomavar{place}\usekomavar{placeseparator}}%
-						\usekomavar{date}}}%
+	\renewcommand*{\@datefield}{%
+		{%
+				\setparsizes{\z@}{\z@}{\z@ plus 1fil}\par@updaterelative
+				\@setplength{refwidth}{\useplength{locwidth}}%
+				\@setplength{refhpos}{-\useplength{lochpos}}%
+				\@tempswafalse
+				\move@topt\vskip\useplength{refvpos}%
+				\@tempswafalse
+				\rlap{\noindent\move@topl\hskip\useplength{refhpos}%
+					\vbox{\hsize\useplength{refwidth}%
+						\noindent
+						{\usekomafont{placeanddate}{\Ifkomavarempty{place}{}{%
+									\usekomavar{place}\usekomavar{placeseparator}}%
+								\usekomavar{date}}}%
+					}%
+				}%
+				\vskip\useplength{refaftervskip}%
 			}%
-		}%
-		\vskip\useplength{refaftervskip}%
-	}%
-}
+	}
 \fi
-
 
 %signature raggedright
 \let\raggedsignature\raggedright

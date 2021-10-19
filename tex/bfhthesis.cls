@@ -46,7 +46,6 @@
 
 \LoadClass{\g_ptxcd_pub_class_tl}
 
-
 \prop_map_inline:Nn \g_ptxcd_unknown_clsopts_prop {
 	\cs_if_exist:cT {KV@KOMA.\g_ptxcd_pub_class_tl.cls@#1} {
 		\tl_if_empty:nTF {#2}
@@ -103,9 +102,8 @@
 	\keyval_parse:NNn \__ptxcd_signature_no_image:n  \__ptxcd_signature_image:nn {#1}
 }
 
-
 \cs_new:Nn \__ptxcd_signature_no_image:n {
-  \__ptxcd_signature_image:nn {#1} {}
+	\__ptxcd_signature_image:nn {#1} {}
 }
 
 \cs_new:Nn \__ptxcd_signature_image:nn {
@@ -117,7 +115,6 @@
 	\skip_horizontal:N \l_ptxcd_signature_skip
 }
 
-
 \NewDocumentCommand{\declarationOfAuthorship}{o}{
 	\clearpage
 	\thispagestyle{plain}
@@ -126,20 +123,18 @@
 	\KOMAoptions{parskip=full}
 	\GetTranslation{doa-body}
 	\begin{flushright}
-	\raisebox{1.3\baselineskip}{\@date}\hfill
-	\setlength{\baselineskip}{4\baselineskip}
-	\IfNoValueTF{#1}{
-		\tl_if_empty:NTF \g__ptxcd_signature_tl
+		\raisebox{1.3\baselineskip}{\@date}\hfill
+		\setlength{\baselineskip}{4\baselineskip}
+		\IfNoValueTF{#1}{
+			\tl_if_empty:NTF \g__ptxcd_signature_tl
 			{\seq_map_inline:Nn \g_ptxcd_author_seq {\SignatureBox{##1}}}
 			{\exp_args:NV \SignatureBox \g__ptxcd_signature_tl}
-	}{
-		\SignatureBox{#1}
-	}
+		}{
+			\SignatureBox{#1}
+		}
 	\end{flushright}
 	\endgroup
 } % End declarationOfAuthorship
-
-
 
 %custom config depends on department_str
 \file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}

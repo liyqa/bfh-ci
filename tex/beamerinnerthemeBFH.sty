@@ -17,22 +17,21 @@
 }
 \ProcessKeysOptions{ptxcd/beamer/inner}
 
-
 %logo setup & fallback
 \PassOptionsToPackage{variant=C,init-inverted=true,height=\g__ptxcd_logo_height_dim}{bfhlogo}
 
 \file_if_exist:nTF {bfhlogo.sty}
-	{
-		\RequirePackage{bfhlogo}
+{
+	\RequirePackage{bfhlogo}
+}
+{
+	\tl_if_empty:NT \g_ptxcd_logofile_tl {
+		\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
+		{I~could~not~find~the~bfhlogo~package.}
+		{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
+		\msg_warning:nn {bfh-ci} {missing-bfhlogo}
 	}
-	{
-		\tl_if_empty:NT \g_ptxcd_logofile_tl {
-			\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
-					{I~could~not~find~the~bfhlogo~package.}
-					{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
-			\msg_warning:nn {bfh-ci} {missing-bfhlogo}
-		}
-	}
+}
 
 \box_if_exist:NF \g__ptxcd_logo_box {
 	\box_new:N \g__ptxcd_logo_box
@@ -84,7 +83,6 @@
 	}
 }
 
-
 \newcommand*{\inserttitleVcenter}[1]{
 	\usebeamerfont{title}
 	\vbox_to_ht:nn {#1} {
@@ -99,8 +97,8 @@
 	\leavevmode\box_use:N #1
 	\ifx\insertpartnerlogo\@empty
 	\else
-	\hfill
-	\raisebox{\dim_eval:n {-\height+\box_ht:N #1}}[0pt][0pt]{\insertpartnerlogo}
+		\hfill
+		\raisebox{\dim_eval:n {-\height+\box_ht:N #1}}[0pt][0pt]{\insertpartnerlogo}
 	\fi
 	\par\nointerlineskip
 	\skip_vertical:n {\c_zero_dim plus 1 fill}
@@ -131,49 +129,49 @@
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
 	\vbox to \paperheight{
-	\begin{beamercolorbox}[
-			ht=.65\paperheight,
-			wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,
-			leftskip=\beamer@leftmargin,
-			rightskip=\beamer@rightmargin,
-			vmode,
-			#1
-		]{title~page}
-		\vbox_to_ht:nn {.65\paperheight} {
-		\bool_if:NT \g_ptxcd_enforce_titlelogo_bool {
-			\setbeamertemplate{title~page~logo}[BFH][\g__ptxcd_inverted_logo_box]
-			\usebeamertemplate{title~page~logo}
-		}
-		\skip_vertical:n {.833\g__ptxcd_logo_height_dim plus 1 fill}
-		\usebeamerfont{title}\inserttitle\par%
-		\ifx\insertsubtitle\@empty%
-		\else%
-			\vskip0.25em%
-			{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
-		\fi%
+		\begin{beamercolorbox}[
+				ht=.65\paperheight,
+				wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,
+				leftskip=\beamer@leftmargin,
+				rightskip=\beamer@rightmargin,
+				vmode,
+				#1
+			]{title~page}
+			\vbox_to_ht:nn {.65\paperheight} {
+			\bool_if:NT \g_ptxcd_enforce_titlelogo_bool {
+				\setbeamertemplate{title~page~logo}[BFH][\g__ptxcd_inverted_logo_box]
+				\usebeamertemplate{title~page~logo}
+			}
+			\skip_vertical:n {.833\g__ptxcd_logo_height_dim plus 1 fill}
+			\usebeamerfont{title}\inserttitle\par%
+			\ifx\insertsubtitle\@empty%
+			\else%
+				\vskip0.25em%
+				{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+			\fi%
+			\par
+			\vskip1em\par
+			{\usebeamercolor[fg]{date}\usebeamerfont{date}\insertdate\par}
+			\par
+			\vfill
+			\bool_if:NT \g_ptxcd_authorontitle_bool {
+				\usebeamertemplate{author~in~title~page}
+				\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
+			}
+			\null
+			}
+		\end{beamercolorbox}
 		\par
-		\vskip1em\par
-		{\usebeamercolor[fg]{date}\usebeamerfont{date}\insertdate\par}
-		\par
-		\vfill
-		\bool_if:NT \g_ptxcd_authorontitle_bool {
-			\usebeamertemplate{author~in~title~page}
-			\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
-		}
-		\null
-		}
-	\end{beamercolorbox}
-	\par
-	\nointerlineskip
-	\begin{beamercolorbox}[
-			ht=\g__ptxcd_titlerule_dim,
-			wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
-		]{title~rule}
-	\end{beamercolorbox}
-	\ifbeamer@plainframe
-		\vspace*{\fill}
-		\usebeamertemplate{footline}\par
-	\fi
+		\nointerlineskip
+		\begin{beamercolorbox}[
+				ht=\g__ptxcd_titlerule_dim,
+				wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
+			]{title~rule}
+		\end{beamercolorbox}
+		\ifbeamer@plainframe
+			\vspace*{\fill}
+			\usebeamertemplate{footline}\par
+		\fi
 	}
 }
 
@@ -182,43 +180,43 @@
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
 	\vbox to \paperheight{
-	\begin{beamercolorbox}[
-			ht=.8\paperheight,
-			dp=0pt,
-			wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,
-			leftskip=\beamer@leftmargin,
-			rightskip=\beamer@rightmargin,
-			vmode
-		]{title~page.invert}
-		\vbox_to_ht:nn {.8\paperheight} {
-		\usebeamertemplate{title~page~logo}
-		{\usebeamercolor[fg]{title}\usebeamerfont{title}\inserttitle\par}%
-		\ifx\insertsubtitle\@empty%
-		\else%
-			\vskip0.25em%
-			{\usebeamercolor[fg]{subtitle}\usebeamerfont{subtitle}\insertsubtitle\par}%
-		\fi%
-		\par
-		\vskip1em\par
-		{\usebeamercolor[fg]{date}\usebeamerfont{date}\insertdate\par}
-		\vfill
-		\bool_if:NT \g_ptxcd_authorontitle_bool {
-			\usebeamertemplate{author~in~title~page}
-			\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
-		}
-		\null
-		}
-	\end{beamercolorbox}
-	\nointerlineskip
-	\begin{beamercolorbox}[
-			ht=\g__ptxcd_titlerule_dim,
-			wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
-		]{title~rule.invert}
-	\end{beamercolorbox}
-	\ifbeamer@plainframe
-		\vspace*{\fill}
-		\usebeamertemplate{footline}\par
-	\fi
+		\begin{beamercolorbox}[
+				ht=.8\paperheight,
+				dp=0pt,
+				wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,
+				leftskip=\beamer@leftmargin,
+				rightskip=\beamer@rightmargin,
+				vmode
+			]{title~page.invert}
+			\vbox_to_ht:nn {.8\paperheight} {
+			\usebeamertemplate{title~page~logo}
+			{\usebeamercolor[fg]{title}\usebeamerfont{title}\inserttitle\par}%
+			\ifx\insertsubtitle\@empty%
+			\else%
+				\vskip0.25em%
+				{\usebeamercolor[fg]{subtitle}\usebeamerfont{subtitle}\insertsubtitle\par}%
+			\fi%
+			\par
+			\vskip1em\par
+			{\usebeamercolor[fg]{date}\usebeamerfont{date}\insertdate\par}
+			\vfill
+			\bool_if:NT \g_ptxcd_authorontitle_bool {
+				\usebeamertemplate{author~in~title~page}
+				\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
+			}
+			\null
+			}
+		\end{beamercolorbox}
+		\nointerlineskip
+		\begin{beamercolorbox}[
+				ht=\g__ptxcd_titlerule_dim,
+				wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
+			]{title~rule.invert}
+		\end{beamercolorbox}
+		\ifbeamer@plainframe
+			\vspace*{\fill}
+			\usebeamertemplate{footline}\par
+		\fi
 	}
 }
 
@@ -229,47 +227,47 @@
 	\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {.65\paperheight}
 	\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 	\vbox_to_ht:nn {\paperheight}{
-	\begin{beamercolorbox}[
-			wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,
-			ht=0pt,
-			dp=0pt,
-			vmode]{title~page}
-		\raisebox{-\height}{\inserttitlegraphic}
-	\end{beamercolorbox}
-	\nointerlineskip
-	\vbox_to_ht:nn {\l__ptxcd_titlegraphic_ht_dim}{
-		\usebeamertemplate{title~page~logo}
-		\vfill
-	}
-	\nointerlineskip
-	\begin{beamercolorbox}[
-			ht=\g__ptxcd_titlerule_dim,
-			wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax
-		]{title~rule}
-	\end{beamercolorbox}
-	\vskip.5\baselineskip
-	\begin{beamercolorbox}[wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,
-		rightskip=\beamer@rightmargin,#1]{title~page.bottom}
-		{\usebeamerfont{title}\inserttitle\par}%
-		\ifx\insertsubtitle\@empty%
-		\else%
-			\vskip0.25em%
-			{\usebeamerfont{subtitle}\insertsubtitle\par}%
-		\fi%
-		\par
-		\ifx\insertsubtitle\@empty%
-			\else%
-			{\usebeamerfont{date}\insertdate}
-			\par
-		\fi
-		\bool_if:NT \g_ptxcd_authorontitle_bool {
-			\usebeamertemplate{author~in~title~page}
+		\begin{beamercolorbox}[
+				wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,
+				ht=0pt,
+				dp=0pt,
+				vmode]{title~page}
+			\raisebox{-\height}{\inserttitlegraphic}
+		\end{beamercolorbox}
+		\nointerlineskip
+		\vbox_to_ht:nn {\l__ptxcd_titlegraphic_ht_dim}{
+			\usebeamertemplate{title~page~logo}
+			\vfill
 		}
-	\end{beamercolorbox}
-	\ifbeamer@plainframe
-		\vspace*{\fill}
-		\usebeamertemplate{footline}\par
-	\fi
+		\nointerlineskip
+		\begin{beamercolorbox}[
+				ht=\g__ptxcd_titlerule_dim,
+				wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax
+			]{title~rule}
+		\end{beamercolorbox}
+		\vskip.5\baselineskip
+		\begin{beamercolorbox}[wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,
+				rightskip=\beamer@rightmargin,#1]{title~page.bottom}
+			{\usebeamerfont{title}\inserttitle\par}%
+			\ifx\insertsubtitle\@empty%
+			\else%
+				\vskip0.25em%
+				{\usebeamerfont{subtitle}\insertsubtitle\par}%
+			\fi%
+			\par
+			\ifx\insertsubtitle\@empty%
+				\else%
+				{\usebeamerfont{date}\insertdate}
+				\par
+			\fi
+			\bool_if:NT \g_ptxcd_authorontitle_bool {
+				\usebeamertemplate{author~in~title~page}
+			}
+		\end{beamercolorbox}
+		\ifbeamer@plainframe
+			\vspace*{\fill}
+			\usebeamertemplate{footline}\par
+		\fi
 	}
 }
 
@@ -280,76 +278,75 @@
 	\dim_set:Nn \l__ptxcd_titlegraphic_ht_dim {\paperheight}
 	\dim_set:Nn \l__ptxcd_titlegraphic_wd_dim {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 	\vbox_to_ht:nn {\paperheight}{
-	\begin{beamercolorbox}[wd=\l__ptxcd_titlegraphic_wd_dim,ht=0pt,dp=0pt,vmode]{title~page}
-		\raisebox{-\height}{\inserttitlegraphic}
-	\end{beamercolorbox}
-	\nointerlineskip
-	\vbox_to_ht:nn {.5\paperheight}{
-		\usebeamertemplate{title~page~logo}
-		\vfill
-	}
-	\nointerlineskip
-	\begin{beamercolorbox}[
-			ht=\g__ptxcd_titlerule_dim,
-			wd=\dim_eval:n {.75\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi},
-		]{title~rule}
-	\end{beamercolorbox}\nointerlineskip
-	\begin{beamercolorbox}[
-			wd=\dim_eval:n {.75\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi},
-			ht=.3\paperheight,
-			sep=1ex,
-			vmode,
-			#1
-		]{title~page.boxed}
-		\vbox_to_ht:nn {.3\paperheight} {
-		\vskip1.25em
-		{\usebeamerfont{title}\inserttitle\par}%
-		\ifx\insertsubtitle\@empty%
-		\else%
-			\vskip0.25em%
-			{\usebeamerfont{subtitle}\insertsubtitle\par}%
-		\fi%
-		\par\vfill
-		\ifx\insertsubtitle\@empty%
+		\begin{beamercolorbox}[wd=\l__ptxcd_titlegraphic_wd_dim,ht=0pt,dp=0pt,vmode]{title~page}
+			\raisebox{-\height}{\inserttitlegraphic}
+		\end{beamercolorbox}
+		\nointerlineskip
+		\vbox_to_ht:nn {.5\paperheight}{
+			\usebeamertemplate{title~page~logo}
+			\vfill
+		}
+		\nointerlineskip
+		\begin{beamercolorbox}[
+				ht=\g__ptxcd_titlerule_dim,
+				wd=\dim_eval:n {.75\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi},
+			]{title~rule}
+		\end{beamercolorbox}\nointerlineskip
+		\begin{beamercolorbox}[
+				wd=\dim_eval:n {.75\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi},
+				ht=.3\paperheight,
+				sep=1ex,
+				vmode,
+				#1
+			]{title~page.boxed}
+			\vbox_to_ht:nn {.3\paperheight} {
+			\vskip1.25em
+			{\usebeamerfont{title}\inserttitle\par}%
+			\ifx\insertsubtitle\@empty%
 			\else%
-			{\usebeamerfont{date}\leavevmode\insertdate}
-			\par
+				\vskip0.25em%
+				{\usebeamerfont{subtitle}\insertsubtitle\par}%
+			\fi%
+			\par\vfill
+			\ifx\insertsubtitle\@empty%
+				\else%
+				{\usebeamerfont{date}\leavevmode\insertdate}
+				\par
+			\fi
+			\bool_if:NT \g_ptxcd_authorontitle_bool {
+				\usebeamertemplate{author~in~title~page}
+			}
+			}
+		\end{beamercolorbox}
+		\ifbeamer@plainframe
+			\vspace*{\fill}
+			\usebeamertemplate{footline}\par
 		\fi
-		\bool_if:NT \g_ptxcd_authorontitle_bool {
-			\usebeamertemplate{author~in~title~page}
-		}
-		}
-	\end{beamercolorbox}
-	\ifbeamer@plainframe
-		\vspace*{\fill}
-		\usebeamertemplate{footline}\par
-	\fi
 	}
 }
-
 
 \defbeamertemplate*{section~page}{BFH}
 {
 	\vskip-\beamer@frametopskip
 	\nointerlineskip
 	\vbox_to_ht:nn {\paperheight} {
-	\begin{beamercolorbox}[ht=.65\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
-		\vbox_to_ht:nn {.65\paperheight} {
-			\skip_vertical:n {.333\g__ptxcd_logo_height_dim plus 1 fill}
-			\leavevmode
-			\usebeamerfont{section~title}
-			\insertsection
-			\vfill
-			\null
-		}
-	\end{beamercolorbox}
-	\nointerlineskip
-	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
-	\end{beamercolorbox}
-	\ifbeamer@plainframe
-		\vspace*{\fill}
-		\usebeamertemplate{footline}\par
-	\fi
+		\begin{beamercolorbox}[ht=.65\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
+			\vbox_to_ht:nn {.65\paperheight} {
+				\skip_vertical:n {.333\g__ptxcd_logo_height_dim plus 1 fill}
+				\leavevmode
+				\usebeamerfont{section~title}
+				\insertsection
+				\vfill
+				\null
+			}
+		\end{beamercolorbox}
+		\nointerlineskip
+		\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
+		\end{beamercolorbox}
+		\ifbeamer@plainframe
+			\vspace*{\fill}
+			\usebeamertemplate{footline}\par
+		\fi
 	}
 }
 
@@ -357,28 +354,28 @@
 {
 	\vskip-\beamer@frametopskip\relax
 	\vbox_to_ht:nn {\paperheight}{
-	\vspace*{.1\paperheight}
-	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
-	\end{beamercolorbox}
-	\nointerlineskip
-	\begin{beamercolorbox}[ht=.5\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
-		\vbox_to_ht:nn {.5\paperheight} {
-			\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
-			\leavevmode
-			\usebeamerfont{section~title}
-			\insertsection
-			\vfill
-			\null
-		}
-	\end{beamercolorbox}
-	\nointerlineskip
-	\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
-	\end{beamercolorbox}
-	\vfill
-	\ifbeamer@plainframe
-		\vspace*{\fill}
-		\usebeamertemplate{footline}\par
-	\fi
+		\vspace*{.1\paperheight}
+		\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
+		\end{beamercolorbox}
+		\nointerlineskip
+		\begin{beamercolorbox}[ht=.5\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
+			\vbox_to_ht:nn {.5\paperheight} {
+				\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
+				\leavevmode
+				\usebeamerfont{section~title}
+				\insertsection
+				\vfill
+				\null
+			}
+		\end{beamercolorbox}
+		\nointerlineskip
+		\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
+		\end{beamercolorbox}
+		\vfill
+		\ifbeamer@plainframe
+			\vspace*{\fill}
+			\usebeamertemplate{footline}\par
+		\fi
 	}
 }
 
@@ -399,9 +396,9 @@
 		\leavevmode
 		\usebeamerfont{block~body#1}%
 		\begin{beamercolorbox}[wd={\dimexpr\linewidth-3pt},colsep=.75ex]{block~body#1}%
-}
+			}
 
-\cs_new:Nn \__ptxcd_block_end: {\end{beamercolorbox}\end{beamercolorbox}\vskip\smallskipamount}
+			\cs_new:Nn \__ptxcd_block_end: {\end{beamercolorbox}\end{beamercolorbox}\vskip\smallskipamount}
 
 \defbeamertemplate*{block~begin}{BFH}{\__ptxcd_block_begin:n {}}
 \defbeamertemplate*{block~end}{BFH}{\__ptxcd_block_end:}
@@ -411,7 +408,6 @@
 
 \defbeamertemplate*{block~example~begin}{BFH}{\__ptxcd_block_begin:n {~example}}
 \defbeamertemplate*{block~example~end}{BFH}{\__ptxcd_block_end:}
-
 
 %Itemize Items
 \defbeamertemplate*{itemize~item}{BFH}{\usebeamerfont*{itemize~item}\raise\dimexpr.4\ht\strutbox-.4ex\hbox{\rule{.8ex}{.8ex}}}

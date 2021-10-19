@@ -49,7 +49,7 @@
 \ProvideDictTranslation{bfhproblemshortcut}{P} % shortcut for the execise number
 \ProvideDictTranslation{bfhadvice}{Hinweise} % Title for the Advice Section
 \ProvideDictTranslation{bfhcontinued}{Fortsetzung} % Subtitle the backside of the exercise sheets
-\ProvideDictTranslation{Name}{Name} 
+\ProvideDictTranslation{Name}{Name}
 \ProvideDictTranslation{name}{Name}
 %%
 %% ==== Translations for ....
