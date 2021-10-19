@@ -24,7 +24,7 @@ package_job:
   stage: deploy
   before_script:
     - export LANG=C.UTF-8
-    - apt update && apt install -y git findutils curl dos2unix jq
+    - apt update && apt install -y git findutils curl dos2unix 
     - find . -iname '*~' -exec rm -f {} \;
     - find . -iname '_*' -exec rm -fr {} \;
     - find . -type f -exec dos2unix -S -k {} \;
