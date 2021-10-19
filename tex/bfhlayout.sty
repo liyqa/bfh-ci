@@ -335,7 +335,18 @@
 \newcommand{\partnerlogo}[1]{\tl_gset:Nn \g_ptxcd_partnlerlogo_tl {#1}}
 
 \dim_new:N \g__ptxcd_titleimage_ht_dim
+
+
 \dim_gset:Nn \g__ptxcd_titleimage_ht_dim { \g_ptxcd_titleimage_ratio_tl\paperheight- \g_ptxcd_titleimage_ratio_tl\g_ptxcd_rule_height_dim}
+
+\exp_args:NV \tl_if_eq:nnT \g_ptxcd_pubType_tl {thesis} {
+	\dim_compare:nT {\g__ptxcd_titleimage_ht_dim > .666\paperheight} {
+		\msg_new:nnnn {ptxcd/layout} {incompatble-titleimage-ratio} {You~tried~to~set~the~titleimage-ratio~larger~than~23.\\This~is~not~allowed~for~theses.} {I~will~set~it~to~the~maximum~allowed~value~23.}
+		\msg_warning:nn {ptxcd/layout} {incompatble-titleimage-ratio}
+		\keys_set:nn {ptxcd/layout} {titleimage-ratio=23}
+		\dim_gset:Nn \g__ptxcd_titleimage_ht_dim { \g_ptxcd_titleimage_ratio_tl\paperheight- \g_ptxcd_titleimage_ratio_tl\g_ptxcd_rule_height_dim}
+	}
+}
 
 \DeclareNewLayer[
 	page,
