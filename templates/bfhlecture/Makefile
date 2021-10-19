@@ -31,11 +31,11 @@ endif
 
 printouts:
 ifeq ( , $(filter $(LECTURE_PREFIX),$(MAKECMDGOALS)))
-	@latexmk -lualatex -CF -usepretex="\PassOptionsToClass{printnotes}{bfhbeamer}" -jobname="%A-reader"
-	@echo '** [DONE] All available TEX files compiled in printnotes mode'
+	@latexmk -lualatex -CF -usepretex="\PassOptionsToClass{printNotes}{bfhbeamer}" -jobname="%A-reader"
+	@echo '** [DONE] All available TEX files compiled in printNotes mode'
 else
-	@latexmk -lualatex -CF -usepretex="\PassOptionsToClass{printnotes}{bfhbeamer}" -jobname="%A-reader" $(filter $(LECTURE_PREFIX),$(MAKECMDGOALS))*
-	@echo '** [DONE] The $(filter $(LECTURE_PREFIX),$(MAKECMDGOALS)) file compiled in printnotes mode'
+	@latexmk -lualatex -CF -usepretex="\PassOptionsToClass{printNotes}{bfhbeamer}" -jobname="%A-reader" $(filter $(LECTURE_PREFIX),$(MAKECMDGOALS))*
+	@echo '** [DONE] The $(filter $(LECTURE_PREFIX),$(MAKECMDGOALS)) file compiled in printNotes mode'
 endif
 
 tabletnotes:
