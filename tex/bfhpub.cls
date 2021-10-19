@@ -15,9 +15,6 @@
 \prop_gput:Nnn \g_ptxcd_clsopts_prop {titlepage} {firstiscover}
 \prop_gput:Nnn \g_ptxcd_clsopts_prop {captions} {nooneline}
 
-\bool_new:N \g_ptxcd_geometry_bool
-\bool_new:N \g_ptxcd_custommargins_bool
-
 \keys_define:nn {ptxcd/pub} {
 	class .choice:,
 	class/report .meta:n = {class=scrreprt},
