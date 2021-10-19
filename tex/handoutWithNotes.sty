@@ -24,581 +24,571 @@
 \tikzset{grid border/.style={step=0.5cm,lightgray,line width=0.5pt}}
 
 %% ---------------------------------------------------- MODE 1_to_1-notes-ls
- \pgfpagesdeclarelayout{1 on 1 with notes landscape} {
-    \edef\pgfpageoptionheight{\the\paperwidth}
-    \edef\pgfpageoptionwidth{\the\paperheight}
-    \edef\pgfpageoptionborder{0pt}
- }
- {
-    \setkeys{pgfpagesuselayoutoption}{landscape}
-    \pgfpagesphysicalpageoptions
-    {%
-      logical pages=2,%
-      physical height=\pgfpageoptionheight,%
-      physical width=\pgfpageoptionwidth,%
-%      last logical shipout=3%
-      last logical shipout=1%
-    }
+\pgfpagesdeclarelayout{1 on 1 with notes landscape} {
+	\edef\pgfpageoptionheight{\the\paperwidth}
+	\edef\pgfpageoptionwidth{\the\paperheight}
+	\edef\pgfpageoptionborder{0pt}
+}
+{
+	\setkeys{pgfpagesuselayoutoption}{landscape}
+	\pgfpagesphysicalpageoptions
+	{%
+		logical pages=2,%
+		physical height=\pgfpageoptionheight,%
+		physical width=\pgfpageoptionwidth,%
+		%      last logical shipout=3%
+		last logical shipout=1%
+	}
 
-        \pgfpageslogicalpageoptions{1}
-        {%
-                scale=1.2,
-                center=\pgfpoint{.3\pgfphysicalwidth}{.5\pgfphysicalheight}%
-        }%
+	\pgfpageslogicalpageoptions{1}
+	{%
+		scale=1.2,
+		center=\pgfpoint{.3\pgfphysicalwidth}{.5\pgfphysicalheight}%
+	}%
 
+	\pgfpageslogicalpageoptions{2}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.45\pgfphysicalwidth,%
+		resized height=.45\pgfphysicalheight,%
+		center=\pgfpoint{.78\pgfphysicalwidth}{.6\pgfphysicalheight},%
+		copy from=2
+	}%
 
+	\AtBeginDocument{
+		\newbox\notesbox
+		\setbox\notesbox=\vbox{
+			\hsize=\paperwidth
+			\vskip-1in\hskip-1in\vbox{
+				\vskip1cm
+				Notes\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth}
+		}
+		\pgfpagesshipoutlogicalpage{2}\copy\notesbox
 
-    \pgfpageslogicalpageoptions{2}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.45\pgfphysicalwidth,%
-      resized height=.45\pgfphysicalheight,%
-      center=\pgfpoint{.78\pgfphysicalwidth}{.6\pgfphysicalheight},%
-      copy from=2
-    }%    
-
-    \AtBeginDocument{
-      \newbox\notesbox
-      \setbox\notesbox=\vbox{
-        \hsize=\paperwidth
-        \vskip-1in\hskip-1in\vbox{
-          \vskip1cm
-          Notes\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-	\hrule width\paperwidth\vskip1cm
-	\hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-	\hrule width\paperwidth\vskip1cm
-	\hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth}
-      }
-      \pgfpagesshipoutlogicalpage{2}\copy\notesbox
-
-
-    }
- }
-
-%% ---------------------------------------------------- MODE 1_to_1-ls
- \pgfpagesdeclarelayout{1 on 1 without notes landscape} {
-    \edef\pgfpageoptionheight{\the\paperwidth}
-    \edef\pgfpageoptionwidth{\the\paperheight}
-    \edef\pgfpageoptionborder{0pt}
- }
- {
-    \setkeys{pgfpagesuselayoutoption}{landscape}
-    \pgfpagesphysicalpageoptions
-    {%
-      logical pages=1,%
-      physical height=\pgfpageoptionheight,%
-      physical width=\pgfpageoptionwidth,%
-      last logical shipout=1%
-    }
-    \pgfpageslogicalpageoptions{1}
-    {%
-      scale=1,
-      center=\pgfpoint{.5\pgfphysicalwidth}{.65\pgfphysicalheight}%
-    }%
-
- }
-
- %% ---------------------------------------------------- MODE 2_to_1-ls
- \pgfpagesdeclarelayout{2 on 1 without notes landscape} {
-    \edef\pgfpageoptionheight{\the\paperheight}
-    \edef\pgfpageoptionwidth{\the\paperwidth}
-    \edef\pgfpageoptionborder{0pt}
- }
- {
-    \setkeys{pgfpagesuselayoutoption}{landscape}
-    \pgfpagesphysicalpageoptions
-    {%
-      logical pages=2,%
-      physical height=\pgfpageoptionheight,%
-      physical width=\pgfpageoptionwidth,%
-%      last logical shipout=3%
-      last logical shipout=2%
-    }
-
-    \pgfpageslogicalpageoptions{1}
-    {%
-      scale=1,
-      center=\pgfpoint{.25\pgfphysicalwidth}{.75\pgfphysicalheight}%
-    }%
-    \pgfpageslogicalpageoptions{2}
-    {%
-      scale=1,
-      center=\pgfpoint{.75\pgfphysicalwidth}{.75\pgfphysicalheight}%
-    }%
+	}
 }
 
 %% ---------------------------------------------------- MODE 1_to_1-ls
- \pgfpagesdeclarelayout{1 on 1 without notes} {
-    \edef\pgfpageoptionheight{\the\paperwidth}
-    \edef\pgfpageoptionwidth{\the\paperheight}
-    \edef\pgfpageoptionborder{3pt}
- }
- {
-    \pgfpagesphysicalpageoptions
-    {%
-      logical pages=1,%
-      physical height=\pgfpageoptionheight,%
-      physical width=\pgfpageoptionwidth,%
-      last logical shipout=1%
-    }
-    \pgfpageslogicalpageoptions{1}
-    {%
-      scale=1.5,
-      center=\pgfpoint{.5\pgfphysicalwidth}{.65\pgfphysicalheight}%
-    }%
+\pgfpagesdeclarelayout{1 on 1 without notes landscape} {
+	\edef\pgfpageoptionheight{\the\paperwidth}
+	\edef\pgfpageoptionwidth{\the\paperheight}
+	\edef\pgfpageoptionborder{0pt}
+}
+{
+	\setkeys{pgfpagesuselayoutoption}{landscape}
+	\pgfpagesphysicalpageoptions
+	{%
+		logical pages=1,%
+		physical height=\pgfpageoptionheight,%
+		physical width=\pgfpageoptionwidth,%
+		last logical shipout=1%
+	}
+	\pgfpageslogicalpageoptions{1}
+	{%
+		scale=1,
+		center=\pgfpoint{.5\pgfphysicalwidth}{.65\pgfphysicalheight}%
+	}%
 
- }
+}
+
+%% ---------------------------------------------------- MODE 2_to_1-ls
+\pgfpagesdeclarelayout{2 on 1 without notes landscape} {
+	\edef\pgfpageoptionheight{\the\paperheight}
+	\edef\pgfpageoptionwidth{\the\paperwidth}
+	\edef\pgfpageoptionborder{0pt}
+}
+{
+	\setkeys{pgfpagesuselayoutoption}{landscape}
+	\pgfpagesphysicalpageoptions
+	{%
+		logical pages=2,%
+		physical height=\pgfpageoptionheight,%
+		physical width=\pgfpageoptionwidth,%
+		%      last logical shipout=3%
+		last logical shipout=2%
+	}
+
+	\pgfpageslogicalpageoptions{1}
+	{%
+		scale=1,
+		center=\pgfpoint{.25\pgfphysicalwidth}{.75\pgfphysicalheight}%
+	}%
+	\pgfpageslogicalpageoptions{2}
+	{%
+		scale=1,
+		center=\pgfpoint{.75\pgfphysicalwidth}{.75\pgfphysicalheight}%
+	}%
+}
+
+%% ---------------------------------------------------- MODE 1_to_1-ls
+\pgfpagesdeclarelayout{1 on 1 without notes} {
+	\edef\pgfpageoptionheight{\the\paperwidth}
+	\edef\pgfpageoptionwidth{\the\paperheight}
+	\edef\pgfpageoptionborder{3pt}
+}
+{
+	\pgfpagesphysicalpageoptions
+	{%
+		logical pages=1,%
+		physical height=\pgfpageoptionheight,%
+		physical width=\pgfpageoptionwidth,%
+		last logical shipout=1%
+	}
+	\pgfpageslogicalpageoptions{1}
+	{%
+		scale=1.5,
+		center=\pgfpoint{.5\pgfphysicalwidth}{.65\pgfphysicalheight}%
+	}%
+
+}
 
 %% ---------------------------------------------------- MODE 4_to_1-notes
 \pgfpagesdeclarelayout{4 on 1 with notes} {
-    \edef\pgfpageoptionheight{\the\paperheight}
-    \edef\pgfpageoptionwidth{\the\paperwidth}
-    \edef\pgfpageoptionborder{0pt}
- }
- {
-    \pgfpagesphysicalpageoptions
-    {%
-      logical pages=8,%
-      physical height=\pgfpageoptionheight,%
-      physical width=\pgfpageoptionwidth,%
-%      last logical shipout=3%
-      last logical shipout=4%
-    }
+	\edef\pgfpageoptionheight{\the\paperheight}
+	\edef\pgfpageoptionwidth{\the\paperwidth}
+	\edef\pgfpageoptionborder{0pt}
+}
+{
+	\pgfpagesphysicalpageoptions
+	{%
+		logical pages=8,%
+		physical height=\pgfpageoptionheight,%
+		physical width=\pgfpageoptionwidth,%
+		%      last logical shipout=3%
+		last logical shipout=4%
+	}
 
-    \pgfpageslogicalpageoptions{1}
-    {%
-       scale=.70,
-       center=\pgfpoint{.25\pgfphysicalwidth}{.875\pgfphysicalheight}%
-    }%
-    \pgfpageslogicalpageoptions{2}
-    {%
-       scale=.70,
-       center=\pgfpoint{.25\pgfphysicalwidth}{.625\pgfphysicalheight}%
-     }%
+	\pgfpageslogicalpageoptions{1}
+	{%
+		scale=.70,
+		center=\pgfpoint{.25\pgfphysicalwidth}{.875\pgfphysicalheight}%
+	}%
+	\pgfpageslogicalpageoptions{2}
+	{%
+		scale=.70,
+		center=\pgfpoint{.25\pgfphysicalwidth}{.625\pgfphysicalheight}%
+	}%
 
-     \pgfpageslogicalpageoptions{3}
-     {%
-       scale=.70,
-       center=\pgfpoint{.25\pgfphysicalwidth}{.375\pgfphysicalheight}%
-     }%
+	\pgfpageslogicalpageoptions{3}
+	{%
+		scale=.70,
+		center=\pgfpoint{.25\pgfphysicalwidth}{.375\pgfphysicalheight}%
+	}%
 
-    \pgfpageslogicalpageoptions{4}
-    {%
-       scale=.70,
-       center=\pgfpoint{.25\pgfphysicalwidth}{.125\pgfphysicalheight}%
-    }%
-    \pgfpageslogicalpageoptions{5}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.3333\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.875\pgfphysicalheight},%
-      copy from=5
-    }%
-    \pgfpageslogicalpageoptions{6}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.3333\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.625\pgfphysicalheight},%
-      copy from=6
-    }%
-    \pgfpageslogicalpageoptions{7}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.3333\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.375\pgfphysicalheight},%
-      copy from=7
-    }%
-    \pgfpageslogicalpageoptions{8}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.3333\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.125\pgfphysicalheight},%
-      copy from=8
-    }%
-    \AtBeginDocument{
-      \newbox\notesbox
-      \setbox\notesbox=\vbox{
-        \hsize=\paperwidth
-        \vskip-1in\hskip-1in\vbox{
-          \vskip1cm
-        Notes\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth}
-      }
-      \pgfpagesshipoutlogicalpage{5}\copy\notesbox
-      \pgfpagesshipoutlogicalpage{6}\copy\notesbox
-      \pgfpagesshipoutlogicalpage{7}\copy\notesbox
-      \pgfpagesshipoutlogicalpage{8}\copy\notesbox
-    }
+	\pgfpageslogicalpageoptions{4}
+	{%
+		scale=.70,
+		center=\pgfpoint{.25\pgfphysicalwidth}{.125\pgfphysicalheight}%
+	}%
+	\pgfpageslogicalpageoptions{5}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.3333\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.875\pgfphysicalheight},%
+		copy from=5
+	}%
+	\pgfpageslogicalpageoptions{6}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.3333\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.625\pgfphysicalheight},%
+		copy from=6
+	}%
+	\pgfpageslogicalpageoptions{7}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.3333\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.375\pgfphysicalheight},%
+		copy from=7
+	}%
+	\pgfpageslogicalpageoptions{8}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.3333\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.125\pgfphysicalheight},%
+		copy from=8
+	}%
+	\AtBeginDocument{
+		\newbox\notesbox
+		\setbox\notesbox=\vbox{
+			\hsize=\paperwidth
+			\vskip-1in\hskip-1in\vbox{
+				\vskip1cm
+				Notes\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth}
+		}
+		\pgfpagesshipoutlogicalpage{5}\copy\notesbox
+		\pgfpagesshipoutlogicalpage{6}\copy\notesbox
+		\pgfpagesshipoutlogicalpage{7}\copy\notesbox
+		\pgfpagesshipoutlogicalpage{8}\copy\notesbox
+	}
 }
 
 %% ---------------------------------------------------- MODE 2_to_1-notes
- \pgfpagesdeclarelayout{2 on 1 with notes} {
-    \edef\pgfpageoptionheight{\the\paperheight}
-    \edef\pgfpageoptionwidth{\the\paperwidth}
-    \edef\pgfpageoptionborder{0pt}
- }
- {
-    \pgfpagesphysicalpageoptions
-    {%
-      logical pages=4,%
-      physical height=\pgfpageoptionheight,%
-      physical width=\pgfpageoptionwidth,%
-%      last logical shipout=3%
-      last logical shipout=2%
-    }
-    
-        \pgfpageslogicalpageoptions{1}
-        {%
-                scale=.70,
-                center=\pgfpoint{.25\pgfphysicalwidth}{.67\pgfphysicalheight}%
-        }%
-        \pgfpageslogicalpageoptions{2}
-        {%
-                scale=.70,
-                center=\pgfpoint{.25\pgfphysicalwidth}{.33\pgfphysicalheight}%
-        }%
+\pgfpagesdeclarelayout{2 on 1 with notes} {
+	\edef\pgfpageoptionheight{\the\paperheight}
+	\edef\pgfpageoptionwidth{\the\paperwidth}
+	\edef\pgfpageoptionborder{0pt}
+}
+{
+	\pgfpagesphysicalpageoptions
+	{%
+		logical pages=4,%
+		physical height=\pgfpageoptionheight,%
+		physical width=\pgfpageoptionwidth,%
+		%      last logical shipout=3%
+		last logical shipout=2%
+	}
 
-	
+	\pgfpageslogicalpageoptions{1}
+	{%
+		scale=.70,
+		center=\pgfpoint{.25\pgfphysicalwidth}{.67\pgfphysicalheight}%
+	}%
+	\pgfpageslogicalpageoptions{2}
+	{%
+		scale=.70,
+		center=\pgfpoint{.25\pgfphysicalwidth}{.33\pgfphysicalheight}%
+	}%
+
 	\pgfpageslogicalpageoptions{3}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.5\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.67\pgfphysicalheight},%
-      copy from=3
-    }%
-    \pgfpageslogicalpageoptions{4}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.5\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.33\pgfphysicalheight},%
-      copy from=4
-    }%
-    
-	\AtBeginDocument{
-      \newbox\notesbox
-      \setbox\notesbox=\vbox{
-        \hsize=\paperwidth
-        \vskip-1in\hskip-1in\vbox{
-          \vskip1cm
-        Notes\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth}
-      }
-      \pgfpagesshipoutlogicalpage{3}\copy\notesbox
-      \pgfpagesshipoutlogicalpage{4}\copy\notesbox
-    }
- }
-
-%% ---------------------------------------------------- MODE 3_to_1-notes
- \pgfpagesdeclarelayout{3 on 1 with notes} {
-    \edef\pgfpageoptionheight{\the\paperheight}
-    \edef\pgfpageoptionwidth{\the\paperwidth}
-    \edef\pgfpageoptionborder{0pt}
- }
- {
-    \pgfpagesphysicalpageoptions
-    {%
-      logical pages=6,%
-      physical height=\pgfpageoptionheight,%
-      physical width=\pgfpageoptionwidth,%
-%      last logical shipout=3%
-      last logical shipout=3%
-    }
-    
-        \pgfpageslogicalpageoptions{1}
-        {%
-                scale=.80,
-                center=\pgfpoint{.25\pgfphysicalwidth}{.82\pgfphysicalheight}%
-        }%
-        \pgfpageslogicalpageoptions{2}
-        {%
-                scale=.80,
-                center=\pgfpoint{.25\pgfphysicalwidth}{.50\pgfphysicalheight}%
-        }%
-        \pgfpageslogicalpageoptions{3}
-        {%
-                scale=.80,
-                center=\pgfpoint{.25\pgfphysicalwidth}{.18\pgfphysicalheight}%
-        }%
-
-	
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.5\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.67\pgfphysicalheight},%
+		copy from=3
+	}%
 	\pgfpageslogicalpageoptions{4}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.5\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.82\pgfphysicalheight},%
-      copy from=4
-    }%
-    \pgfpageslogicalpageoptions{5}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.5\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.50\pgfphysicalheight},%
-      copy from=5
-    }%
-    \pgfpageslogicalpageoptions{6}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.5\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.18\pgfphysicalheight},%
-      copy from=6
-    }%
-    
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.5\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.33\pgfphysicalheight},%
+		copy from=4
+	}%
+
 	\AtBeginDocument{
-      \newbox\notesbox
-      \setbox\notesbox=\vbox{
-        \hsize=\paperwidth
-        \vskip-1in\hskip-1in\vbox{
-          \vskip1cm
-        Notes\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth}
-      }
-      \pgfpagesshipoutlogicalpage{4}\copy\notesbox
-      \pgfpagesshipoutlogicalpage{5}\copy\notesbox
-      \pgfpagesshipoutlogicalpage{6}\copy\notesbox
-    }
- }
-%% ---------------------------------------------------- MODE 2_to_1-notes_ls
- \pgfpagesdeclarelayout{2 on 1 with notes landscape} {
-    \edef\pgfpageoptionheight{\the\paperheight}
-    \edef\pgfpageoptionwidth{\the\paperwidth}
-    \edef\pgfpageoptionborder{0pt}
- }
- {
-    \setkeys{pgfpagesuselayoutoption}{landscape}
-    \pgfpagesphysicalpageoptions
-    {%
-      logical pages=4,%
-      physical height=\pgfpageoptionheight,%
-      physical width=\pgfpageoptionwidth,%
-%      last logical shipout=3%
-      last logical shipout=2%
-    }
-   
-        \pgfpageslogicalpageoptions{1}
-        {%
-                scale=1,
-				center=\pgfpoint{.3\pgfphysicalwidth}{.75\pgfphysicalheight}%
-        }%
-        \pgfpageslogicalpageoptions{2}
-        {%
-                scale=1,
-				center=\pgfpoint{.3\pgfphysicalwidth}{.25\pgfphysicalheight}%
-        }%
-
-   
-   
-    \pgfpageslogicalpageoptions{3}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.7\pgfphysicalwidth,%
-      resized height=.4\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.3\pgfphysicalheight},%
-      copy from=3
-    }%   
-   
-    \pgfpageslogicalpageoptions{4}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.7\pgfphysicalwidth,%
-      resized height=.4\pgfphysicalheight,%
-      center=\pgfpoint{.75\pgfphysicalwidth}{.8\pgfphysicalheight},%
-      copy from=4
-    }%
-
-    \AtBeginDocument{
-      \newbox\notesbox
-      \setbox\notesbox=\vbox{
-        \hsize=\paperwidth
-        \vskip-1in\hskip-1in\vbox{
-          \vskip1cm
-        Notes\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-    %\hrule width\paperwidth\vskip1cm
-    %\hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth\vskip1cm
-    \hrule width\paperwidth\vskip1cm
-    \hrule width\paperwidth\vskip1cm
-        \hrule width\paperwidth}
-      }
+		\newbox\notesbox
+		\setbox\notesbox=\vbox{
+			\hsize=\paperwidth
+			\vskip-1in\hskip-1in\vbox{
+				\vskip1cm
+				Notes\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth}
+		}
 		\pgfpagesshipoutlogicalpage{3}\copy\notesbox
 		\pgfpagesshipoutlogicalpage{4}\copy\notesbox
-  
-    
-    }
- }
- 
+	}
+}
+
+%% ---------------------------------------------------- MODE 3_to_1-notes
+\pgfpagesdeclarelayout{3 on 1 with notes} {
+	\edef\pgfpageoptionheight{\the\paperheight}
+	\edef\pgfpageoptionwidth{\the\paperwidth}
+	\edef\pgfpageoptionborder{0pt}
+}
+{
+	\pgfpagesphysicalpageoptions
+	{%
+		logical pages=6,%
+		physical height=\pgfpageoptionheight,%
+		physical width=\pgfpageoptionwidth,%
+		%      last logical shipout=3%
+		last logical shipout=3%
+	}
+
+	\pgfpageslogicalpageoptions{1}
+	{%
+		scale=.80,
+		center=\pgfpoint{.25\pgfphysicalwidth}{.82\pgfphysicalheight}%
+	}%
+	\pgfpageslogicalpageoptions{2}
+	{%
+		scale=.80,
+		center=\pgfpoint{.25\pgfphysicalwidth}{.50\pgfphysicalheight}%
+	}%
+	\pgfpageslogicalpageoptions{3}
+	{%
+		scale=.80,
+		center=\pgfpoint{.25\pgfphysicalwidth}{.18\pgfphysicalheight}%
+	}%
+
+	\pgfpageslogicalpageoptions{4}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.5\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.82\pgfphysicalheight},%
+		copy from=4
+	}%
+	\pgfpageslogicalpageoptions{5}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.5\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.50\pgfphysicalheight},%
+		copy from=5
+	}%
+	\pgfpageslogicalpageoptions{6}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.5\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.18\pgfphysicalheight},%
+		copy from=6
+	}%
+
+	\AtBeginDocument{
+		\newbox\notesbox
+		\setbox\notesbox=\vbox{
+			\hsize=\paperwidth
+			\vskip-1in\hskip-1in\vbox{
+				\vskip1cm
+				Notes\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth}
+		}
+		\pgfpagesshipoutlogicalpage{4}\copy\notesbox
+		\pgfpagesshipoutlogicalpage{5}\copy\notesbox
+		\pgfpagesshipoutlogicalpage{6}\copy\notesbox
+	}
+}
+%% ---------------------------------------------------- MODE 2_to_1-notes_ls
+\pgfpagesdeclarelayout{2 on 1 with notes landscape} {
+	\edef\pgfpageoptionheight{\the\paperheight}
+	\edef\pgfpageoptionwidth{\the\paperwidth}
+	\edef\pgfpageoptionborder{0pt}
+}
+{
+	\setkeys{pgfpagesuselayoutoption}{landscape}
+	\pgfpagesphysicalpageoptions
+	{%
+		logical pages=4,%
+		physical height=\pgfpageoptionheight,%
+		physical width=\pgfpageoptionwidth,%
+		%      last logical shipout=3%
+		last logical shipout=2%
+	}
+
+	\pgfpageslogicalpageoptions{1}
+	{%
+		scale=1,
+		center=\pgfpoint{.3\pgfphysicalwidth}{.75\pgfphysicalheight}%
+	}%
+	\pgfpageslogicalpageoptions{2}
+	{%
+		scale=1,
+		center=\pgfpoint{.3\pgfphysicalwidth}{.25\pgfphysicalheight}%
+	}%
+
+	\pgfpageslogicalpageoptions{3}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.7\pgfphysicalwidth,%
+		resized height=.4\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.3\pgfphysicalheight},%
+		copy from=3
+	}%
+
+	\pgfpageslogicalpageoptions{4}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.7\pgfphysicalwidth,%
+		resized height=.4\pgfphysicalheight,%
+		center=\pgfpoint{.75\pgfphysicalwidth}{.8\pgfphysicalheight},%
+		copy from=4
+	}%
+
+	\AtBeginDocument{
+		\newbox\notesbox
+		\setbox\notesbox=\vbox{
+			\hsize=\paperwidth
+			\vskip-1in\hskip-1in\vbox{
+				\vskip1cm
+				Notes\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				%\hrule width\paperwidth\vskip1cm
+				%\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth\vskip1cm
+				\hrule width\paperwidth}
+		}
+		\pgfpagesshipoutlogicalpage{3}\copy\notesbox
+		\pgfpagesshipoutlogicalpage{4}\copy\notesbox
+
+	}
+}
+
 %% ---------------------------------------------------- MODE 1_to_1-notes
-  \pgfpagesdeclarelayout{1 on 1 with notes} {
-    \edef\pgfpageoptionheight{\the\paperwidth}
-    \edef\pgfpageoptionwidth{\the\paperheight}
-    \edef\pgfpageoptionborder{0pt}
- }
- {
-    \setkeys{pgfpagesuselayoutoption}{portrait}
-    \pgfpagesphysicalpageoptions
-    {%
-      logical pages=2,%
-      physical height=\pgfpageoptionheight,%
-      physical width=\pgfpageoptionwidth,%
-%      last logical shipout=3%
-      last logical shipout=1%
-    }
-    
-        \pgfpageslogicalpageoptions{1}
-        {%
-                scale=1.5,
-                center=\pgfpoint{.5\pgfphysicalwidth}{.73\pgfphysicalheight}%
-        }%
+\pgfpagesdeclarelayout{1 on 1 with notes} {
+	\edef\pgfpageoptionheight{\the\paperwidth}
+	\edef\pgfpageoptionwidth{\the\paperheight}
+	\edef\pgfpageoptionborder{0pt}
+}
+{
+	\setkeys{pgfpagesuselayoutoption}{portrait}
+	\pgfpagesphysicalpageoptions
+	{%
+		logical pages=2,%
+		physical height=\pgfpageoptionheight,%
+		physical width=\pgfpageoptionwidth,%
+		%      last logical shipout=3%
+		last logical shipout=1%
+	}
+
+	\pgfpageslogicalpageoptions{1}
+	{%
+		scale=1.5,
+		center=\pgfpoint{.5\pgfphysicalwidth}{.73\pgfphysicalheight}%
+	}%
 
 	\pgfpageslogicalpageoptions{2}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=\pgfphysicalwidth,%
-      resized height=\pgfphysicalheight,%
-      center=\pgfpoint{.5\pgfphysicalwidth}{.25\pgfphysicalheight},%
-      copy from=2
-    }%    
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=\pgfphysicalwidth,%
+		resized height=\pgfphysicalheight,%
+		center=\pgfpoint{.5\pgfphysicalwidth}{.25\pgfphysicalheight},%
+		copy from=2
+	}%
 
-    \AtBeginDocument{
-      \newbox\notesbox
-      \setbox\notesbox=\vbox{
-        \hsize=.85\paperwidth
-        \vskip-1in\hskip-1in\vbox{
-          \vskip1cm
-        Notes\vskip5mm
-        \hrule width\paperwidth\vskip5mm
-        \hrule width\paperwidth\vskip5mm
-        \hrule width\paperwidth\vskip5mm
-        \hrule width\paperwidth\vskip5mm
-        \hrule width\paperwidth\vskip5mm
-        \hrule width\paperwidth\vskip5mm
-	\hrule width\paperwidth\vskip5mm
-	\hrule width\paperwidth\vskip5mm
-        \hrule width\paperwidth\vskip5mm
-	\hrule width\paperwidth\vskip5mm
-	\hrule width\paperwidth\vskip5mm
-	\hrule width\paperwidth\vskip5mm
-	\hrule width\paperwidth\vskip5mm
-	\hrule width\paperwidth\vskip5mm
-        \hrule width\paperwidth}
-      }
-      \pgfpagesshipoutlogicalpage{2}\copy\notesbox
-   
-     
-    }
- }
+	\AtBeginDocument{
+		\newbox\notesbox
+		\setbox\notesbox=\vbox{
+			\hsize=.85\paperwidth
+			\vskip-1in\hskip-1in\vbox{
+				\vskip1cm
+				Notes\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth\vskip5mm
+				\hrule width\paperwidth}
+		}
+		\pgfpagesshipoutlogicalpage{2}\copy\notesbox
+
+	}
+}
 
 %% ---------------------------------------------------- MODE 1_to_1
- \pgfpagesdeclarelayout{3 on 1 with diamonds} {
-    \edef\pgfpageoptionheight{\the\paperheight}
-    \edef\pgfpageoptionwidth{\the\paperwidth}
-    \edef\pgfpageoptionborder{0pt}
- }
- {
-    \pgfpagesphysicalpageoptions
-    {%
-      logical pages=6,%
-      physical height=\pgfpageoptionheight,%
-      physical width=\pgfpageoptionwidth,%
-%      last logical shipout=3%
-      last logical shipout=3%
-    }
-    
-        \pgfpageslogicalpageoptions{1}
-        {%
-                scale=.7,
-                center=\pgfpoint{.3\pgfphysicalwidth}{.82\pgfphysicalheight}%
-        }%
-        \pgfpageslogicalpageoptions{2}
-        {%
-                scale=.7,
-                center=\pgfpoint{.3\pgfphysicalwidth}{.50\pgfphysicalheight}%
-        }%
-        \pgfpageslogicalpageoptions{3}
-        {%
-                scale=.7,
-                center=\pgfpoint{.3\pgfphysicalwidth}{.18\pgfphysicalheight}%
-        }%
+\pgfpagesdeclarelayout{3 on 1 with diamonds} {
+	\edef\pgfpageoptionheight{\the\paperheight}
+	\edef\pgfpageoptionwidth{\the\paperwidth}
+	\edef\pgfpageoptionborder{0pt}
+}
+{
+	\pgfpagesphysicalpageoptions
+	{%
+		logical pages=6,%
+		physical height=\pgfpageoptionheight,%
+		physical width=\pgfpageoptionwidth,%
+		%      last logical shipout=3%
+		last logical shipout=3%
+	}
 
-	
+	\pgfpageslogicalpageoptions{1}
+	{%
+		scale=.7,
+		center=\pgfpoint{.3\pgfphysicalwidth}{.82\pgfphysicalheight}%
+	}%
+	\pgfpageslogicalpageoptions{2}
+	{%
+		scale=.7,
+		center=\pgfpoint{.3\pgfphysicalwidth}{.50\pgfphysicalheight}%
+	}%
+	\pgfpageslogicalpageoptions{3}
+	{%
+		scale=.7,
+		center=\pgfpoint{.3\pgfphysicalwidth}{.18\pgfphysicalheight}%
+	}%
+
 	\pgfpageslogicalpageoptions{4}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.5\pgfphysicalheight,%
-      center=\pgfpoint{.8\pgfphysicalwidth}{.88\pgfphysicalheight},%
-      copy from=4
-    }%
-    \pgfpageslogicalpageoptions{5}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.5\pgfphysicalheight,%
-      center=\pgfpoint{.8\pgfphysicalwidth}{.55\pgfphysicalheight},%
-      copy from=5
-    }%
-    \pgfpageslogicalpageoptions{6}
-    {%
-      border shrink=\pgfpageoptionborder,%
-      resized width=.5\pgfphysicalwidth,%
-      resized height=.5\pgfphysicalheight,%
-      center=\pgfpoint{.8\pgfphysicalwidth}{.23\pgfphysicalheight},%
-      copy from=6
-    }%
-    \AtBeginDocument{
-      \newbox\notesbox
-      \setbox\notesbox=\vbox{
-        \hsize=\paperwidth
-        \vskip-1in\hskip-1in\vbox{
-          \vskip1cm
-          Notes\vskip3mm
-     \begin{tikzpicture}
-       \draw[grid internal] (0,0) grid (140mm,110mm);
-     \end{tikzpicture}
-        }
-      }
-      \pgfpagesshipoutlogicalpage{4}\copy\notesbox
-      \pgfpagesshipoutlogicalpage{5}\copy\notesbox
-      \pgfpagesshipoutlogicalpage{6}\copy\notesbox
-    }
- }
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.5\pgfphysicalheight,%
+		center=\pgfpoint{.8\pgfphysicalwidth}{.88\pgfphysicalheight},%
+		copy from=4
+	}%
+	\pgfpageslogicalpageoptions{5}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.5\pgfphysicalheight,%
+		center=\pgfpoint{.8\pgfphysicalwidth}{.55\pgfphysicalheight},%
+		copy from=5
+	}%
+	\pgfpageslogicalpageoptions{6}
+	{%
+		border shrink=\pgfpageoptionborder,%
+		resized width=.5\pgfphysicalwidth,%
+		resized height=.5\pgfphysicalheight,%
+		center=\pgfpoint{.8\pgfphysicalwidth}{.23\pgfphysicalheight},%
+		copy from=6
+	}%
+	\AtBeginDocument{
+		\newbox\notesbox
+		\setbox\notesbox=\vbox{
+			\hsize=\paperwidth
+			\vskip-1in\hskip-1in\vbox{
+				\vskip1cm
+				Notes\vskip3mm
+				\begin{tikzpicture}
+					\draw[grid internal] (0,0) grid (140mm,110mm);
+				\end{tikzpicture}
+			}
+		}
+		\pgfpagesshipoutlogicalpage{4}\copy\notesbox
+		\pgfpagesshipoutlogicalpage{5}\copy\notesbox
+		\pgfpagesshipoutlogicalpage{6}\copy\notesbox
+	}
+}

@@ -50,7 +50,7 @@
 \ProvideDictTranslation{bfhadvice}{Advice} % Title for the Advice Section
 \ProvideDictTranslation{bfhcontinued}{continued} % Subtitle the backside of the exercise sheets
 \ProvideDictTranslation{name}{name}
-\ProvideDictTranslation{Name}{Name} 
+\ProvideDictTranslation{Name}{Name}
 %%
 %% ==== Translations for ....
 %\ProvideDictTranslation{key}{value}

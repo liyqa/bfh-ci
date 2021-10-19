@@ -3,7 +3,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
 \ProvidesExplClass{bfhpub}
-	{\filedate}{\fileversion}{Publications using Corporate Design of BFH (BFH-CI)}
+{\filedate}{\fileversion}{Publications using Corporate Design of BFH (BFH-CI)}
 
 \RequirePackage{l3keys2e}
 
@@ -28,8 +28,8 @@
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
 	department .initial:n = default,
 	department / unknown .code:n = {
-		\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}
-	},
+			\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}
+		},
 	type / factsheet .meta:n = {class=scrartcl},
 	beamerarticle .code:n = \PassOptionsToPackage{type=beamerarticle}{bfhlayout},
 	unknown .code:n = {\prop_gput:NVn \g_ptxcd_unknown_clsopts_prop \l_keys_key_tl {#1}},
@@ -39,12 +39,11 @@
 
 \prop_map_inline:Nn \g_ptxcd_clsopts_prop {
 	\tl_if_empty:nTF {#2}
-		{\PassOptionsToClass  {#1} {\g_ptxcd_pub_class_tl}}
-		{\clist_map_inline:nn {#2} {\PassOptionsToClass  {#1=##1} {\g_ptxcd_pub_class_tl}}}
+	{\PassOptionsToClass  {#1} {\g_ptxcd_pub_class_tl}}
+	{\clist_map_inline:nn {#2} {\PassOptionsToClass  {#1=##1} {\g_ptxcd_pub_class_tl}}}
 }
 
 \LoadClass{\g_ptxcd_pub_class_tl}
-
 
 \prop_map_inline:Nn \g_ptxcd_unknown_clsopts_prop {
 	\cs_if_exist:cT {KV@KOMA.\g_ptxcd_pub_class_tl.cls@#1} {

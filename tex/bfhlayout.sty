@@ -20,9 +20,9 @@
 			\bool_gset_false:N \g_ptxcd_geometry_bool
 		},
 	margins / official .code:n ={
-		\bool_gset_true:N \g_ptxcd_margins_bool
-		\bool_gset_true:N \g_ptxcd_geometry_bool
-	},
+			\bool_gset_true:N \g_ptxcd_margins_bool
+			\bool_gset_true:N \g_ptxcd_geometry_bool
+		},
 	margins / default .meta:n =  {margins=typearea},
 	margins .initial:n = default,
 	invert-title .bool_gset:N = \g__ptxcd_title_inverted_bool,
@@ -56,81 +56,79 @@
 	landscape .initial:n = false,
 }
 
-
 \ProcessKeysOptions{ptxcd/layout}
-
 
 %%
 \bool_if:NT \g_ptxcd_geometry_bool {
-		\bool_if:NT \g_ptxcd_margins_bool {
-			\dim_new:N \g_ptxcd_innerMargin_dim
-			\dim_new:N \g_ptxcd_outerMargin_dim
-			\dim_new:N \g_ptxcd_bottomMargin_dim
-			\dim_new:N \g_ptxcd_topMargin_dim
-			\dim_new:N \g_ptxcd_topLogoMargin_dim
-			\dim_new:N \g_ptxcd_columnSep_dim
-			\dim_gset:Nn \g_ptxcd_columnSep_dim {4mm}
-				%a4
-			\int_compare:nTF {\g_ptxcd_paper_int=5}
+	\bool_if:NT \g_ptxcd_margins_bool {
+		\dim_new:N \g_ptxcd_innerMargin_dim
+		\dim_new:N \g_ptxcd_outerMargin_dim
+		\dim_new:N \g_ptxcd_bottomMargin_dim
+		\dim_new:N \g_ptxcd_topMargin_dim
+		\dim_new:N \g_ptxcd_topLogoMargin_dim
+		\dim_new:N \g_ptxcd_columnSep_dim
+		\dim_gset:Nn \g_ptxcd_columnSep_dim {4mm}
+		%a4
+		\int_compare:nTF {\g_ptxcd_paper_int=5}
+		{
+			\bool_if:NTF \g_ptxcd_landscape_bool {
+				\dim_gset:Nn \g_ptxcd_topMargin_dim {12mm}
+				\dim_gset:Nn \g_ptxcd_bottomMargin_dim {14mm}
+				\dim_gset:Nn \g_ptxcd_innerMargin_dim {14mm}
+				\dim_gset:Nn \g_ptxcd_outerMargin_dim {11mm}
+				\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {44mm}
+			}{
+				\dim_gset:Nn \g_ptxcd_topMargin_dim {12mm}
+				\dim_gset:Nn \g_ptxcd_bottomMargin_dim {13mm}
+				\dim_gset:Nn \g_ptxcd_innerMargin_dim {16mm}
+				\dim_gset:Nn \g_ptxcd_outerMargin_dim {12mm}
+				\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {48mm}
+			}
+		}{
+			%a0, a1, a2,a3
+			\int_compare:nT {1<=\g_ptxcd_paper_int<=4}
+			{
+				\int_case:nn {\g_ptxcd_paper_int}
+				{
+					{1} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {39mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {12mm}}
+						{2} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {28mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {9mm}}
+						{3} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {20mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {6mm}}
+						{4} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {14mm}}
+				}
+				\dim_gset_eq:NN \g_ptxcd_bottomMargin_dim \g_ptxcd_outerMargin_dim
+				\dim_gset_eq:NN \g_ptxcd_innerMargin_dim \g_ptxcd_outerMargin_dim
+				\dim_gset_eq:NN \g_ptxcd_topMargin_dim \g_ptxcd_outerMargin_dim
+			}
+			%a5
+			\int_compare:nT {\g_ptxcd_paper_int<=6}
 			{
 				\bool_if:NTF \g_ptxcd_landscape_bool {
-					\dim_gset:Nn \g_ptxcd_topMargin_dim {12mm}
-					\dim_gset:Nn \g_ptxcd_bottomMargin_dim {14mm}
-					\dim_gset:Nn \g_ptxcd_innerMargin_dim {14mm}
-					\dim_gset:Nn \g_ptxcd_outerMargin_dim {11mm}
-					\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {44mm}
-				}{
-					\dim_gset:Nn \g_ptxcd_topMargin_dim {12mm}
+					\dim_gset:Nn \g_ptxcd_topMargin_dim {7mm}
 					\dim_gset:Nn \g_ptxcd_bottomMargin_dim {13mm}
-					\dim_gset:Nn \g_ptxcd_innerMargin_dim {16mm}
-					\dim_gset:Nn \g_ptxcd_outerMargin_dim {12mm}
-					\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {48mm}
-				}
-			}{
-				%a0, a1, a2,a3
-				\int_compare:nT {1<=\g_ptxcd_paper_int<=4}
-				{
-					\int_case:nn {\g_ptxcd_paper_int}
-					{
-							{1} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {39mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {12mm}}
-							{2} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {28mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {9mm}}
-							{3} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {20mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {6mm}}
-							{4} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {14mm}}
-					}
-					\dim_gset_eq:NN \g_ptxcd_bottomMargin_dim \g_ptxcd_outerMargin_dim
-					\dim_gset_eq:NN \g_ptxcd_innerMargin_dim \g_ptxcd_outerMargin_dim
-					\dim_gset_eq:NN \g_ptxcd_topMargin_dim \g_ptxcd_outerMargin_dim
-				}
-				%a5
-				\int_compare:nT {\g_ptxcd_paper_int<=6}
-				{
-					\bool_if:NTF \g_ptxcd_landscape_bool {
-						\dim_gset:Nn \g_ptxcd_topMargin_dim {7mm}
-						\dim_gset:Nn \g_ptxcd_bottomMargin_dim {13mm}
-						\dim_gset:Nn \g_ptxcd_innerMargin_dim {15mm}
-						\dim_gset:Nn \g_ptxcd_outerMargin_dim {10mm}
-						\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {35mm}
-					}{
-						\dim_gset:Nn \g_ptxcd_topMargin_dim {7mm}
-						\dim_gset:Nn \g_ptxcd_bottomMargin_dim {11mm}
-						\dim_gset:Nn \g_ptxcd_innerMargin_dim {14mm}
-						\dim_gset:Nn \g_ptxcd_outerMargin_dim {9.75mm}
-						\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {39mm}
-					}
+					\dim_gset:Nn \g_ptxcd_innerMargin_dim {15mm}
+					\dim_gset:Nn \g_ptxcd_outerMargin_dim {10mm}
+					\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {35mm}
+				}{
+					\dim_gset:Nn \g_ptxcd_topMargin_dim {7mm}
+					\dim_gset:Nn \g_ptxcd_bottomMargin_dim {11mm}
+					\dim_gset:Nn \g_ptxcd_innerMargin_dim {14mm}
+					\dim_gset:Nn \g_ptxcd_outerMargin_dim {9.75mm}
+					\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {39mm}
 				}
 			}
 		}
+	}
 	\KOMAoptions{footlines=1}
 	\RequirePackage{geometry}
 	\geometry{
 		includefoot,
-%		footskip=\dim_eval:n {\footskip+\baselineskip},
+		%		footskip=\dim_eval:n {\footskip+\baselineskip},
 		top=\g_ptxcd_topMargin_dim,
 		inner=\g_ptxcd_innerMargin_dim,
 		outer=\dim_eval:n {\g_ptxcd_outerMargin_dim},
 		bottom=\dimexpr\g_ptxcd_bottomMargin_dim-\dp\strutbox,
 		columnsep= \g_ptxcd_columnSep_dim,
-%		footinclude,
+		%		footinclude,
 	}
 }
 \ExplSyntaxOff
@@ -214,15 +212,15 @@
 }
 
 \file_if_exist:nTF {bfhlogo.sty}
-	{\RequirePackage{bfhlogo}}
-	{
-		\tl_if_empty:NT \g_ptxcd_logofile_tl {
-			\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
-				{I~could~not~find~the~bfhlogo~package.}
-				{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
-			\msg_warning:nn {bfh-ci} {missing-bfhlogo}
-		}
+{\RequirePackage{bfhlogo}}
+{
+	\tl_if_empty:NT \g_ptxcd_logofile_tl {
+		\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
+		{I~could~not~find~the~bfhlogo~package.}
+		{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
+		\msg_warning:nn {bfh-ci} {missing-bfhlogo}
 	}
+}
 
 \dim_if_exist:NF \g__ptxcd_logo_height_dim {
 	\dim_new:N \g__ptxcd_logo_height_dim
@@ -230,11 +228,11 @@
 }
 
 \box_if_exist:NF \g__ptxcd_logo_box {
-		\box_new:N \g__ptxcd_logo_box
+	\box_new:N \g__ptxcd_logo_box
 }
 
 \tl_if_empty:NF \g_ptxcd_logofile_tl {
-		\hbox_gset:Nn \g__ptxcd_logo_box {\includegraphics[height=\g__ptxcd_logo_height_dim]{\g_ptxcd_logofile_tl}}
+	\hbox_gset:Nn \g__ptxcd_logo_box {\includegraphics[height=\g__ptxcd_logo_height_dim]{\g_ptxcd_logofile_tl}}
 }
 
 %% -----------------------
@@ -288,7 +286,6 @@
 	\seq_gset_split:Nnn \g_ptxcd_author_seq {\and} {#1}
 }
 
-
 \renewcommand*{\@author}{%
 	\begingroup
 	\hyphenpenalty=100000
@@ -304,7 +301,6 @@
 	\colorlet{BFH-titlebg}{BFH-Orange}
 	\colorlet{BFH-titlefg}{BFH-Gray}
 }
-
 
 %Titelseite
 \tl_new:N  \g_ptxcd_titleimage_code_tl
@@ -377,7 +373,6 @@
 	contents={\putLL{\color{BFH-titlefg}\rule{\layerwidth}{\layerheight}}}
 ]{title.BFH.titleheadrule}
 
-
 \bool_if:NTF \g_ptxcd_geometry_bool {
 	\def\coverpagetopmargin{\g_ptxcd_topMargin_dim}
 	\def\coverpagebottommargin{\g_ptxcd_bottomMargin_dim}
@@ -422,20 +417,19 @@
 ]{title.BFH.logo}
 
 \DeclareNewLayer[
-mode=picture,
-foreground,
-align=tr,
-hoffset=\oddsidemargin+1in+\textwidth,
-voffset=\coverpagetopmargin,
-width=\textwidth - \box_wd:N \g__ptxcd_logo_box,
-height=\box_ht:N \g__ptxcd_logo_box,
-%width=\paperwidth,height=\g_ptxcd_rule_height_dim,
-contents={
-	\makebox[\layerwidth][r]{	\let\width\layerwidth
-		\let\height\layerheight\g_ptxcd_partnlerlogo_tl}
-}
+	mode=picture,
+	foreground,
+	align=tr,
+	hoffset=\oddsidemargin+1in+\textwidth,
+	voffset=\coverpagetopmargin,
+	width=\textwidth - \box_wd:N \g__ptxcd_logo_box,
+	height=\box_ht:N \g__ptxcd_logo_box,
+	%width=\paperwidth,height=\g_ptxcd_rule_height_dim,
+	contents={
+			\makebox[\layerwidth][r]{	\let\width\layerwidth
+				\let\height\layerheight\g_ptxcd_partnlerlogo_tl}
+		}
 ]{title.BFH.partnerlogo}
-
 
 \DeclareNewPageStyleByLayers{title.BFH}{title.BFH.rule,title.BFH.image,title.BFH.footer}
 
@@ -483,9 +477,9 @@ contents={
 			\thispagestyle{title.BFH}
 			\vbox_to_ht:nn {\g__ptxcd_titleimage_ht_dim-\coverpagetopmargin}{
 				\makebox[\linewidth]{\leavevmode\box_use:N \g__ptxcd_logo_box\hfill\raisebox{\dim_eval:n {-\height+\box_ht:N \g__ptxcd_logo_box}}[0pt][0pt]{
-					\let\height\g__ptxcd_logo_height_dim
-					\g_ptxcd_partnlerlogo_tl
-				}}
+						\let\height\g__ptxcd_logo_height_dim
+						\g_ptxcd_partnlerlogo_tl
+					}}
 				\par
 				\vfill
 				%Check if title should be placed above or below the rule
@@ -614,22 +608,22 @@ contents={
 	\ifx\@subtitle\@empty\else{\medskip\usekomafont{subtitle}\@subtitle\par}\fi
 	\bigskip
 	\exp_args:NV \tl_if_eq:nnTF \g_ptxcd_pubType_tl {thesis} {
-		 \begin{tabular}{@{}p{0.25\linewidth}@{\quad}p{\dimexpr.75\linewidth-1em}}%
+		\begin{tabular}{@{}p{0.25\linewidth}@{\quad}p{\dimexpr.75\linewidth-1em}}%
 			\ifx\@degreeprogramme\@empty\else
-				\GetTranslation{Degreeprogramme} &\@degreeprogramme\\
+			\GetTranslation{Degreeprogramme} & \@degreeprogramme \\
 			\fi
-			\GetTranslation{Author}  & \@author \\
+			\GetTranslation{Author}          & \@author          \\
 			\ifx\@advisor\@empty\else
-			\GetTranslation{Advisor}  & \@advisor \\
+			\GetTranslation{Advisor}         & \@advisor         \\
 			\fi
 			\ifx\@coadvisor\@empty\else
-				\GetTranslation{Co-advisor} &\@coadvisor\\
+			\GetTranslation{Co-advisor}      & \@coadvisor       \\
 			\fi
 			\ifx\@projectpartner\@empty\else
-				\GetTranslation{Project~partner} &\@projectpartner\\
+			\GetTranslation{Project~partner} & \@projectpartner  \\
 			\fi
 			\ifx\@expert\@empty\else
-				\GetTranslation{Expert} & \@expert\\
+			\GetTranslation{Expert}          & \@expert          \\
 			\fi
 		\end{tabular}\par\medskip
 	}{
@@ -645,7 +639,6 @@ contents={
 }
 
 \ExplSyntaxOff
-
 
 \providecommand*{\frontmatter}{%
 	\if@twoside\cleardoublepage\else\clearpage\fi
@@ -682,7 +675,7 @@ contents={
 	\begin{tabular}[#1]{#2}%
 		\rowcolor{BFH-tablehead}%
 		}{\end{tabular}}
-	
+
 %type dependent config
 \ExplSyntaxOn
 \file_if_exist_input:n {bfh-\g_ptxcd_pubType_tl.cfg}
@@ -720,19 +713,18 @@ contents={
 
 \providecommand{\titlefooterleft}[1]{\def\@titlefooterleft{#1}}
 \titlefooterleft{
-\begin{tabular}[b]{@{}l@{}}
-\ifx\@department\@empty\else
-\bfhitemlabel\@department\\\par
-\fi
-\ifx\@institute\@empty\else
-\bfhitemlabel\@institute
-\fi
-\end{tabular}
+	\begin{tabular}[b]{@{}l@{}}
+		\ifx\@department\@empty\else
+		\bfhitemlabel\@department \\\par
+		\fi
+		\ifx\@institute\@empty\else
+		\bfhitemlabel\@institute
+		\fi
+	\end{tabular}
 }
 
 \providecommand{\titlefooterright}[1]{\def\@titlefooterright{#1}}
 \titlefooterright{}
-
 
 \endinput
 %end of package bfhlayout.sty
