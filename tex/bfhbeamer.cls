@@ -14,8 +14,8 @@
 	logofile .code:n = \PassOptionsToPackage{logofile=#1}{beamerinnerthemeBFH},
 	enforce-title-logo .code:n = \PassOptionsToPackage{enforce-title-logo=#1}{beamerinnerthemeBFH},
 	beamerarticle .bool_gset:N = \g__ptxcd_beamerarticle_bool,
-	printnotes .bool_gset:N = \g__ptxcd_printnotes_bool,
-	printnotes .initial:n = false,
+	printNotes .bool_gset:N = \g__ptxcd_printNotes_bool,
+	printNotes .initial:n = false,
 }
 \ExplSyntaxOff
 
@@ -58,7 +58,7 @@
 \usetheme{BFH}
 
 \ExplSyntaxOn
-\bool_if:NT \g__ptxcd_printnotes_bool {
+\bool_if:NT \g__ptxcd_printNotes_bool {
 	\bool_new:N \l__ptxcd_printslides_border_bool
 	\int_new:N \g__ptxcd_last_shipout_int
 	\int_new:N \g__ptxcd_current_note_page_int
@@ -177,7 +177,7 @@
 				\vfil%
 				\vskip-4pt% foot separator
 				\vskip-\footheight}\hskip-\Gm@lmargin\hskip1cm}%
-		\bool_if:NTF \g__ptxcd_printnotes_bool {
+		\bool_if:NTF \g__ptxcd_printNotes_bool {
 			\int_compare:nF {\the\pgf@currentshipout = \g__ptxcd_last_shipout_int}{
 				\int_gset:Nn \g__ptxcd_last_shipout_int {\the\pgf@currentshipout}
 			\int_compare:nTF {\g__ptxcd_current_note_page_int=3} {
