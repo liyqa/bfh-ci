@@ -49,7 +49,7 @@
 	logofile .initial:n =,
 	type .choices:nn = {publication,thesis,beamerarticle} {\tl_gset_eq:NN \g_ptxcd_pubType_tl \l_keys_choice_tl},
 	type / intern .code:n = {\keys_set:nn {ptxcd/pub}  {titlepage=false}},
-	type / factsheet .code:n = {}
+	type / factsheet .code:n = \tl_gset:Nn  \g_ptxcd_pubType_tl {factsheet}\keys_set:nn {ptxcd/layout}  {margins=official,titleimage-ratio=56}\KOMAoptions{titlepage=true},
 	type .initial:n = publication,
 	beamerarticle .meta:n = {type=beamerarticle},
 	landscape .bool_gset:N = \g_ptxcd_landscape_bool,
@@ -59,11 +59,17 @@
 
 \ProcessKeysOptions{ptxcd/layout}
 
-\dim_new:N \g_ptxcd_columnSep_dim
-\dim_gset:Nn \g_ptxcd_columnSep_dim {4mm}
+
 %%
 \bool_if:NT \g_ptxcd_geometry_bool {
 		\bool_if:NT \g_ptxcd_margins_bool {
+			\dim_new:N \g_ptxcd_innerMargin_dim
+			\dim_new:N \g_ptxcd_outerMargin_dim
+			\dim_new:N \g_ptxcd_bottomMargin_dim
+			\dim_new:N \g_ptxcd_topMargin_dim
+			\dim_new:N \g_ptxcd_topLogoMargin_dim
+			\dim_new:N \g_ptxcd_columnSep_dim
+			\dim_gset:Nn \g_ptxcd_columnSep_dim {4mm}
 				%a4
 			\int_compare:nTF {\g_ptxcd_paper_int=5}
 			{
@@ -72,11 +78,13 @@
 					\dim_gset:Nn \g_ptxcd_bottomMargin_dim {14mm}
 					\dim_gset:Nn \g_ptxcd_innerMargin_dim {14mm}
 					\dim_gset:Nn \g_ptxcd_outerMargin_dim {11mm}
+					\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {44mm}
 				}{
 					\dim_gset:Nn \g_ptxcd_topMargin_dim {12mm}
 					\dim_gset:Nn \g_ptxcd_bottomMargin_dim {13mm}
 					\dim_gset:Nn \g_ptxcd_innerMargin_dim {16mm}
 					\dim_gset:Nn \g_ptxcd_outerMargin_dim {12mm}
+					\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {48mm}
 				}
 			}{
 				%a0, a1, a2,a3
@@ -101,22 +109,28 @@
 						\dim_gset:Nn \g_ptxcd_bottomMargin_dim {13mm}
 						\dim_gset:Nn \g_ptxcd_innerMargin_dim {15mm}
 						\dim_gset:Nn \g_ptxcd_outerMargin_dim {10mm}
+						\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {35mm}
 					}{
 						\dim_gset:Nn \g_ptxcd_topMargin_dim {7mm}
 						\dim_gset:Nn \g_ptxcd_bottomMargin_dim {11mm}
 						\dim_gset:Nn \g_ptxcd_innerMargin_dim {14mm}
 						\dim_gset:Nn \g_ptxcd_outerMargin_dim {9.75mm}
+						\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {39mm}
 					}
 				}
 			}
 		}
+	\KOMAoptions{footlines=1}
 	\RequirePackage{geometry}
 	\geometry{
+		includefoot,
+%		footskip=\dim_eval:n {\footskip+\baselineskip},
 		top=\g_ptxcd_topMargin_dim,
 		inner=\g_ptxcd_innerMargin_dim,
 		outer=\dim_eval:n {\g_ptxcd_outerMargin_dim},
-		bottom=\g_ptxcd_bottomMargin_dim,
+		bottom=\dimexpr\g_ptxcd_bottomMargin_dim-\dp\strutbox,
 		columnsep= \g_ptxcd_columnSep_dim,
+%		footinclude,
 	}
 }
 \ExplSyntaxOff
@@ -237,7 +251,9 @@
 %%
 \@ifundefined {scr@fnt@labelitemi}{\newkomafont{labelitemi}{}}{}
 \setkomafont{labelitemi}{\color{BFH-Orange}}
-\renewcommand*{\labelitemi}{{\usekomafont{labelitemi}\raise1.25pt\hbox{$\blacktriangleright$}}}
+\cs_new:Nn \__ptxcd_itemlabel: {{\ifvmode\leavevmode\fi\usekomafont{labelitemi}\raise1.25pt\hbox{$\blacktriangleright$}}}
+\newcommand*{\bfhitemlabel}{\__ptxcd_itemlabel:\quad}
+\renewcommand*{\labelitemi}{\__ptxcd_itemlabel:}
 %%
 %%
 %% ===================== Set fonts for caption, chapter etc. ==================
@@ -361,21 +377,26 @@
 	contents={\putLL{\color{BFH-titlefg}\rule{\layerwidth}{\layerheight}}}
 ]{title.BFH.titleheadrule}
 
-\def\coverpagetopmargin{.5\g__ptxcd_logo_height_dim}
-\def\coverpagebottommargin{.5\g__ptxcd_logo_height_dim}
-\def\coverpageleftmargin{.75\g__ptxcd_logo_height_dim}
-\DeclareNewLayer[background,mode=picture,foot,align=bl,
-	voffset=\paperheight-\coverpagebottommargin,
+
+\bool_if:NTF \g_ptxcd_geometry_bool {
+	\def\coverpagetopmargin{\g_ptxcd_topMargin_dim}
+	\def\coverpagebottommargin{\g_ptxcd_bottomMargin_dim}
+	\def\coverpageleftmargin{\g_ptxcd_innerMargin_dim}
+	\def\coverpagerightmargin{\g_ptxcd_outerMargin_dim}
+}{
+	\def\coverpagetopmargin{.5\g__ptxcd_logo_height_dim}
+	\def\coverpagebottommargin{.5\g__ptxcd_logo_height_dim}
+	\def\coverpageleftmargin{.75\g__ptxcd_logo_height_dim}
+	\def\coverpagerightmargin{.75\g__ptxcd_logo_height_dim}
+}
+\DeclareNewLayer[background,foot,align=bl,
+	voffset=\paperheight-\coverpagebottommargin+.35\baselineskip,
 	width=\dimexpr\paperwidth-\coverpageleftmargin-\coverpagerightmargin\relax,
 	contents={
-			\parbox{\layerwidth}{
-				\usekomafont{titlefooter}
-				\ifx\@department\@empty\else
-					\leavevmode\labelitemi\quad\@department\par
-				\fi
-				\ifx\@institute\@empty\else
-					\leavevmode\labelitemi\quad\@institute
-				\fi
+			\usekomafont{titlefooter}
+			\makebox[\linewidth]{
+				\@titlefooterleft\hfill
+				\@titlefooterright
 			}
 		}
 ]{title.BFH.footer}
@@ -696,6 +717,21 @@ contents={
 
 \providecommand*{\version}[1]{\def\@version{#1}}
 \version{}
+
+\providecommand{\titlefooterleft}[1]{\def\@titlefooterleft{#1}}
+\titlefooterleft{
+\begin{tabular}[b]{@{}l@{}}
+\ifx\@department\@empty\else
+\bfhitemlabel\@department\\\par
+\fi
+\ifx\@institute\@empty\else
+\bfhitemlabel\@institute
+\fi
+\end{tabular}
+}
+
+\providecommand{\titlefooterright}[1]{\def\@titlefooterright{#1}}
+\titlefooterright{}
 
 
 \endinput
