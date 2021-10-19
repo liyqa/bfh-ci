@@ -55,10 +55,15 @@
 \RequirePackage{bfhlayout}
 
 \def\advisor#1{\def\@advisor{#1}}
+\advisor{}
 \def\coadvisor#1{\def\@coadvisor{#1}}
+\coadvisor{}
 \def\projectpartner#1{\def\@projectpartner{#1}}
+\projectpartner{}
 \def\expert#1{\def\@expert{#1}}
+\expert{}
 \def\degreeprogram#1{\def\@degreeprogram{#1}}
+\degreeprogram{}
 
 \ExplSyntaxOff
 
