@@ -58,7 +58,7 @@
 \def\coadvisor#1{\def\@coadvisor{#1}}
 \def\projectpartner#1{\def\@projectpartner{#1}}
 \def\expert#1{\def\@expert{#1}}
-\def\degreeprogramme#1{\def\@degreeprogramme{#1}}
+\def\degreeprogram#1{\def\@degreeprogram{#1}}
 
 \ExplSyntaxOff
 
