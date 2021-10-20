@@ -118,18 +118,11 @@
 %---------------------------------------------------------------------------
 \usepackage{variables}  % Your settings -> modify/add variables in this file
 
-%\AddToLayerPageStyleOptions{@everystyle@}
-%  {oninit=%
-%    \KOMAoptions{headsepline,plainheadsepline,footsepline,plainfootsepline}%
-%    \setkomafont{headsepline}{\color{BFH-DarkBlue}}%
-%    \setkomafont{footsepline}{\color{BFH-DarkBlue}}%
-%    \ihead*{ihead}\chead*{chead}\ohead*{ohead}%
-%    \ifoot*{ifoot}\cfoot*{cfoot}\ofoot*{ofoot}%
-%  }
+%% Customize Footer and Headers in Document
 \KOMAoptions{headsepline,plainheadsepline,footsepline,plainfootsepline}%
-\setkomafont{headsepline}{\color{BFH-DarkBlue}}%
+\setkomafont{headsepline}{\color{BFH-DarkBlue}}% BFH-DarkBlue required bfhcolors
 \setkomafont{footsepline}{\color{BFH-DarkBlue}}%
-\lehead*{lehead}
+\lehead*{lehead} % the * character does replace the header on the first chapter page as well
 \cehead*{cehead}
 \rehead*{rehead}
 \lohead*{lohead}
