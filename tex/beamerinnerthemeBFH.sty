@@ -325,17 +325,22 @@
 	}
 }
 
-\defbeamertemplate*{section~page}{BFH}
-{
-	\vskip-\beamer@frametopskip
+\cs_new:Nn \__ptxcd_content_separator:n {
+	\vskip-\beamer@frametopskip\relax
 	\nointerlineskip
-	\vbox_to_ht:nn {\paperheight} {
-		\begin{beamercolorbox}[ht=.65\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
-			\vbox_to_ht:nn {.65\paperheight} {
-				\skip_vertical:n {.333\g__ptxcd_logo_height_dim plus 1 fill}
+	\vbox_to_ht:nn {\paperheight}{
+		\bool_if:NT \l__ptxcd_content_separator_ruled_bool {
+			\vspace*{.1\paperheight}
+			\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
+			\end{beamercolorbox}
+			\nointerlineskip
+		}
+		\begin{beamercolorbox}[ht=\bool_if:NTF \l__ptxcd_content_separator_ruled_bool {.5} {.65}\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
+			\vbox_to_ht:nn {\bool_if:NTF \l__ptxcd_content_separator_ruled_bool {.5} {.65}\paperheight} {
+				\skip_vertical:n {.333\g__ptxcd_logo_height_dim \bool_if:NT \l__ptxcd_content_separator_ruled_bool {plus 1 fill} }
 				\leavevmode
-				\usebeamerfont{section~title}
-				\insertsection
+				\usebeamerfont{#1~title}
+				\use:c {insert#1}
 				\vfill
 				\null
 			}
@@ -343,40 +348,35 @@
 		\nointerlineskip
 		\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 		\end{beamercolorbox}
+		\bool_if:NT \l__ptxcd_content_separator_ruled_bool {\vfill}
 		\ifbeamer@plainframe
-			\vspace*{\fill}
-			\usebeamertemplate{footline}\par
+		\vspace*{\fill}
+		\usebeamertemplate{footline}\par
 		\fi
 	}
 }
 
+
+\defbeamertemplate*{section~page}{BFH}{
+	\bool_set_false:N \l__ptxcd_content_separator_ruled_bool
+	\__ptxcd_content_separator:n {section}
+}
+
 \defbeamertemplate{section~page}{BFH-ruled}
 {
-	\vskip-\beamer@frametopskip\relax
-	\vbox_to_ht:nn {\paperheight}{
-		\vspace*{.1\paperheight}
-		\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
-		\end{beamercolorbox}
-		\nointerlineskip
-		\begin{beamercolorbox}[ht=.5\paperheight,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,vmode]{title~page}
-			\vbox_to_ht:nn {.5\paperheight} {
-				\skip_vertical:n {.333\g__ptxcd_logo_height_dim}
-				\leavevmode
-				\usebeamerfont{section~title}
-				\insertsection
-				\vfill
-				\null
-			}
-		\end{beamercolorbox}
-		\nointerlineskip
-		\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
-		\end{beamercolorbox}
-		\vfill
-		\ifbeamer@plainframe
-			\vspace*{\fill}
-			\usebeamertemplate{footline}\par
-		\fi
-	}
+	\bool_set_true:N \l__ptxcd_content_separator_ruled_bool
+	\__ptxcd_content_separator:n {section}
+}
+
+\defbeamertemplate*{lecture~page}{BFH}{
+	\bool_set_false:N \l__ptxcd_content_separator_ruled_bool
+	\__ptxcd_content_separator:n {lecture}
+}
+
+\defbeamertemplate{lecture~page}{BFH-ruled}
+{
+	\bool_set_true:N \l__ptxcd_content_separator_ruled_bool
+	\__ptxcd_content_separator:n {lecture}
 }
 
 \cs_new:Nn \__ptxcd_block_begin:n {
@@ -420,6 +420,10 @@
 
 \def\sectionpage{
 	\ifbeamer@inframe\usebeamertemplate*{section~page}\else\frame[plain]{\usebeamertemplate*{section~page}}\fi
+}
+
+\def\lecturepage{
+	\ifbeamer@inframe\usebeamertemplate*{lecture~page}\else\frame[plain]{\usebeamertemplate*{lecture~page}}\fi
 }
 
 \mode<all>
