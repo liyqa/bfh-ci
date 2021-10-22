@@ -375,17 +375,48 @@ Whit multicols \LaTeX\ package$\cdots$ well you may know.
 
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=.9\textwidth]{bg-masthead}
+  \includegraphics[width=.8\textwidth]{bg-masthead}
   \caption{An example of including a PDF figure.}
   \label{fig:expl_master}
 \end{figure}
 
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=\textwidth]{expl_bode}
+  \includegraphics[width=.8\textwidth]{expl_bode}
   \caption{An example of including a PDF figure.}
   \label{fig:expl_bode}
 \end{figure}
+\clearpage
+
+\subsubsection{Use Subfigures}
+These subfigures requires the package \texttt{subcaption}.
+
+\begin{figure}[h!]
+     \centering
+     \begin{subfigure}[b]{0.3\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{placeholder}
+         \caption{$y=x$}
+         \label{fig:y equals x}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.3\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{placeholder}
+         \caption{$y=3sinx$}
+         \label{fig:three sin x}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.3\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{placeholder}
+         \caption{$y=5/x$}
+         \label{fig:five over x}
+     \end{subfigure}
+        \caption{Three simple graphs}
+        \label{fig:three graphs}
+\end{figure}
+
 
 \section{Example Text With Indices}
 In this example, several keywords\index{keywords} will be used 
