@@ -4,13 +4,12 @@
 
 \subsection{Tabular}
 
-\begin{center}
 \begin{tabular}[h]{l|l|l}
+  \centering
 	Measure & Data & Unit \\ \hline
 	1      & 2	  & 3  \\
 	4      & 5	  & 6
 \end{tabular}
-\end{center}
 
 % Example for a Table in BFH-Style with a simple Design
 \begin{table}[ht]
@@ -72,9 +71,9 @@
 \end{description}
 
 
-\begin{center}
 \begin{longtable}{|l|l|l|}
 \caption{A sample long table} \label{tab:long} \\
+
 
 \hline \multicolumn{1}{|c|}{\textbf{First column}} & \multicolumn{1}{c|}{\textbf{Second column}} & \multicolumn{1}{c|}{\textbf{Third column}} \\ \hline 
 \endfirsthead
@@ -89,6 +88,7 @@
 
 \hline \hline
 \endlastfoot
+\centering
 
 One & abcdef ghjijklmn & 123.456778 \\
 One & abcdef ghjijklmn & 123.456778 \\
@@ -166,7 +166,6 @@ One & abcdef ghjijklmn & 123.456778 \\
 One & abcdef ghjijklmn & 123.456778 \\
 One & abcdef ghjijklmn & 123.456778 \\
 \end{longtable}
-\end{center}
  
 
 \subsection{Math}

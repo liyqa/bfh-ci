@@ -2,15 +2,15 @@
 % define document class
 \PassOptionsToPackage{table}{xcolor}
 \documentclass[
-	BCOR=15mm,            % Binding correction
-	twoside,
-%        openright,
-        headings=openright,
-	bibliography=totoc,   % If enabled add bibliography to TOC
-	listof=totoc,         % If enabled add lists to TOC
-        class=scrreprt,
-	monolingual,
-	invert-title
+  BCOR=15mm,            % Binding correction
+  twoside,
+% openright,
+  headings=openright,
+  bibliography=totoc,   % If enabled add bibliography to TOC
+  listof=totoc,         % If enabled add lists to TOC
+  class=scrreprt,
+  monolingual,
+  invert-title
 ]{bfhthesis}             
 %---------------------------------------------------------------------------
 % Documents paths
@@ -118,6 +118,23 @@
 %---------------------------------------------------------------------------
 \usepackage{variables}  % Your settings -> modify/add variables in this file
 
+%% Customize Footer and Headers in Document
+\KOMAoptions{headsepline,plainheadsepline,footsepline,plainfootsepline}%
+\setkomafont{headsepline}{\color{BFH-DarkBlue}}% BFH-DarkBlue required bfhcolors
+\setkomafont{footsepline}{\color{BFH-DarkBlue}}%
+\lehead*{lehead} % the * character does replace the header on the first chapter page as well
+\cehead*{cehead}
+\rehead*{rehead}
+\lohead*{lohead}
+\cohead*{cohead}
+\rohead*{rohead}
+
+\lefoot*{lefoot}
+\cefoot*{cefoot}
+\refoot*{refoot}
+\lofoot*{lofoot}
+\cofoot*{cofoot}
+\rofoot*{rofoot}
 %---------------------------------------------------------------------------
 \begin{document}
 
