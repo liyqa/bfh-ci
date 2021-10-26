@@ -1,5 +1,7 @@
 \documentclass[
-	english,%language as global option
+  german,    %% language as global option
+%  english,
+%  french,
 ]{scrartcl}
 
 \usepackage{bfhletter}
@@ -11,10 +13,10 @@
 \usepackage[utf8]{inputenc}
 \fi
 
-\usepackage{babel}%language selection
-\usepackage[autostyle]{csquotes}%context sensitive quotation facilities
+\usepackage{babel} %language selection
+\usepackage[autostyle]{csquotes} %context sensitive quotation facilities
 
-\LoadLetterOption{DEMO-BFHFromaddress}%load personal address config
+\LoadLetterOption{DEMO-BFHFromaddress} %load personal address config
 
 \begin{document}
 
@@ -22,7 +24,7 @@
 		Vorname Nachname\\
 		Strasse Nr\\
 		PLZ Ort
-	}
+}
 
 \setkomavar{subject}{\LaTeX{} letters using BFH-CI}
 %\setkomavar{date}{\today}
@@ -33,9 +35,19 @@ Letter contents…
 
 \closing{<letter closing>}
 
+%%% ---- postscript
+%\ps P.S.: \dots
+
+%%% ---- enclosures
 \encl{Sources to generate this document:\\
 	\texttt{DEMO-BFHLetter.tex} (the letter itself),\\
-	\texttt{DEMO-BFHFromaddress.lco} (address data)}
+	\texttt{DEMO-BFHFromaddress.lco} (address data)
+}
+
+%%% ---- additional recipients
+%\cc{ A \\
+%     B
+%}
 
 \end{letter}
 
