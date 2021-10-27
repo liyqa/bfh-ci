@@ -1,0 +1,54 @@
+\documentclass[
+  german,    %% language as global option
+%  english,
+%  french,
+]{scrartcl}
+
+\usepackage{bfhletter}
+
+
+%only necessary if for pdflatex < 2018
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[utf8]{inputenc}
+\fi
+
+\usepackage{babel} %language selection
+\usepackage[autostyle]{csquotes} %context sensitive quotation facilities
+
+\LoadLetterOption{DEMO-BFHFromaddress} %load personal address config
+
+\begin{document}
+
+\begin{letter}{%
+		Vorname Nachname\\
+		Strasse Nr\\
+		PLZ Ort
+}
+
+\setkomavar{subject}{\LaTeX{} letters using BFH-CI}
+%\setkomavar{date}{\today}
+
+\opening{<Opening text>}
+
+Letter contents…
+
+\closing{<letter closing>}
+
+%%% ---- postscript
+%\ps P.S.: \dots
+
+%%% ---- enclosures
+\encl{Sources to generate this document:\\
+	\texttt{DEMO-BFHLetter.tex} (the letter itself),\\
+	\texttt{DEMO-BFHFromaddress.lco} (address data)
+}
+
+%%% ---- additional recipients
+%\cc{ A \\
+%     B
+%}
+
+\end{letter}
+
+\end{document}

@@ -28,8 +28,8 @@
 \ProvideDictTranslation{Project partner}{Projekt Partner}
 \ProvideDictTranslation{project partners}{Projekt Partner}
 \ProvideDictTranslation{Project partners}{Projekt Partner}
-\ProvideDictTranslation{degreeprogramme}{Studiengang}
-\ProvideDictTranslation{Degreeprogramme}{Studiengang}
+\ProvideDictTranslation{degreeprogram}{Studiengang}
+\ProvideDictTranslation{Degreeprogram}{Studiengang}
 \ProvideDictTranslation{Date}{Datum}
 \ProvideDictTranslation{date}{Datum}
 \ProvideDictTranslation{Bern University of Applied Sciences}{Berner Fachhochschule}
@@ -49,7 +49,7 @@
 \ProvideDictTranslation{bfhproblemshortcut}{P} % shortcut for the execise number
 \ProvideDictTranslation{bfhadvice}{Hinweise} % Title for the Advice Section
 \ProvideDictTranslation{bfhcontinued}{Fortsetzung} % Subtitle the backside of the exercise sheets
-\ProvideDictTranslation{Name}{Name} 
+\ProvideDictTranslation{Name}{Name}
 \ProvideDictTranslation{name}{Name}
 %%
 %% ==== Translations for ....

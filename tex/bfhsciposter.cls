@@ -14,7 +14,6 @@
 \dim_new:N \g_ptxcd_rule_height_dim
 \dim_new:N \g_ptxcd_rule_arc_dim
 
-
 \bool_new:N \g__ptxcd_ruled_footer_bool
 \bool_new:N \g__ptxcd_ruled_title_bool
 \bool_new:N \g__ptxcd_color_coated_bool
@@ -35,9 +34,9 @@
 	boxstyle .initial:n = default,
 	unknown .code:n = {\prop_gput:NVn \g_ptxcd_clsopts_prop \l_keys_key_tl {#1}},
 	paper .choices:nn = {a0,a1,a2,a3}{
-		\int_gset_eq:NN \g_ptxcd_paper_int  \l_keys_choice_int
-		\exp_args:Nx \PassOptionsToPackage{\l_keys_choice_tl paper}{geometry}
-	},
+			\int_gset_eq:NN \g_ptxcd_paper_int  \l_keys_choice_int
+			\exp_args:Nx \PassOptionsToPackage{\l_keys_choice_tl paper}{geometry}
+		},
 	paper .initial:n = a1,
 	fontsize .tl_gset:N = \g_ptxcd_fontsize_tl,
 	title .choice:,
@@ -57,13 +56,13 @@
 	logo-file .tl_gset:N = \g__ptxcd_logo_file_tl,
 	logo .choice:,
 	logo / head .code:n = {
-		\bool_gset_true:N \g__ptxcd_LogoInHead_bool
-		\keys_set:nn {ptxcd/poster} {logo-variant=C}
-	},
+			\bool_gset_true:N \g__ptxcd_LogoInHead_bool
+			\keys_set:nn {ptxcd/poster} {logo-variant=C}
+		},
 	logo / foot .code:n = {
-		\bool_gset_false:N \g__ptxcd_LogoInHead_bool
-		\keys_set:nn {ptxcd/poster} {logo-variant=B}
-	},
+			\bool_gset_false:N \g__ptxcd_LogoInHead_bool
+			\keys_set:nn {ptxcd/poster} {logo-variant=B}
+		},
 	logo / top .meta:n = {logo=head},
 	logo / bottom  .meta:n = {logo=foot},
 	logo .initial:n = foot,
@@ -108,13 +107,11 @@
 
 \prop_gput:NnV \g_ptxcd_clsopts_prop {fontsize} \g_ptxcd_fontsize_tl
 
-
 \prop_map_inline:Nn \g_ptxcd_clsopts_prop {
 	\tl_if_empty:nTF {#2}
 	{\exp_args:NnV\PassOptionsToClass{#1}\l_tmpa_tl}
 	{\clist_map_inline:nn {#2} {\PassOptionsToClass{#1=##1}{scrartcl}}}
 }
-
 
 \ExplSyntaxOff
 \PassOptionsToClass{parskip=half-}{scrartcl}
@@ -127,16 +124,16 @@
 
 \ExplSyntaxOn
 \file_if_exist:nTF {bfhlogo.sty}
-	{\RequirePackage{bfhlogo}}
-	{
-		\tl_if_empty:NT \g_ptxcd_logofile_tl {
-			\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
-				{I~could~not~find~the~bfhlogo~package.}
-				{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
-			\msg_warning:nn {bfh-ci} {missing-bfhlogo}
-		}
-		\RequirePackage{graphicx}
+{\RequirePackage{bfhlogo}}
+{
+	\tl_if_empty:NT \g_ptxcd_logofile_tl {
+		\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
+		{I~could~not~find~the~bfhlogo~package.}
+		{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
+		\msg_warning:nn {bfh-ci} {missing-bfhlogo}
 	}
+	\RequirePackage{graphicx}
+}
 
 \box_if_exist:NF \g__ptxcd_logo_box {
 	\box_new:N \g__ptxcd_logo_box
@@ -157,8 +154,6 @@
 \RequirePackage{xparse}% will be only necessary for old debian installations
 
 \ExplSyntaxOn
-
-
 
 %Font adjusments
 \renewcommand*{\familydefault}{\sfdefault}
@@ -210,10 +205,8 @@
 \pagestyle{empty}
 \renewcommand*{\title}[1]{\gdef \@title {#1}}
 
-
 \dim_new:N \g_ptxcd_footheight_dim
 \dim_gset:Nn \g_ptxcd_footheight_dim {2\g_ptxcd_margin_dim}%\dim_eval:n {}}% taken from PP template
-
 
 \box_new:N \g_ptxcd_footergraphics_box
 \newcommand*{\footergraphics}[1]{
@@ -254,7 +247,6 @@
 	}
 }
 
-
 %redefine \author to manage \and and \thanks
 
 \seq_new:N \g_ptxcd_author_seq
@@ -280,7 +272,6 @@
 \defcaptionname{french}{\authorandname}{et}
 \defcaptionname{english, USenglish, american, UKenglish, british}{\authorandname}{and}
 
-
 \renewcommand*{\@author}{
 	\seq_use:Nnnn \g_ptxcd_author_seq {~\authorandname{}~} {,~} {~\&~}
 }
@@ -291,42 +282,40 @@
 \newcommand{\institute}[1]{\def\@institute{#1}}
 \institute{}
 
-
 \newlength{\contentwidth}
 \setlength{\contentwidth}{\dimexpr\paperwidth-2\g_ptxcd_margin_dim\relax}
 \newlength{\contentheight}
 
-
 \tcbposterset{
 	coverage =
-	{
-		spread,
-		parbox=false,
-		bottom=\dim_eval:n {
-			\g_ptxcd_margin_dim
-			\bool_if:NT \g_ptxcd_poster_foot_bool {+\g_ptxcd_footheight_dim}
-			\bool_if:NTF \g__ptxcd_ruled_footer_bool {+\g_ptxcd_margin_dim}
-				 {+.5\g_ptxcd_margin_dim}
-		},
-		left=\g_ptxcd_margin_dim,
-		right=\g_ptxcd_margin_dim,
-		before= {\ptxcd_poster_setup_title_box:},
-		top= \dim_eval:n {
-			\box_ht:N \g_ptxcd_title_box 
-			+ \box_dp:N \g_ptxcd_title_box
-			+ 1.25 \g_ptxcd_margin_dim
-			+ \bool_if:NTF \g__ptxcd_ruled_title_bool {.5} {1.25} \g_ptxcd_margin_dim
-		},
-		overlay={%
-			\coordinate(topleft) at ([xshift=\g_ptxcd_margin_dim, yshift=-\g_ptxcd_margin_dim]current~page.north~ west);
-			\coordinate(topright) at ([xshift=-\g_ptxcd_margin_dim, yshift=-\g_ptxcd_margin_dim]current~page.north~ east);
-			\coordinate(bottomleft) at ([xshift=\g_ptxcd_margin_dim, yshift=\dim_eval:n {\bool_if:NTF \g__ptxcd_ruled_footer_bool {1}{.5}\g_ptxcd_margin_dim}]current~page.south~ west);
-			\coordinate(bottomright) at ([xshift=-\g_ptxcd_margin_dim, yshift=\dim_eval:n {\bool_if:NTF \g__ptxcd_ruled_footer_bool {1}{.5}\g_ptxcd_margin_dim}]current~page.south~ east);
-			\node[anchor=north~west,inner~sep=0pt,]  (title) at (topleft) {\box_use:N \g_ptxcd_title_box};
-			\bool_if:NT \g__ptxcd_ruled_title_bool {\fill[titlerulecolor]([xshift=-\g_ptxcd_margin_dim,yshift=-.5\g_ptxcd_margin_dim]title.south~west)rectangle++(\paperheight,\g_ptxcd_rule_height_dim);}
-			\bool_if:NT \g_ptxcd_poster_foot_bool {\__ptxcd_typeset_footer:}
-	}
-}
+		{
+			spread,
+			parbox=false,
+			bottom=\dim_eval:n {
+				\g_ptxcd_margin_dim
+				\bool_if:NT \g_ptxcd_poster_foot_bool {+\g_ptxcd_footheight_dim}
+				\bool_if:NTF \g__ptxcd_ruled_footer_bool {+\g_ptxcd_margin_dim}
+				{+.5\g_ptxcd_margin_dim}
+			},
+			left=\g_ptxcd_margin_dim,
+			right=\g_ptxcd_margin_dim,
+			before= {\ptxcd_poster_setup_title_box:},
+			top= \dim_eval:n {
+				\box_ht:N \g_ptxcd_title_box
+				+ \box_dp:N \g_ptxcd_title_box
+				+ 1.25 \g_ptxcd_margin_dim
+				+ \bool_if:NTF \g__ptxcd_ruled_title_bool {.5} {1.25} \g_ptxcd_margin_dim
+			},
+			overlay={%
+					\coordinate(topleft) at ([xshift=\g_ptxcd_margin_dim, yshift=-\g_ptxcd_margin_dim]current~page.north~ west);
+					\coordinate(topright) at ([xshift=-\g_ptxcd_margin_dim, yshift=-\g_ptxcd_margin_dim]current~page.north~ east);
+					\coordinate(bottomleft) at ([xshift=\g_ptxcd_margin_dim, yshift=\dim_eval:n {\bool_if:NTF \g__ptxcd_ruled_footer_bool {1}{.5}\g_ptxcd_margin_dim}]current~page.south~ west);
+					\coordinate(bottomright) at ([xshift=-\g_ptxcd_margin_dim, yshift=\dim_eval:n {\bool_if:NTF \g__ptxcd_ruled_footer_bool {1}{.5}\g_ptxcd_margin_dim}]current~page.south~ east);
+					\node[anchor=north~west,inner~sep=0pt,]  (title) at (topleft) {\box_use:N \g_ptxcd_title_box};
+					\bool_if:NT \g__ptxcd_ruled_title_bool {\fill[titlerulecolor]([xshift=-\g_ptxcd_margin_dim,yshift=-.5\g_ptxcd_margin_dim]title.south~west)rectangle++(\paperheight,\g_ptxcd_rule_height_dim);}
+					\bool_if:NT \g_ptxcd_poster_foot_bool {\__ptxcd_typeset_footer:}
+				}
+		}
 }
 
 \cs_new:Nn \__ptxcd_typeset_footer: {
@@ -343,7 +332,7 @@
 		\node[anchor=south~east, inner~sep=\z@] at (lastpos) {
 			\box_use:N \g_ptxcd_footergraphics_box
 		};
-	}		
+	}
 	\bool_if:NTF \g__ptxcd_LogoInHead_bool {
 		\node[inner~sep=\z@,anchor=south~west] (footerlogo) at (bottomleft) {\rule{0pt}{\g_ptxcd_footheight_dim}};
 	}{
@@ -353,20 +342,20 @@
 		};
 	}
 	\node[anchor=base~ west,inner~sep=0pt] (infofooter) at (footerlogo.south~east) {
-	\parbox[b]{\dim_eval:n {\contentwidth
-			-\box_wd:N \g_ptxcd_footergraphics_box
-			\bool_if:NF \g__ptxcd_LogoInHead_bool {
-				-\box_wd:N \g__ptxcd_logo_box
-				-\footerhsep
-			}
-			\tl_if_empty:NF \g_ptxcd_poster_qrcode_tl {-\g_ptxcd_footheight_dim-\footerhsep}
-	}}{
-		\raggedfooter
-		\usekomafont{pagefoot}
-		\g_ptxcd_poster_foot_tl
-		\par\medskip
-		\let\footnotetext\ptxcd_title@footnote
-		\g_ptxcd_thanks_tl}
+		\parbox[b]{\dim_eval:n {\contentwidth
+				-\box_wd:N \g_ptxcd_footergraphics_box
+				\bool_if:NF \g__ptxcd_LogoInHead_bool {
+					-\box_wd:N \g__ptxcd_logo_box
+					-\footerhsep
+				}
+				\tl_if_empty:NF \g_ptxcd_poster_qrcode_tl {-\g_ptxcd_footheight_dim-\footerhsep}
+			}}{
+			\raggedfooter
+			\usekomafont{pagefoot}
+			\g_ptxcd_poster_foot_tl
+			\par\medskip
+			\let\footnotetext\ptxcd_title@footnote
+			\g_ptxcd_thanks_tl}
 	};
 
 	\bool_if:NTF \g__ptxcd_ruled_footer_bool {
@@ -382,13 +371,13 @@
 \colorlet{framecolor}{BFH-Orange}
 % Title Colors
 \bool_if:NTF \g__ptxcd_invert_title_colors_bool
-	{
-		\colorlet{titlefgcolor}{BFH-Gray}
-		\colorlet{titlerulecolor}{BFH-Orange}
-	} {
-		\colorlet{titlefgcolor}{BFH-Orange}
-		\colorlet{titlerulecolor}{BFH-Gray}
-	}
+{
+	\colorlet{titlefgcolor}{BFH-Gray}
+	\colorlet{titlerulecolor}{BFH-Orange}
+} {
+	\colorlet{titlefgcolor}{BFH-Orange}
+	\colorlet{titlerulecolor}{BFH-Gray}
+}
 
 %Footer colors
 \bool_if:NTF \g__ptxcd_invert_footer_colors_bool
@@ -407,10 +396,6 @@
 		\colorlet{footerrulecolor}{BFH-Orange}
 	}
 }
-
-
-
-
 
 % Block Colors
 \colorlet{blocktitlefgcolor}{BFH-Gray}
@@ -431,24 +416,24 @@
 \cs_new:Nn \__ptxcd_inst:n {\textsuperscript{#1}}
 
 \cs_new:Nn \ptxcd_poster_setup_title_box: {
-		\hbox_gset:Nn \g_ptxcd_titlegraphic_box {
-			\@titlegraphic
-		}
+	\hbox_gset:Nn \g_ptxcd_titlegraphic_box {
+		\@titlegraphic
+	}
 	\hbox_gset_to_wd:Nnn \g_ptxcd_title_box {\contentwidth} {
 		\usekomafont{disposition}\usekomafont{title}
 		\bool_if:NTF \g__ptxcd_LogoInHead_bool {
-				\box_if_empty:NF \g__ptxcd_logo_box {\box_gresize_to_ht:Nn \g__ptxcd_logo_box {\g_ptxcd_footheight_dim}}
-				\dim_set:Nn \l_tmpb_dim {\dim_max:nn {\box_wd:N \g_ptxcd_titlegraphic_box} {\box_wd:N \g__ptxcd_logo_box} - \g__ptxcd_titlegraphic_sep_dim}
-			}
-			{
-				\dim_set:Nn \l_tmpb_dim {\dim_compare:nTF {\box_wd:N \g_ptxcd_titlegraphic_box = 0pt} {0pt} {\box_wd:N \g_ptxcd_titlegraphic_box - \g__ptxcd_titlegraphic_sep_dim}}
-			}
+			\box_if_empty:NF \g__ptxcd_logo_box {\box_gresize_to_ht:Nn \g__ptxcd_logo_box {\g_ptxcd_footheight_dim}}
+			\dim_set:Nn \l_tmpb_dim {\dim_max:nn {\box_wd:N \g_ptxcd_titlegraphic_box} {\box_wd:N \g__ptxcd_logo_box} - \g__ptxcd_titlegraphic_sep_dim}
+		}
+		{
+			\dim_set:Nn \l_tmpb_dim {\dim_compare:nTF {\box_wd:N \g_ptxcd_titlegraphic_box = 0pt} {0pt} {\box_wd:N \g_ptxcd_titlegraphic_box - \g__ptxcd_titlegraphic_sep_dim}}
+		}
 		\dim_set:Nn \l_tmpa_dim {\cs_if_eq:NNTF \centering \raggedtitle {-2} {-1} \l_tmpb_dim +
-		\contentwidth}
+			\contentwidth}
 		\box_if_empty:NF \g_ptxcd_titlegraphic_box {
 			\bool_if:NTF \g__ptxcd_LogoInHead_bool
-				{\raisebox{-\height} {\box_use:N \g__ptxcd_logo_box}}
-				{\raisebox{-\height} {\box_use:N \g_ptxcd_titlegraphic_box}}
+			{\raisebox{-\height} {\box_use:N \g__ptxcd_logo_box}}
+			{\raisebox{-\height} {\box_use:N \g_ptxcd_titlegraphic_box}}
 			\hspace{\g__ptxcd_titlegraphic_sep_dim}
 		}
 		\parbox[t]{\l_tmpa_dim}{
@@ -472,7 +457,6 @@
 	}
 }
 
-
 %%%%%%%%%%%%%%%%%%%%%%
 %Declare TCBstyles for bfhsciposter
 
@@ -484,9 +468,8 @@
 }
 \newlength\footerhsep
 
-\tcbset {
-	BFH-plain/.style =
-	{
+\tcbset{
+	BFH-plain/.style = {
 		enhanced,
 		coltitle=blocktitlefgcolor,
 		colbacktitle=white,
@@ -500,14 +483,12 @@
 		bottom=\c_ptxcd_rulesep_dim,
 		parbox=false,
 	},
-	BFH-inner/.style =
-	{
+	BFH-inner/.style = {
 		BFH-plain,
 		fonttitle=\usekomafont{disposition}\usekomafont{subsection}
 	},
 	BFH-abstract/.style = {BFH-plain, coltext=BFH-Gray},
-	BFH-colored/.style =
-	{
+	BFH-colored/.style = {
 		BFH-plain,
 		boxsep=\c_ptxcd_rulesep_dim,
 		colbacktitle=blocktitlebgcolor,
@@ -515,8 +496,7 @@
 		fonttitle=\usekomafont{disposition}\usekomafont{section},
 		titlerule=\z@,
 	},
-	BFH-framed/.style =
-	{
+	BFH-framed/.style = {
 		enhanced,
 		size=minimal,
 		coltitle=blocktitlefgcolor,
@@ -530,8 +510,7 @@
 		before~title={\strut},
 		parbox=false,
 	},
-	BFH-framed-inner/.style =
-	{
+	BFH-framed-inner/.style = {
 		BFH-framed,
 		colbacktitle=innerblocktitlebgcolor,
 		coltitle=innerblocktitlefgcolor,
@@ -549,7 +528,6 @@
 	every~ box~ on~ layer~ 3/.style={reset,\g_ptxcd_boxstyle_tl -inner},
 	every~ box~ on~ layer~ 4/.style={reset,\g_ptxcd_boxstyle_tl -inner},
 }
-
 
 \file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}
 

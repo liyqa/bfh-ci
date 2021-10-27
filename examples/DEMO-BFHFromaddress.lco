@@ -1,0 +1,18 @@
+\ProvidesFile{DEMO-BFHFromaddress.lco}[2021/10/10]
+
+%Institute
+\setkomavar{frominstitution}{Institut für Musterforschung}
+
+\setkomavar{fromaddress}{Strasse Nr\\Postfach\\PLZ Ort}
+%optional backaddress which is predefined as:
+%\setkomavar{backaddress}{BFH\\\usekomavar{fromname}\\\usekomavar{fromaddress}}
+
+%personal data
+\setkomavar{fromname}{Max Mustermann}
+\setkomavar{fromfunction}{Funktion Team}
+\setkomavar{fromphone}{+41\,00\,000\,00\,00}
+\setkomavar{fromfax}{+41\,00\,000\,00\,00}
+\setkomavar{fromemail}{max.mustermann@bfh.ch}
+\setkomavar{fromurl}{www.bfh.ch}
+
+\endinput

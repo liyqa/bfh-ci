@@ -28,8 +28,8 @@
 \ProvideDictTranslation{Project partner}{Partenaire du projet}
 \ProvideDictTranslation{project partners}{partenaires du projet}
 \ProvideDictTranslation{Project partners}{Partenaires du projet}
-\ProvideDictTranslation{degreeprogramme}{filière d'etude}
-\ProvideDictTranslation{Degreeprogramme}{Filière d'etude}
+\ProvideDictTranslation{degreeprogram}{filière d'etude}
+\ProvideDictTranslation{Degreeprogram}{Filière d'etude}
 \ProvideDictTranslation{Date}{Date}
 \ProvideDictTranslation{date}{date}
 \ProvideDictTranslation{Bern University of Applied Sciences}{Haute \'ecole sp\'ecialis\'ee bernoise}
@@ -50,7 +50,7 @@
 \ProvideDictTranslation{bfhadvice}{Conseils} % Title for the Advice Section
 \ProvideDictTranslation{bfhcontinued}{suite} % Subtitle the backside of the exercise sheets
 \ProvideDictTranslation{name}{nom}
-\ProvideDictTranslation{Name}{Nom} 
+\ProvideDictTranslation{Name}{Nom}
 %%
 %% ==== Translations for ....
 %\ProvideDictTranslation{key}{value}

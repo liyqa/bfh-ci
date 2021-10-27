@@ -9,6 +9,7 @@
 	\let\sfdefault\rmdefault
 	\RequirePackage{sourceserifpro}
 	\RequirePackage[T1]{fontenc}
+	\PackageWarning{bfhfonts.sty}{You are using pdfLaTeX. In case the official fonts have been installed on your system I can't use them.}
 \else
 	\RequirePackage{fontspec}
 	\IfFontExistsTF{UnitSlabPro}{
@@ -27,8 +28,8 @@
 		]
 	}{
 		\setsansfont{Nunito}[
-		  UprightFont = *-Light,
-		  ItalicFont  = *-LightItalic,
+			UprightFont = *-Light,
+			ItalicFont  = *-LightItalic,
 			BoldFont    = *-Regular,
 			BoldItalicFont = *-Italic,
 		]
