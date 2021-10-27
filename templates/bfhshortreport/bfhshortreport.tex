@@ -6,7 +6,8 @@
    invert-title=true,
    titlepage=false,
    titleimage-ratio=13,
-   class=article
+   class=article,
+   twocolumn
 ]{bfhpub}				% KOMA-script report
 %---------------------------------------------------------------------------
 % Documents paths
@@ -38,8 +39,6 @@
 ]{biblatex}
 \addbibresource{sample.bib} %% Name of bibliography file
 %---------------------------------------------------------------------------
-\usepackage{multicol}
-%---------------------------------------------------------------------------
 % Hyperref Package (Create links in a pdf)
 %---------------------------------------------------------------------------
 \usepackage[
@@ -64,36 +63,48 @@
 \chead*{}
 \ihead*{\csname@title\endcsname{}\title}
 
+\setcounter{secnumdepth}{0}
+
 \colorlet{BFH-Title}{white}
 
 \begin{document}
-\setlength{\parskip}{0pt}
+%\setlength{\parskip}{0pt}
 \setlength{\parindent}{0pt}
-  %----------------  BFH tile page   -----------------------------------------
+
+%----------------  BFH tile page   -----------------------------------------
   \title{Title}
   \subtitle{Sub Title}
   \author{Me, myself and I}
   \subject{BTF3232}
-%  \publishers{publishers}
+  %\publishers{publishers}
   \institution{Bern University of Applied Sciences}
   \department{Technik und Informatik}
   \institute{Mikro- und Medizintechnik}
-  \version{0.1}
+  \version{1.0.0}
   %The starred variant will automatically scale and clip the image. the non-starred one will allow you to set the size yourself
-%  \titlegraphic*{\includegraphics{example-image}}
   
-  \maketitle
-  %------------ TABLEOFCONTENTS ---------------
-%  \tableofcontents
 
-\section*{Abstract}
-\textbf{\blindtext[1]}
+\makeatletter
+\twocolumn[
+   \begin{@twocolumnfalse} 
+     \maketitle 
+     %\section{Abstract}
+     \textbf{\blindtext[1]}
+    \end{@twocolumnfalse}
+    \vskip1.5em
+]
+\makeatother
 
-\begin{multicols}{2}
-\section*{Introduction}
+
+%\section*{Abstract}
+%\textbf{\blindtext[1]}
+
+
+%\begin{multicols}{2}
+\section{Introduction}
 \blindtext[1]
 
-\section*{Methology}
+\section{Methology}
 
 \setupLinuxPrompt{student}
 \begin{ubuntu}
@@ -105,7 +116,8 @@ Using \texttt{biblatex} you can display bibliography divided into sections, depe
 Let's cite! The Einstein's journal paper \cite{einstein} and the Dirac's book \cite{dirac} are physics related items. 
 Next, \textit{The \LaTeX\ Companion} book \cite{latexcompanion}, the Donald Knuth's website \cite{knuthwebsite}, \textit{The Comprehensive Tex Archive Network} (CTAN) \cite{ctan} are \LaTeX\ related items; but the others Donald Knuth's items \cite{knuth-fa,knuth-acp} are dedicated to programming.
 
-\begin{center}
+\begin{table}
+\centering
 %\colorlet{BFH-tablehead}{BFH-MediumBlue!50}
 %\colorlet{BFH-table}{BFH-MediumBlue!15}
 \begin{BFHtabular}{lll}
@@ -114,11 +126,11 @@ Next, \textit{The \LaTeX\ Companion} book \cite{latexcompanion}, the Donald Knut
    Content 11&Content 12 & Content 13 \\
    Content 21&Content 22 & Content 23
 \end{BFHtabular}
-\end{center}
+\end{table}
 
 
 This is a text with an inline CLI command \code{gcc -o hello -Wall hello.c} and some inline C code \code{\#define MY\_CONST 1234}.
-\section*{Results}
+\section{Results}
 
 \blindtext[1]
 \begin{bfhAlertBox}
@@ -135,12 +147,22 @@ This is a text with an inline CLI command \code{gcc -o hello -Wall hello.c} and 
   A note box.
 \end{bfhNoteBox}
 
-\section*{Discussion and Conclusion}
+\section{Discussion and Conclusion}
 \blindtext[1]
 
-\end{multicols}
+%\end{multicols}
 
-  %------------ BIBLIOGRAPHY ---------------
-\printbibliography
+%------------ BIBLIOGRAPHY ---------------
+
+\makeatletter
+\twocolumn[
+   \begin{@twocolumnfalse}
+   
+   \printbibliography
+
+   \end{@twocolumnfalse}
+]
+\makeatother
+
 
 \end{document}

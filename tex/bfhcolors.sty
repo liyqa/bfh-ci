@@ -24,9 +24,15 @@
 			\PassOptionsToPackage{rgb}{xcolor}
 			\tl_gset:Nn \g__ptxcd_colormode_tl {RGB}
 		},
+	colormode / SW .code:n = {
+			\PassOptionsToPackage{gray}{xcolor}
+			\tl_gset:Nn \g__ptxcd_colormode_tl  {SW}
+		},
+	colormode / 1C .meta:n = {colormode=SW},
 	RGB .meta:n = {colormode=RGB},
 	rgb .meta:n = {colormode=RGB},
 	cmyk .meta:n = {colormode = 4CU},
+	gray .meta:n = {colormode= SW},
 	demo .bool_gset:N = \g_ptxcd_color_demo_bool,
 	demo .initial:n = false,
 	demo .default:n = true,
@@ -97,7 +103,7 @@
 			\colorBox{BFH-DarkPurple} & \colorBox{BFH-MediumPurple} & \colorBox{BFH-LightPurple} \\
 			\colorBox{BFH-DarkOcher}  & \colorBox{BFH-MediumOcher}  & \colorBox{BFH-LightOcher}  \\
 			\colorBox{BFH-DarkRed}    & \colorBox{BFH-MediumRed}    & \colorBox{BFH-LightRed}    \\[1em]
-			\colorBox{BFH-Orange}   & \colorBox{BFH-Gray}         &                            \\
+			\colorBox{BFH-Orange}     & \colorBox{BFH-Gray}         &                            \\
 		\end{tabular}
 	}
 }

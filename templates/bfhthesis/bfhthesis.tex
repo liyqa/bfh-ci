@@ -2,15 +2,14 @@
 % define document class
 \PassOptionsToPackage{table}{xcolor}
 \documentclass[
-	BCOR=15mm,            % Binding correction
-	twoside,
-%        openright,
-        headings=openright,
-	bibliography=totoc,   % If enabled add bibliography to TOC
-	listof=totoc,         % If enabled add lists to TOC
-        class=scrreprt,
-	monolingual,
-	invert-title
+  BCOR=15mm,            % Binding correction
+  twoside,
+% openright,
+  headings=openright,
+  bibliography=totoc,   % If enabled add bibliography to TOC
+  listof=totoc,         % If enabled add lists to TOC
+  monolingual,
+  invert-title
 ]{bfhthesis}             
 %---------------------------------------------------------------------------
 % Documents paths
@@ -28,14 +27,13 @@
 \usepackage{amsfonts}         % set of miscellaneous TeX fonts that augment the standard CM
 \usepackage{amssymb}          % mathematical special characters
 
-\usepackage{abstract}
-
 \usepackage{siunitx}
 
 \usepackage{graphicx}         % integration of images
 \usepackage{float}            % floating objects
 
 \usepackage{caption}          % for captions of figures and tables
+\usepackage{subcaption}       % for subcaptions in subfigures
 \usepackage{cite}             % use bibtex
 \usepackage{wrapfig}
 
@@ -43,16 +41,12 @@
 \usepackage{multirow}         % multirow emables combining rows in tables
 \usepackage{multicol}
 
-\usepackage{bfhboxes}
-\usepackage{bfhlistings}
-
-
 \usepackage{longtable}
 \usepackage[most]{tcolorbox}
 
-
-
-%\tcbuselibrary{listingsutf8}
+\usepackage{bfhboxes}
+\usepackage{bfhterminal}
+\usepackage{bfhlistings}
 
 \usepackage{parskip}
 
@@ -114,20 +108,56 @@
 	,urlcolor=.
 	,citecolor=.
 ]{hyperref}
-
 %---------------------------------------------------------------------------
-\usepackage{variables}  % Your settings -> modify/add variables in this file
 
+%% Customize Footer and Headers in Document
+\KOMAoptions{headsepline,plainheadsepline,footsepline,plainfootsepline}%
+\setkomafont{headsepline}{\color{BFH-DarkBlue}}% BFH-DarkBlue required bfhcolors
+\setkomafont{footsepline}{\color{BFH-DarkBlue}}%
+\lehead*{lehead} % the * character does replace the header on the first chapter page as well
+\cehead*{cehead}
+\rehead*{rehead}
+\lohead*{lohead}
+\cohead*{cohead}
+\rohead*{rohead}
+
+\lefoot*{lefoot}
+\cefoot*{cefoot}
+\refoot*{refoot}
+\lofoot*{lofoot}
+\cofoot*{cofoot}
+\rofoot*{rofoot}
 %---------------------------------------------------------------------------
 \begin{document}
 
 %------------ START FRONT PART ------------
 \frontmatter
+
+\title{Bachelor's Thesis}
+\subtitle{Thesis subject}
+\author{Anton Muster \and Cindy Example}
+\institution{Bern University of Applied Sciences}
+\department{Technik und Informatik}
+\institute{Mikro- und Medizintechnik}
+\version{1.0}
+\titlegraphic*{\includegraphics{somePicture}}
+\advisor{Prof. Dr. Super Smart}
+\coadvisor{PhD A. Smart}
+\projectpartner{proj partner}
+\expert{Some expert}
+\degreeprogram{Bachelor of Science in Computer Science}
+\setupSignature{
+	A. Muster={\includegraphics[width=\linewidth]{sig_muster}},
+	C. Example={\includegraphics[width=\linewidth]{sig_example}\vskip-\baselineskip}
+}
+
+
 %----------------  BFH tile page   -----------------------------------------
 \maketitle
 %------------ ABSTRACT        ----------------
+\addchap{Abstract}
 \input{content/abstract}
-\cleardoublepage
+
 %------------ TABLEOFCONTENTS ----------------
 \tableofcontents
 
@@ -148,8 +178,8 @@
 
 %------------ START BACK PART ------------
 \backmatter
-%------------ Bibliography ----------------
-\cleardoublepage
+%----------- Bibliography ----------------
+\clearpage
 \bibliographystyle{unsrt}
 \bibliography{project}      % the project.bib file gets loaded
 
@@ -166,9 +196,9 @@
 \printglossary\addcontentsline{toc}{section}{\glossaryname}
 
 %------------ Index ----------------------
-\cleardoublepage
+\clearpage
 \printindex
-%------------ Annex ----------------	
+%------------ Appendix ----------------	
 %\appendix
 %\settocdepth{section}
 

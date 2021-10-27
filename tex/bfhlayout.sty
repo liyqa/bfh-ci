@@ -9,6 +9,8 @@
 \int_new:N \g_ptxcd_paper_int
 \tl_new:N \g_ptxcd_titleimage_ratio_tl
 \bool_new:N \g__ptxcd_tmp_bool
+\bool_new:N \g_ptxcd_geometry_bool
+\bool_new:N \g_ptxcd_margins_bool
 
 \keys_define:nn {ptxcd/layout} {
 	%twoside -> geometry + class
@@ -17,15 +19,15 @@
 			\bool_gset_true:N \g_ptxcd_margins_bool
 			\bool_gset_false:N \g_ptxcd_geometry_bool
 		},
-	%	margins / offical .code:n ={
-	%		\bool_gset_false:N \g_ptxcd_custommargins_bool
-	%		\bool_gset_true:N \g_ptxcd_geometry_bool
-	%	},
+	margins / official .code:n ={
+			\bool_gset_true:N \g_ptxcd_margins_bool
+			\bool_gset_true:N \g_ptxcd_geometry_bool
+		},
 	margins / default .meta:n =  {margins=typearea},
 	margins .initial:n = default,
 	invert-title .bool_gset:N = \g__ptxcd_title_inverted_bool,
 	invert-title .initial:n = false,
-	paper .choices:nn = {a0,a1,a2,a3,a4,a5,a6}{
+	paper .choices:nn = {a0,a1,a2,a3,a4,a5}{
 			\int_gset_eq:NN \g_ptxcd_paper_int  \l_keys_choice_int
 			\exp_args:Nx \PassOptionsToPackage{paper=\l_keys_choice_tl}{typearea}
 			\exp_args:Nx \PassOptionsToPackage{\l_keys_choice_tl paper}{geometry}
@@ -47,12 +49,89 @@
 	logofile .initial:n =,
 	type .choices:nn = {publication,thesis,beamerarticle} {\tl_gset_eq:NN \g_ptxcd_pubType_tl \l_keys_choice_tl},
 	type / intern .code:n = {\keys_set:nn {ptxcd/pub}  {titlepage=false}},
+	type / factsheet .code:n = \tl_gset:Nn  \g_ptxcd_pubType_tl {factsheet}\keys_set:nn {ptxcd/layout}  {margins=official}\KOMAoptions{titlepage=true},
 	type .initial:n = publication,
-	beamerarticle .meta:n = {type=beamerarticle}
+	beamerarticle .meta:n = {type=beamerarticle},
+	landscape .bool_gset:N = \g_ptxcd_landscape_bool,
+	landscape .initial:n = false,
 }
 
-\ExplSyntaxOff
 \ProcessKeysOptions{ptxcd/layout}
+
+%%
+\bool_if:NT \g_ptxcd_geometry_bool {
+	\bool_if:NT \g_ptxcd_margins_bool {
+		\dim_new:N \g_ptxcd_innerMargin_dim
+		\dim_new:N \g_ptxcd_outerMargin_dim
+		\dim_new:N \g_ptxcd_bottomMargin_dim
+		\dim_new:N \g_ptxcd_topMargin_dim
+		\dim_new:N \g_ptxcd_topLogoMargin_dim
+		\dim_new:N \g_ptxcd_columnSep_dim
+		\dim_gset:Nn \g_ptxcd_columnSep_dim {4mm}
+		%a4
+		\int_compare:nTF {\g_ptxcd_paper_int=5}
+		{
+			\bool_if:NTF \g_ptxcd_landscape_bool {
+				\dim_gset:Nn \g_ptxcd_topMargin_dim {12mm}
+				\dim_gset:Nn \g_ptxcd_bottomMargin_dim {14mm}
+				\dim_gset:Nn \g_ptxcd_innerMargin_dim {14mm}
+				\dim_gset:Nn \g_ptxcd_outerMargin_dim {11mm}
+				\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {44mm}
+			}{
+				\dim_gset:Nn \g_ptxcd_topMargin_dim {12mm}
+				\dim_gset:Nn \g_ptxcd_bottomMargin_dim {13mm}
+				\dim_gset:Nn \g_ptxcd_innerMargin_dim {16mm}
+				\dim_gset:Nn \g_ptxcd_outerMargin_dim {12mm}
+				\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {48mm}
+			}
+		}{
+			%a0, a1, a2,a3
+			\int_compare:nT {1<=\g_ptxcd_paper_int<=4}
+			{
+				\int_case:nn {\g_ptxcd_paper_int}
+				{
+					{1} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {39mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {12mm}}
+						{2} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {28mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {9mm}}
+						{3} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {20mm}\dim_gset:Nn \g_ptxcd_columnSep_dim {6mm}}
+						{4} {\dim_gset:Nn \g_ptxcd_outerMargin_dim {14mm}}
+				}
+				\dim_gset_eq:NN \g_ptxcd_bottomMargin_dim \g_ptxcd_outerMargin_dim
+				\dim_gset_eq:NN \g_ptxcd_innerMargin_dim \g_ptxcd_outerMargin_dim
+				\dim_gset_eq:NN \g_ptxcd_topMargin_dim \g_ptxcd_outerMargin_dim
+			}
+			%a5
+			\int_compare:nT {\g_ptxcd_paper_int<=6}
+			{
+				\bool_if:NTF \g_ptxcd_landscape_bool {
+					\dim_gset:Nn \g_ptxcd_topMargin_dim {7mm}
+					\dim_gset:Nn \g_ptxcd_bottomMargin_dim {13mm}
+					\dim_gset:Nn \g_ptxcd_innerMargin_dim {15mm}
+					\dim_gset:Nn \g_ptxcd_outerMargin_dim {10mm}
+					\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {35mm}
+				}{
+					\dim_gset:Nn \g_ptxcd_topMargin_dim {7mm}
+					\dim_gset:Nn \g_ptxcd_bottomMargin_dim {11mm}
+					\dim_gset:Nn \g_ptxcd_innerMargin_dim {14mm}
+					\dim_gset:Nn \g_ptxcd_outerMargin_dim {9.75mm}
+					\dim_gset:Nn \g_ptxcd_topLogoMargin_dim {39mm}
+				}
+			}
+		}
+	}
+	\KOMAoptions{footlines=1}
+	\RequirePackage{geometry}
+	\geometry{
+		includefoot,
+		%		footskip=\dim_eval:n {\footskip+\baselineskip},
+		top=\g_ptxcd_topMargin_dim,
+		inner=\g_ptxcd_innerMargin_dim,
+		outer=\dim_eval:n {\g_ptxcd_outerMargin_dim},
+		bottom=\dimexpr\g_ptxcd_bottomMargin_dim-\dp\strutbox,
+		columnsep= \g_ptxcd_columnSep_dim,
+		%		footinclude,
+	}
+}
+\ExplSyntaxOff
 %%
 %% Loading necessary packages
 %% For Colors
@@ -133,15 +212,15 @@
 }
 
 \file_if_exist:nTF {bfhlogo.sty}
-	{\RequirePackage{bfhlogo}}
-	{
-		\tl_if_empty:NT \g_ptxcd_logofile_tl {
-			\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
-				{I~could~not~find~the~bfhlogo~package.}
-				{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
-			\msg_warning:nn {bfh-ci} {missing-bfhlogo}
-		}
+{\RequirePackage{bfhlogo}}
+{
+	\tl_if_empty:NT \g_ptxcd_logofile_tl {
+		\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
+		{I~could~not~find~the~bfhlogo~package.}
+		{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
+		\msg_warning:nn {bfh-ci} {missing-bfhlogo}
 	}
+}
 
 \dim_if_exist:NF \g__ptxcd_logo_height_dim {
 	\dim_new:N \g__ptxcd_logo_height_dim
@@ -149,11 +228,11 @@
 }
 
 \box_if_exist:NF \g__ptxcd_logo_box {
-		\box_new:N \g__ptxcd_logo_box
+	\box_new:N \g__ptxcd_logo_box
 }
 
 \tl_if_empty:NF \g_ptxcd_logofile_tl {
-		\hbox_gset:Nn \g__ptxcd_logo_box {\includegraphics[height=\g__ptxcd_logo_height_dim]{\g_ptxcd_logofile_tl}}
+	\hbox_gset:Nn \g__ptxcd_logo_box {\includegraphics[height=\g__ptxcd_logo_height_dim]{\g_ptxcd_logofile_tl}}
 }
 
 %% -----------------------
@@ -170,7 +249,9 @@
 %%
 \@ifundefined {scr@fnt@labelitemi}{\newkomafont{labelitemi}{}}{}
 \setkomafont{labelitemi}{\color{BFH-Orange}}
-\renewcommand*{\labelitemi}{{\usekomafont{labelitemi}\raise1.25pt\hbox{$\blacktriangleright$}}}
+\cs_new:Nn \__ptxcd_itemlabel: {{\ifvmode\leavevmode\fi\usekomafont{labelitemi}\raise1.25pt\hbox{$\blacktriangleright$}}}
+\newcommand*{\bfhitemlabel}{\__ptxcd_itemlabel:\quad}
+\renewcommand*{\labelitemi}{\__ptxcd_itemlabel:}
 %%
 %%
 %% ===================== Set fonts for caption, chapter etc. ==================
@@ -205,7 +286,6 @@
 	\seq_gset_split:Nnn \g_ptxcd_author_seq {\and} {#1}
 }
 
-
 \renewcommand*{\@author}{%
 	\begingroup
 	\hyphenpenalty=100000
@@ -221,7 +301,6 @@
 	\colorlet{BFH-titlebg}{BFH-Orange}
 	\colorlet{BFH-titlefg}{BFH-Gray}
 }
-
 
 %Titelseite
 \tl_new:N  \g_ptxcd_titleimage_code_tl
@@ -252,8 +331,22 @@
 	}
 }
 
+\tl_new:N \g_ptxcd_partnlerlogo_tl
+\newcommand{\partnerlogo}[1]{\tl_gset:Nn \g_ptxcd_partnlerlogo_tl {#1}}
+
 \dim_new:N \g__ptxcd_titleimage_ht_dim
+
+
 \dim_gset:Nn \g__ptxcd_titleimage_ht_dim { \g_ptxcd_titleimage_ratio_tl\paperheight- \g_ptxcd_titleimage_ratio_tl\g_ptxcd_rule_height_dim}
+
+\exp_args:NV \tl_if_eq:nnT \g_ptxcd_pubType_tl {thesis} {
+	\dim_compare:nT {\g__ptxcd_titleimage_ht_dim > .666\paperheight} {
+		\msg_new:nnnn {ptxcd/layout} {incompatble-titleimage-ratio} {You~tried~to~set~the~titleimage-ratio~larger~than~23.\\This~is~not~allowed~for~theses.} {I~will~set~it~to~the~maximum~allowed~value~23.}
+		\msg_warning:nn {ptxcd/layout} {incompatble-titleimage-ratio}
+		\keys_set:nn {ptxcd/layout} {titleimage-ratio=23}
+		\dim_gset:Nn \g__ptxcd_titleimage_ht_dim { \g_ptxcd_titleimage_ratio_tl\paperheight- \g_ptxcd_titleimage_ratio_tl\g_ptxcd_rule_height_dim}
+	}
+}
 
 \DeclareNewLayer[
 	page,
@@ -291,21 +384,25 @@
 	contents={\putLL{\color{BFH-titlefg}\rule{\layerwidth}{\layerheight}}}
 ]{title.BFH.titleheadrule}
 
-\def\coverpagetopmargin{.5\g__ptxcd_logo_height_dim}
-\def\coverpagebottommargin{.5\g__ptxcd_logo_height_dim}
-\def\coverpageleftmargin{.75\g__ptxcd_logo_height_dim}
-\DeclareNewLayer[background,mode=picture,foot,align=bl,
-	voffset=\paperheight-\coverpagebottommargin,
+\bool_if:NTF \g_ptxcd_geometry_bool {
+	\def\coverpagetopmargin{\g_ptxcd_topMargin_dim}
+	\def\coverpagebottommargin{\g_ptxcd_bottomMargin_dim}
+	\def\coverpageleftmargin{\g_ptxcd_innerMargin_dim}
+	\def\coverpagerightmargin{\g_ptxcd_outerMargin_dim}
+}{
+	\def\coverpagetopmargin{.5\g__ptxcd_logo_height_dim}
+	\def\coverpagebottommargin{.5\g__ptxcd_logo_height_dim}
+	\def\coverpageleftmargin{.75\g__ptxcd_logo_height_dim}
+	\def\coverpagerightmargin{.75\g__ptxcd_logo_height_dim}
+}
+\DeclareNewLayer[background,foot,align=bl,
+	voffset=\paperheight-\coverpagebottommargin+.35\baselineskip,
 	width=\dimexpr\paperwidth-\coverpageleftmargin-\coverpagerightmargin\relax,
 	contents={
-			\parbox{\layerwidth}{
-				\usekomafont{titlefooter}
-				\ifx\@department\@empty\else
-					\leavevmode\labelitemi\quad\@department\par
-				\fi
-				\ifx\@institute\@empty\else
-					\leavevmode\labelitemi\quad\@institute
-				\fi
+			\usekomafont{titlefooter}
+			\makebox[\linewidth]{
+				\@titlefooterleft\hfill
+				\@titlefooterright
 			}
 		}
 ]{title.BFH.footer}
@@ -330,10 +427,24 @@
 	contents={\putLL{\box_use:N \g__ptxcd_logo_box}}
 ]{title.BFH.logo}
 
+\DeclareNewLayer[
+	mode=picture,
+	foreground,
+	align=tr,
+	hoffset=\oddsidemargin+1in+\textwidth,
+	voffset=\coverpagetopmargin,
+	width=\textwidth - \box_wd:N \g__ptxcd_logo_box,
+	height=\box_ht:N \g__ptxcd_logo_box,
+	%width=\paperwidth,height=\g_ptxcd_rule_height_dim,
+	contents={
+			\makebox[\layerwidth][r]{	\let\width\layerwidth
+				\let\height\layerheight\g_ptxcd_partnlerlogo_tl}
+		}
+]{title.BFH.partnerlogo}
 
 \DeclareNewPageStyleByLayers{title.BFH}{title.BFH.rule,title.BFH.image,title.BFH.footer}
 
-\DeclareNewPageStyleByLayers{titlehead.BFH}{title.BFH.titleheadrule,title.BFH.titlehead,title.BFH.logo}
+\DeclareNewPageStyleByLayers{titlehead.BFH}{title.BFH.titleheadrule,title.BFH.titlehead,title.BFH.logo,title.BFH.partnerlogo}
 \renewcommand*{\titlepagestyle}{titlehead.BFH}
 
 % The following macro is an adapted version of the corresponding KOMA-Script macro
@@ -376,7 +487,11 @@
 			\setparsizes{\z@}{\z@}{\z@\@plus 1fil}\par@updaterelative
 			\thispagestyle{title.BFH}
 			\vbox_to_ht:nn {\g__ptxcd_titleimage_ht_dim-\coverpagetopmargin}{
-				\box_use:N \g__ptxcd_logo_box\par
+				\makebox[\linewidth]{\leavevmode\box_use:N \g__ptxcd_logo_box\hfill\raisebox{\dim_eval:n {-\height+\box_ht:N \g__ptxcd_logo_box}}[0pt][0pt]{
+						\let\height\g__ptxcd_logo_height_dim
+						\g_ptxcd_partnlerlogo_tl
+					}}
+				\par
 				\vfill
 				%Check if title should be placed above or below the rule
 				\bool_gset_false:N \g__ptxcd_tmp_bool
@@ -504,22 +619,22 @@
 	\ifx\@subtitle\@empty\else{\medskip\usekomafont{subtitle}\@subtitle\par}\fi
 	\bigskip
 	\exp_args:NV \tl_if_eq:nnTF \g_ptxcd_pubType_tl {thesis} {
-		 \begin{tabular}{@{}p{0.25\linewidth}@{\quad}p{\dimexpr.75\linewidth-1em}}%
-			\ifx\@degreeprogramme\@empty\else
-				\GetTranslation{Degreeprogramme} &\@degreeprogramme\\
+		\begin{tabular}{@{}p{0.25\linewidth}@{\quad}p{\dimexpr.75\linewidth-1em}}%
+			\ifx\@degreeprogram\@empty\else
+			\GetTranslation{Degreeprogram} & \@degreeprogram \\
 			\fi
-			\GetTranslation{Author}  & \@author \\
+			\GetTranslation{Author}          & \@author          \\
 			\ifx\@advisor\@empty\else
-			\GetTranslation{Advisor}  & \@advisor \\
+			\GetTranslation{Advisor}         & \@advisor         \\
 			\fi
 			\ifx\@coadvisor\@empty\else
-				\GetTranslation{Co-advisor} &\@coadvisor\\
+			\GetTranslation{Co-advisor}      & \@coadvisor       \\
 			\fi
 			\ifx\@projectpartner\@empty\else
-				\GetTranslation{Project~partner} &\@projectpartner\\
+			\GetTranslation{Project~partner} & \@projectpartner  \\
 			\fi
 			\ifx\@expert\@empty\else
-				\GetTranslation{Expert} & \@expert\\
+			\GetTranslation{Expert}          & \@expert          \\
 			\fi
 		\end{tabular}\par\medskip
 	}{
@@ -535,7 +650,6 @@
 }
 
 \ExplSyntaxOff
-
 
 \providecommand*{\frontmatter}{%
 	\if@twoside\cleardoublepage\else\clearpage\fi
@@ -572,7 +686,7 @@
 	\begin{tabular}[#1]{#2}%
 		\rowcolor{BFH-tablehead}%
 		}{\end{tabular}}
-	
+
 %type dependent config
 \ExplSyntaxOn
 \file_if_exist_input:n {bfh-\g_ptxcd_pubType_tl.cfg}
@@ -608,6 +722,20 @@
 \providecommand*{\version}[1]{\def\@version{#1}}
 \version{}
 
+\providecommand{\titlefooterleft}[1]{\def\@titlefooterleft{#1}}
+\titlefooterleft{
+	\begin{tabular}[b]{@{}l@{}}
+		\ifx\@department\@empty\else
+		\bfhitemlabel\@department \\\par
+		\fi
+		\ifx\@institute\@empty\else
+		\bfhitemlabel\@institute
+		\fi
+	\end{tabular}
+}
+
+\providecommand{\titlefooterright}[1]{\def\@titlefooterright{#1}}
+\titlefooterright{}
 
 \endinput
 %end of package bfhlayout.sty
