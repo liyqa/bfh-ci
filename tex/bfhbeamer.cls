@@ -21,6 +21,7 @@
 \ExplSyntaxOff
 
 \PassOptionsToClass{aspectratio=169}{beamer}
+\PassOptionsToPackage{table}{xcolor}
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
 \ProcessKeysOptions{ptxcd/beamer}
@@ -56,6 +57,25 @@
 	\pgfpagesuselayout{3~on~1~with~notes}[a4paper,border~shrink=5mm]
 }
 \ExplSyntaxOff
+
+%% ============================== BFHtabular ==================================
+\colorlet{BFH-table}{BFH-LightGreen!10}
+\colorlet{BFH-tablehead}{BFH-LightGreen!50}
+\def\BFH@arraystretch{1.4}
+\def\BFH@arrayrulewidth{.08em}
+
+\newcommand*{\setupBFHtabular}{%
+	\rowcolors*{1}{BFH-table}{BFH-table}
+	\arrayrulecolor{white}%
+	\let\arraystretch\BFH@arraystretch%
+	\setlength{\arrayrulewidth}{\BFH@arrayrulewidth}%
+}
+
+\newenvironment{BFHtabular}[2][c]{%
+	\setupBFHtabular
+	\begin{tabular}[#1]{#2}%
+		\rowcolor{BFH-tablehead}%
+	}{\end{tabular}}
 
 
 \endinput
