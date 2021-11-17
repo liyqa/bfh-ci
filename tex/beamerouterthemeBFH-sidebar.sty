@@ -9,8 +9,10 @@
 
 \defbeamertemplate*{logo~in~sidebar}{BFH-sidebar}{
 	\box_if_empty:NT \g__ptxcd_sidebar_logo_box {
+		\cs_if_exist:NT \__ptxcd_set_logobox_A:N {
 		\__ptxcd_set_logobox_A:N \g__ptxcd_sidebar_logo_box
 		\box_gresize_to_wd:Nn \g__ptxcd_sidebar_logo_box {.06\paperwidth}
+		}
 	}
 	\makebox[\beamer@sidebarwidth][c]{%
 		\box_use:N \g__ptxcd_sidebar_logo_box
