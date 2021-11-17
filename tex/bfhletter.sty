@@ -21,7 +21,16 @@
 \LoadDictionary{bfhtranslations}
 
 \ExplSyntaxOn
-\setkomavar{fromlogo}{\includegraphics[height=19mm]{\g_ptxcd_letterlogofile_tl}}
+\file_if_exist:nTF {\g_ptxcd_letterlogofile_tl.pdf}
+{\setkomavar{fromlogo}{\includegraphics[height=19mm]{\g_ptxcd_letterlogofile_tl}}}
+{
+	\msg_new:nnnn {bfh-ci} {missing-bfhlogo}
+	{I~could~not~find~the~bfhlogo~package.}
+	{Please~have~a~look~at~the~bfh-ci~documentation~for~more~information~or~provide~an~alternative~using~the~logofile~option.}
+	\msg_warning:nn {bfh-ci} {missing-bfhlogo}
+}
+
+
 \ExplSyntaxOff
 
 \PassOptionsToPackage{pass}{geometry}
