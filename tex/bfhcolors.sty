@@ -6,7 +6,7 @@
 \tl_gset:Nn \g__ptxcd_colormode_tl {4CU}
 
 \keys_define:nn {ptxcd/colors} {
-	coated .bool_gset:N = \g_ptxcd_color_coated_bool,
+	coated .bool_gset:N = \g__ptxcd_color_coated_bool,
 	coated .default:n = true,
 	coated .initial:n = false,
 	colormode .choice:,
@@ -33,7 +33,7 @@
 	rgb .meta:n = {colormode=RGB},
 	cmyk .meta:n = {colormode = 4CU},
 	gray .meta:n = {colormode= SW},
-	demo .bool_gset:N = \g_ptxcd_color_demo_bool,
+	demo .bool_gset:N = \g__ptxcd_color_demo_bool,
 	demo .initial:n = false,
 	demo .default:n = true,
 }
@@ -41,7 +41,7 @@
 
 \RequirePackage{xcolor}
 
-\bool_if:NTF \g_ptxcd_color_coated_bool
+\bool_if:NTF \g__ptxcd_color_coated_bool
 %coated definitions
 {
 	% Primary colors
@@ -93,8 +93,7 @@
 }
 
 %Define the demo commands only if requested. Generally there's no use in defining these
-\bool_if:NT \g_ptxcd_color_demo_bool {
-	\newcommand\crule[1][black]{\textcolor{#1}{\rule{2em}{1em}}}
+\bool_if:NT \g__ptxcd_color_demo_bool {
 	\newcommand\colorBox[1]{\crule[#1]\hspace{0.5em}\texttt{#1}}
 	\newcommand\bfhcolorPalette[1]{%
 		\begin{tabular}{lll}
