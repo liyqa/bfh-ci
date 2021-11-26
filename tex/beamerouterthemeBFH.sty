@@ -37,7 +37,8 @@
 {%
 	\ifbeamercolorempty[bg]{frametitle}{}{\nointerlineskip}%
 	\@tempdima=\textwidth%
-	\begin{beamercolorbox}[sep=\z@,#1,wd=\the\@tempdima]{frametitle}
+	\advance\@tempdima by.6cm%
+	\begin{beamercolorbox}[sep=.3cm,#1,wd=\the\@tempdima]{frametitle}
 		\usebeamerfont{frametitle}%
 		\if@tempswa\else\csname beamer@fte#1\endcsname\fi%
 		\strut\insertframetitle\strut\par%
