@@ -3,6 +3,7 @@
 
 %% The package provides hooks for the execution of commands before or after loading files, classes or packages.
 \RequirePackage{l3keys2e}
+\PassOptionsToPackage{table}{xcolor}
 
 \RequirePackage{handoutWithNotes}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -23,7 +24,6 @@
 \ExplSyntaxOff
 
 \PassOptionsToClass{aspectratio=169}{beamer}
-\PassOptionsToPackage{table}{xcolor}
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
 \ProcessKeysOptions{ptxcd/beamer}
