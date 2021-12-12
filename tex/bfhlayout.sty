@@ -13,7 +13,6 @@
 \bool_new:N \g_ptxcd_margins_bool
 
 \keys_define:nn {ptxcd/layout} {
-	%twoside -> geometry + class
 	margins .choice:,
 	margins / typearea .code:n ={
 			\bool_gset_true:N \g_ptxcd_margins_bool
@@ -708,15 +707,15 @@
 \version{}
 
 \providecommand{\titlefooterleft}[1]{\def\@titlefooterleft{#1}}
-\titlefooterleft{
-	\begin{tabular}[b]{@{}l@{}}
+\titlefooterleft{%
+	\begin{tabular}[b]{@{}l@{}}%
 		\ifx\@department\@empty\else
 		\bfhitemlabel\@department \\\par
 		\fi
 		\ifx\@institute\@empty\else
 		\bfhitemlabel\@institute
 		\fi
-	\end{tabular}
+	\end{tabular}%
 }
 
 \providecommand{\titlefooterright}[1]{\def\@titlefooterright{#1}}
