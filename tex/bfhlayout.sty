@@ -49,6 +49,7 @@
 	type .choices:nn = {publication,thesis,beamerarticle} {\tl_gset_eq:NN \g_ptxcd_pubType_tl \l_keys_choice_tl},
 	type / intern .code:n = {\keys_set:nn {ptxcd/pub}  {titlepage=false}},
 	type / factsheet .code:n = \tl_gset:Nn  \g_ptxcd_pubType_tl {factsheet}\keys_set:nn {ptxcd/layout}  {margins=official}\KOMAoptions{titlepage=true},
+	type / projectproposal .code:n = \tl_gset:Nn  \g_ptxcd_pubType_tl {projectproposal}\keys_set:nn {ptxcd/layout}  {margins=official}\KOMAoptions{titlepage=false,parskip=half-},
 	type .initial:n = publication,
 	beamerarticle .meta:n = {type=beamerarticle},
 	landscape .bool_gset:N = \g_ptxcd_landscape_bool,
