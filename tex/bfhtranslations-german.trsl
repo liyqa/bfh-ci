@@ -1,6 +1,4 @@
-% this is file bfhtranslations-german.trsl
-\ProvideDictionaryFor{German}{bfhtranslations}[2021.02.06]
-%%
+\ProvideDictionaryFor{German}{bfhtranslations}[2021/12/15]
 %% ==== Translations for 
 \ProvideDictTranslation{Learning Objectives}{Lernziele}
 \ProvideDictTranslation{learning objectives}{Lernziele}
@@ -61,4 +59,4 @@
 %% ==== Translations for ....
 %\ProvideDictTranslation{key}{value}
 %%
-%%
+\endinput% End of file bfhtranslations-german.trsl
