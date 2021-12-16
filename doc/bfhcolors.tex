@@ -1,0 +1,43 @@
+\documentclass[titlepage=false,parskip=half-]{bfhpub}
+
+\title{BFH-CI: The \pkg{bfhcolors} package}
+\date{2021-12-16}
+\author{Marei Peischl <marei@peitex.de>}
+
+%Helper macros for the documentation
+\newcommand*{\pkg}[1]{\texttt{#1}}
+\newcommand{\opt}[1]{\texttt{#1}}
+\newcommand\BFHcolorBox[1]{\textcolor{#1}{\rule{2em}{1em}}\hspace{0.5em}#1}
+\begin{document}
+\maketitle
+\section{Abstract}
+The package \pkg{bfhcolors} provides a BFH specific color palette based on the \pkg{xcolor} package.
+
+
+\section{Available Colors}
+
+The following table shows all by \pkg{bfhcolors} defined colors. For their usage please have a look at the \pkg{xcolor} documentation.
+
+\begin{tabular}{@{}lll}
+	\BFHcolorBox{BFH-DarkBlue}   & \BFHcolorBox{BFH-MediumBlue}   & \BFHcolorBox{BFH-LightBlue}   \\
+	\BFHcolorBox{BFH-DarkGreen}  & \BFHcolorBox{BFH-MediumGreen}  & \BFHcolorBox{BFH-LightGreen}  \\
+	\BFHcolorBox{BFH-DarkPurple} & \BFHcolorBox{BFH-MediumPurple} & \BFHcolorBox{BFH-LightPurple} \\
+	\BFHcolorBox{BFH-DarkOcher}  & \BFHcolorBox{BFH-MediumOcher}  & \BFHcolorBox{BFH-LightOcher}  \\
+	\BFHcolorBox{BFH-DarkRed}    & \BFHcolorBox{BFH-MediumRed}    & \BFHcolorBox{BFH-LightRed}    \\[1em]
+	\BFHcolorBox{BFH-Orange} &\BFHcolorBox{BFH-Gray}
+\end{tabular}
+
+
+\section{Package Options}
+
+The \opt{colormode} option can be used to select the correct definitions for the output.
+The names match the design guideline.
+
+\begin{description}
+	\item[colormode=4CU] 4 colors uncoated paper (default)
+	\item[colormode=4CC] 4 colors coated paper
+	\item[colorode=RGB] RGB colors for screens or beamer presentations
+	\item[colormode=SW] grayscale for internal documents
+\end{description}
+
+\end{document}

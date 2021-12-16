@@ -33,9 +33,6 @@
 	rgb .meta:n = {colormode=RGB},
 	cmyk .meta:n = {colormode = 4CU},
 	gray .meta:n = {colormode= SW},
-	demo .bool_gset:N = \g__ptxcd_color_demo_bool,
-	demo .initial:n = false,
-	demo .default:n = true,
 }
 \ProcessKeysOptions{ptxcd/colors}
 
@@ -91,23 +88,5 @@
 		MediumRed,210,90,80/0,.75,.6,.1;%
 		LightRed,255,145,125/.05,.5,.45,.05}%
 }
-
-%Define the demo commands only if requested. Generally there's no use in defining these
-\bool_if:NT \g__ptxcd_color_demo_bool {
-	\newcommand\colorBox[1]{\crule[#1]\hspace{0.5em}\texttt{#1}}
-	\newcommand\bfhcolorPalette[1]{%
-		\begin{tabular}{lll}
-			\colorBox{BFH-DarkBlue}   & \colorBox{BFH-MediumBlue}   & \colorBox{BFH-LightBlue}   \\
-			\colorBox{BFH-DarkGreen}  & \colorBox{BFH-MediumGreen}  & \colorBox{BFH-LightGreen}  \\
-			\colorBox{BFH-DarkPurple} & \colorBox{BFH-MediumPurple} & \colorBox{BFH-LightPurple} \\
-			\colorBox{BFH-DarkOcher}  & \colorBox{BFH-MediumOcher}  & \colorBox{BFH-LightOcher}  \\
-			\colorBox{BFH-DarkRed}    & \colorBox{BFH-MediumRed}    & \colorBox{BFH-LightRed}    \\[1em]
-			\colorBox{BFH-Orange}     & \colorBox{BFH-Gray}         &                            \\
-		\end{tabular}
-	}
-}
-
-\colorlet{BFH-table}{BFH-LightGreen!10}
-\colorlet{BFH-tablehead}{BFH-LightGreen!50}
 
 \endinput
