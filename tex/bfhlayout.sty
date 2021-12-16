@@ -331,8 +331,8 @@
 	}
 }
 
-\tl_new:N \g_ptxcd_partnlerlogo_tl
-\newcommand{\partnerlogo}[1]{\tl_gset:Nn \g_ptxcd_partnlerlogo_tl {#1}}
+\tl_new:N \g_ptxcd_partnerlogo_tl
+\newcommand{\partnerlogo}[1]{\tl_gset:Nn \g_ptxcd_partnerlogo_tl {#1}}
 
 \dim_new:N \g__ptxcd_titleimage_ht_dim
 
@@ -432,14 +432,17 @@
 	foreground,
 	align=tr,
 	hoffset=\oddsidemargin+1in+\textwidth,
-	voffset=\coverpagetopmargin,
+	voffset=\coverpagetopmargin+\ht\strutbox,
 	width=\textwidth - \box_wd:N \g__ptxcd_logo_box,
 	height=\box_ht:N \g__ptxcd_logo_box,
-	%width=\paperwidth,height=\g_ptxcd_rule_height_dim,
-	contents={
-			\makebox[\layerwidth][r]{	\let\width\layerwidth
-				\let\height\layerheight\g_ptxcd_partnlerlogo_tl}
-		}
+	contents={%
+			\putUL{%
+			\makebox[\layerwidth][r]{%
+				\let\width\layerwidth
+				\let\height\layerheight
+				\g_ptxcd_partnerlogo_tl}%
+		}%
+	}%
 ]{title.BFH.partnerlogo}
 
 \DeclareNewPageStyleByLayers{title.BFH}{title.BFH.rule,title.BFH.image,title.BFH.footer}
@@ -489,7 +492,7 @@
 			\vbox_to_ht:nn {\g__ptxcd_titleimage_ht_dim-\coverpagetopmargin}{
 				\makebox[\linewidth]{\leavevmode\box_use:N \g__ptxcd_logo_box\hfill\raisebox{\dim_eval:n {-\height+\box_ht:N \g__ptxcd_logo_box}}[0pt][0pt]{
 						\let\height\g__ptxcd_logo_height_dim
-						\g_ptxcd_partnlerlogo_tl
+						\g_ptxcd_partnerlogo_tl
 					}}
 				\par
 				\vfill
