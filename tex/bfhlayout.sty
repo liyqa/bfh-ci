@@ -668,27 +668,9 @@
 	\@mainmatterfalse
 }
 
-%% ============================== BFHtabular ==================================
-\colorlet{BFH-table}{BFH-LightGreen!10}
-\colorlet{BFH-tablehead}{BFH-LightGreen!50}
-\def\BFH@arraystretch{1.4}
-\def\BFH@arrayrulewidth{.08em}
-
-\newcommand*{\setupBFHtabular}{%
-	\rowcolors*{1}{BFH-table}{BFH-table}
-	\arrayrulecolor{white}%
-	\let\arraystretch\BFH@arraystretch%
-	\setlength{\arrayrulewidth}{\BFH@arrayrulewidth}%
-}
-
-\newenvironment{BFHtabular}[2][c]{%
-	\setupBFHtabular
-	\begin{tabular}[#1]{#2}%
-		\rowcolor{BFH-tablehead}%
-		}{\end{tabular}}
-
 %type dependent config
 \ExplSyntaxOn
+\input{bfh-layout-tabular.cfg}
 \file_if_exist_input:n {bfh-\g_ptxcd_pubType_tl.cfg}
 \ExplSyntaxOff
 
