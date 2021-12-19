@@ -4,7 +4,8 @@
 \documentclass[
 	invert-title=true,
 	titlepage=false,
-	titleimage-ratio=13
+	titleimage-ratio=13,
+	parskip=half-
 ]{bfhpub}				% KOMA-script report
 %---------------------------------------------------------------------------
 %---------------------------------------------------------------------------
@@ -33,32 +34,29 @@
 ]{hyperref}
 
 \usepackage{multicol}
-\usepackage{bfhboxes}
 
 \newcommand*{\pkg}[1]{\texttt{#1}}
 \newcommand*{\cls}[1]{\texttt{#1}}
 \newcommand*{\code}[1]{\texttt{#1}}
 
-\colorlet{BFH-Title}{white}
+\LoadBFHModule{boxes}
 
 \begin{document}
-\setlength{\parskip}{0pt}
-\setlength{\parindent}{0pt}
-  %----------------  BFH tile page   -----------------------------------------
-  \title{The Title}
-  \subtitle{Some Subtitle}
-  \author{The Author}
-  \subject{Subject}
+%----------------  BFH tile page   -----------------------------------------
+\title{The Title}
+\subtitle{Some Subtitle}
+\author{The Author}
+\subject{Subject}
 %  \publishers{publishers}
-  \institution{Bern University of Applied Sciences}
-  \department{Technik und Informatik}
-  \institute{Mikro- und Medizintechnik}
-  \version{0.1}
-  %The starred variant will automatically scale and clip the image. the non-starred one will allow you to set the size yourself
+\institution{Bern University of Applied Sciences}
+\department{Technik und Informatik}
+\institute{Mikro- und Medizintechnik}
+\version{0.1}
+%The starred variant will automatically scale and clip the image. the non-starred one will allow you to set the size yourself
 %  \titlegraphic*{\includegraphics{example-image}}
   
-  \maketitle
-  %------------ TABLEOFCONTENTS ---------------
+\maketitle
+%------------ TABLEOFCONTENTS ---------------
 %  \tableofcontents
 
 \section*{Abstract}

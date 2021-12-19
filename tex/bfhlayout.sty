@@ -634,6 +634,7 @@
 	\setparsizes{\z@}{\z@}{\z@\@plus 1fil}\par@updaterelative
 	\thispagestyle{title.BFH}
 	\hbox_gset:Nn \g__ptxcd_title_box {
+		\bool_if:NT \g__ptxcd_title_inverted_bool {\colorlet{BFH-Title}{white}}
 		\parbox{\textwidth}{
 			\__ptxcd_print_title:
 		}
