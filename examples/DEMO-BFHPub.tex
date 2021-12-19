@@ -27,7 +27,7 @@
 
 \newcommand\BFHcolorBox[1]{\textcolor{#1}{\rule{2em}{1em}}\hspace{0.5em}#1}
 
-\LoadBFHModule{terminal,boxes}
+\LoadBFHModule{terminal,boxes,rules}
 
 %\tcbuselibrary{minted}
 \begin{document}
@@ -168,6 +168,7 @@ Currently there are 3 Modules prepared:
 	\item listings
 	\item terminal
 	\item boxes
+	\item rules
 \end{itemize}
 
 The corresponding filenames following the structure \file{bfh-layout-<modulename>.cfg}. User defined modules can be added.
@@ -290,6 +291,7 @@ Please pay attention to the fact that the current implementation to change the p
 \subsubsection{terminal using minted}
 
 This section is commented because minted has to be set up to use it.
+In case this should be used minted has been loaded before the terminal module.
 
 %\tcbset{listing engine=minted}
 %\begin{multicols}{2}
@@ -438,5 +440,13 @@ The box without the color option falls back to default color box in BFH medium g
 	A processing box.
 \end{bfhProcessingBox}
 
+\subsection{rules module}
+The rules module adds user macros to create separation rules as described in the CI guideline.
+
+\begin{verbatim}
+	\BFHrule[optional length]
+\end{verbatim}
+
+\BFHrule
 
 \end{document}
