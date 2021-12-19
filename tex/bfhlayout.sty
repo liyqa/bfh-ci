@@ -671,9 +671,21 @@
 	\@mainmatterfalse
 }
 
-%type dependent config
+
 \ExplSyntaxOn
-\input{bfh-layout-tabular.cfg}
+\msg_new:nnn {bfhlayout} {module-not-found} {
+	You~tried~to~load~the~BFH~layout~module~#1.\\
+	I~could~not~find~a~file~named~bfh-layout-#1.cfg.
+}
+
+\newcommand*\LoadBFHModule[1]{
+	\clist_map_inline:nn {#1} {
+		\file_if_exist_input:nF {bfh-layout-##1.cfg}
+			{\msg_error:nnn {bfhlayout} {module-not-found} {##1}}
+	}
+}
+\LoadBFHModule{tabular}
+%type dependent config
 \file_if_exist_input:n {bfh-\g_ptxcd_pubType_tl.cfg}
 \ExplSyntaxOff
 
