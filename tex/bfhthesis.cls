@@ -81,17 +81,13 @@
 \PassOptionsToPackage{type=thesis}{bfhlayout}
 \RequirePackage{bfhlayout}
 
-\def\advisor#1{\def\@advisor{#1}}
-\advisor{}
-\def\coadvisor#1{\def\@coadvisor{#1}}
-\coadvisor{}
-\def\projectpartner#1{\def\@projectpartner{#1}}
-\projectpartner{}
-\def\expert#1{\def\@expert{#1}}
-\expert{}
-\def\degreeprogram#1{\def\@degreeprogram{#1}}
-\degreeprogram{}
 
+\clist_map_inline:nn {advisor, coadvisor, projectpartner, expert, degreeprogram} {
+	\cs_if_exist:cF {#1}	{
+		\cs_new_nopar:cpn {#1}  ##1 {\exp_args:Nc \def {@#1} {##1}}
+		\use:c {#1} {}
+	}
+}
 \ExplSyntaxOff
 
 \providecommand{\doade}{German}
