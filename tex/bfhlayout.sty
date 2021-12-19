@@ -710,13 +710,19 @@
 	I~could~not~find~a~file~named~bfh-layout-#1.cfg.
 }
 
+\seq_new:N \g__ptxcd_module_seq
+
 \newcommand*\LoadBFHModule[1]{
 	\clist_map_inline:nn {#1} {
-		\file_if_exist_input:nF {bfh-layout-##1.cfg}
-			{\msg_error:nnn {bfhlayout} {module-not-found} {##1}}
+		\seq_if_in:NnF \g__ptxcd_module_seq {##1} {
+			\file_if_exist_input:nF {bfh-layout-##1.cfg}
+				{\msg_error:nnn {bfhlayout} {module-not-found} {##1}}
+			\seq_gpush:Nn \g__ptxcd_module_seq {##1}
+		}
 	}
 }
-\LoadBFHModule{tabular}
+
+\LoadBFHModule{tabular,rules}
 %type dependent config
 \file_if_exist_input:n {bfh-\g_ptxcd_pubType_tl.cfg}
 \ExplSyntaxOff

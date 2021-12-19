@@ -28,13 +28,14 @@
 %%
 %% ============================================================================
 %%
-\ProvidesPackage{beamerinnerthemeBFH}[2021/12/16 v2.0.0 BFH-CI beamer inner theme, CI of Bern University of Applied Sciences]
+\ProvidesExplPackage{beamerinnerthemeBFH}{2021/12/16}{2.0.0}{BFH-CI beamer inner theme, CI of Bern University of Applied Sciences}
 
 \RequirePackage{l3keys2e}
 
 \mode<presentation>
 
 \RequirePackage{trimclip}
+
 
 \keys_define:nn {ptxcd/beamer/inner} {
 	authorontitle .bool_gset:N = \g_ptxcd_authorontitle_bool,
@@ -455,6 +456,7 @@
 \def\lecturepage{
 	\ifbeamer@inframe\usebeamertemplate*{lecture~page}\else\frame[plain]{\usebeamertemplate*{lecture~page}}\fi
 }
+
 
 \mode<all>
 
