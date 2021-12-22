@@ -40,6 +40,12 @@
 \ProvideDictTranslation{bfh}{BFH}
 \ProvideDictTranslation{bfhti}{Technik und Informatik} % Departement TI
 %%
+%% === Translations for project proposal dates
+\ProvideDictTranslation{Start of project}{Projektbeginn}
+\ProvideDictTranslation{Submission preliminary study}{Abgabe Vorstudie}
+\ProvideDictTranslation{Submission thesis}{Abgabe Bericht}
+\ProvideDictTranslation{Project presentation}{Präsentation}
+%%
 %% ==== Translations for Exams
 \ProvideDictTranslation{bfhproblem}{Aufgabe}% Problem, question or exercise?
 \ProvideDictTranslation{bfhexamid}{Klausur-ID} % Student-ID
