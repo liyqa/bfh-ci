@@ -1,3 +1,13 @@
+%% This is file `bfhlettersize9.5pt.clo' version 2.0.0 (2021/12/16),
+%% it is part of
+%% BFH-CI -- Corporate Design for Bern University of Applied Sciences
+%% ----------------------------------------------------------------------------
+%%
+%%  Copyright (C) 2021 by
+%%      Marei Peischl <marei@peitex.de>
+%%      Andreas Habegger <andreas.habegger@bfh.ch>
+%%
+%% ============================================================================
 \ProvidesFile{%
 	bfhlettersize9.5pt.clo%
 }[bfhletter font size class option]
@@ -94,4 +104,4 @@
 \@listi
 \endinput
 %%
-%% End of file `tudalettersize10pt.clo'.
+%% End of file `bfhlettersize9.5pt.clo'.

@@ -1,8 +1,36 @@
-\def\fileversion{0.01}
-\def\filedate{2021/06/06}
+%% This is file `bfhsciposter.cls' version 2.0.0 (2021/12/16),
+%% it is part of
+%% BFH-CI -- Corporate Design for Bern University of Applied Sciences
+%% ----------------------------------------------------------------------------
+%%
+%%  Copyright (C) 2021 by
+%%      Marei Peischl <marei@peitex.de>
+%%      Andreas Habegger <andreas.habegger@bfh.ch>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <bfh-ci@peitex.de>
+%%   Andreas Habegger <andreas.habegger@bfh.ch>
+%%
+%% The development respository can be found at
+%% https://gitlab.ti.bfh.ch/bfh-latex/bfh-ci/
+%% Please use the issue tracker for feedback!
+%%
+%% ============================================================================
+%%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplPackage{bfhsciposter}{\filedate}{\fileversion}{Scientific poster layout of BFH}
+\ProvidesExplPackage{bfhsciposter}{2021/12/16}{2.0.0}{Scientific poster layout of BFH}
 
 \RequirePackage{l3keys2e}
 \prop_new:N \g_ptxcd_clsopts_prop
@@ -528,6 +556,20 @@
 	every~ box~ on~ layer~ 3/.style={reset,\g_ptxcd_boxstyle_tl -inner},
 	every~ box~ on~ layer~ 4/.style={reset,\g_ptxcd_boxstyle_tl -inner},
 }
+
+
+\msg_new:nnn {bfhsciposter} {module-not-found} {
+	You~tried~to~load~the~BFH~layout~module~#1.\\
+	I~could~not~find~a~file~named~bfh-layout-#1.cfg.
+}
+
+\newcommand*\LoadBFHModule[1]{
+	\clist_map_inline:nn {#1} {
+		\file_if_exist_input:nF {bfh-layout-##1.cfg}
+		{\msg_error:nnn {bfhsciposter} {module-not-found} {##1}}
+	}
+}
+\LoadBFHModule{tabular}
 
 \file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}
 

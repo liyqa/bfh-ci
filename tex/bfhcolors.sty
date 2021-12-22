@@ -1,12 +1,42 @@
+%% This is file `bfhcolors.sty' version 2.0.0 (2021/12/16),
+%% it is part of
+%% BFH-CI -- Corporate Design for Bern University of Applied Sciences
+%% ----------------------------------------------------------------------------
+%%
+%%  Copyright (C) 2021 by
+%%      Marei Peischl <marei@peitex.de>
+%%      Andreas HABEGGER <andreas.habegger@bfh.ch>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <bfh-ci@peitex.de>
+%%   Andreas Habegger <andreas.habegger@bfh.ch>
+%%
+%% The development respository can be found at
+%% https://gitlab.ti.bfh.ch/bfh-latex/bfh-ci/
+%% Please use the issue tracker for feedback!
+%%
+%% ============================================================================
+%%
 \RequirePackage{expl3}
-\ProvidesExplPackage{bfhcolors}{2021/06/14}{2.0}{color setup for bfh-ci, CI of Bern Universitry of Applied Sciences}
+\ProvidesExplPackage{bfhcolors}{2021/12/16}{2.0.0}{color setup for BFH-CI, CI of Bern Universitry of Applied Sciences}
 
 \RequirePackage{l3keys2e}
 \tl_new:N \g__ptxcd_colormode_tl
 \tl_gset:Nn \g__ptxcd_colormode_tl {4CU}
 
 \keys_define:nn {ptxcd/colors} {
-	coated .bool_gset:N = \g_ptxcd_color_coated_bool,
+	coated .bool_gset:N = \g__ptxcd_color_coated_bool,
 	coated .default:n = true,
 	coated .initial:n = false,
 	colormode .choice:,
@@ -33,15 +63,12 @@
 	rgb .meta:n = {colormode=RGB},
 	cmyk .meta:n = {colormode = 4CU},
 	gray .meta:n = {colormode= SW},
-	demo .bool_gset:N = \g_ptxcd_color_demo_bool,
-	demo .initial:n = false,
-	demo .default:n = true,
 }
 \ProcessKeysOptions{ptxcd/colors}
 
 \RequirePackage{xcolor}
 
-\bool_if:NTF \g_ptxcd_color_coated_bool
+\bool_if:NTF \g__ptxcd_color_coated_bool
 %coated definitions
 {
 	% Primary colors
@@ -91,24 +118,5 @@
 		MediumRed,210,90,80/0,.75,.6,.1;%
 		LightRed,255,145,125/.05,.5,.45,.05}%
 }
-
-%Define the demo commands only if requested. Generally there's no use in defining these
-\bool_if:NT \g_ptxcd_color_demo_bool {
-	\newcommand\crule[1][black]{\textcolor{#1}{\rule{2em}{1em}}}
-	\newcommand\colorBox[1]{\crule[#1]\hspace{0.5em}\texttt{#1}}
-	\newcommand\bfhcolorPalette[1]{%
-		\begin{tabular}{lll}
-			\colorBox{BFH-DarkBlue}   & \colorBox{BFH-MediumBlue}   & \colorBox{BFH-LightBlue}   \\
-			\colorBox{BFH-DarkGreen}  & \colorBox{BFH-MediumGreen}  & \colorBox{BFH-LightGreen}  \\
-			\colorBox{BFH-DarkPurple} & \colorBox{BFH-MediumPurple} & \colorBox{BFH-LightPurple} \\
-			\colorBox{BFH-DarkOcher}  & \colorBox{BFH-MediumOcher}  & \colorBox{BFH-LightOcher}  \\
-			\colorBox{BFH-DarkRed}    & \colorBox{BFH-MediumRed}    & \colorBox{BFH-LightRed}    \\[1em]
-			\colorBox{BFH-Orange}     & \colorBox{BFH-Gray}         &                            \\
-		\end{tabular}
-	}
-}
-
-\colorlet{BFH-table}{BFH-LightGreen!10}
-\colorlet{BFH-tablehead}{BFH-LightGreen!50}
 
 \endinput

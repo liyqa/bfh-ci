@@ -1,3 +1,35 @@
+%% This is file `bfhlayout.sty' version 2.0.0 (2021/12/16),
+%% it is part of
+%% BFH-CI -- Corporate Design for Bern University of Applied Sciences
+%% ----------------------------------------------------------------------------
+%%
+%%  Copyright (C) 2021 by
+%%      Marei Peischl <marei@peitex.de>
+%%      Andreas Habegger <andreas.habegger@bfh.ch>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <bfh-ci@peitex.de>
+%%   Andreas Habegger <andreas.habegger@bfh.ch>
+%%
+%% The development respository can be found at
+%% https://gitlab.ti.bfh.ch/bfh-latex/bfh-ci/
+%% Please use the issue tracker for feedback!
+%%
+%% ============================================================================
+%%
+\def\fileversion{2.0.0}
+\def\filedate{2021/12/16}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{bfhlayout}[2021/08/17 -- v1.2.4 BFH style package (layout)]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -13,7 +45,6 @@
 \bool_new:N \g_ptxcd_margins_bool
 
 \keys_define:nn {ptxcd/layout} {
-	%twoside -> geometry + class
 	margins .choice:,
 	margins / typearea .code:n ={
 			\bool_gset_true:N \g_ptxcd_margins_bool
@@ -50,6 +81,7 @@
 	type .choices:nn = {publication,thesis,beamerarticle} {\tl_gset_eq:NN \g_ptxcd_pubType_tl \l_keys_choice_tl},
 	type / intern .code:n = {\keys_set:nn {ptxcd/pub}  {titlepage=false}},
 	type / factsheet .code:n = \tl_gset:Nn  \g_ptxcd_pubType_tl {factsheet}\keys_set:nn {ptxcd/layout}  {margins=official}\KOMAoptions{titlepage=true},
+	type / projectproposal .code:n = \tl_gset:Nn  \g_ptxcd_pubType_tl {projectproposal}\keys_set:nn {ptxcd/layout}  {margins=official}\KOMAoptions{titlepage=false,parskip=half-},
 	type .initial:n = publication,
 	beamerarticle .meta:n = {type=beamerarticle},
 	landscape .bool_gset:N = \g_ptxcd_landscape_bool,
@@ -518,7 +550,7 @@
 				\skip_vertical:n {\coverpagetopmargin}
 				\__ptxcd_print_title:
 			}
-			\let\@thanks\@empty
+			\@thanks\let\@thanks\@empty
 			\if@twoside
 				\@tempswatrue
 				\if@tempswa
@@ -602,6 +634,7 @@
 	\setparsizes{\z@}{\z@}{\z@\@plus 1fil}\par@updaterelative
 	\thispagestyle{title.BFH}
 	\hbox_gset:Nn \g__ptxcd_title_box {
+		\bool_if:NT \g__ptxcd_title_inverted_bool {\colorlet{BFH-Title}{white}}
 		\parbox{\textwidth}{
 			\__ptxcd_print_title:
 		}
@@ -671,9 +704,27 @@
 	\@mainmatterfalse
 }
 
-%type dependent config
+
 \ExplSyntaxOn
-\input{bfh-layout-tabular.cfg}
+\msg_new:nnn {bfhlayout} {module-not-found} {
+	You~tried~to~load~the~BFH~layout~module~#1.\\
+	I~could~not~find~a~file~named~bfh-layout-#1.cfg.
+}
+
+\seq_new:N \g__ptxcd_module_seq
+
+\newcommand*\LoadBFHModule[1]{
+	\clist_map_inline:nn {#1} {
+		\seq_if_in:NnF \g__ptxcd_module_seq {##1} {
+			\file_if_exist_input:nF {bfh-layout-##1.cfg}
+				{\msg_error:nnn {bfhlayout} {module-not-found} {##1}}
+			\seq_gpush:Nn \g__ptxcd_module_seq {##1}
+		}
+	}
+}
+
+\LoadBFHModule{tabular,rules}
+%type dependent config
 \file_if_exist_input:n {bfh-\g_ptxcd_pubType_tl.cfg}
 \ExplSyntaxOff
 
@@ -708,15 +759,15 @@
 \version{}
 
 \providecommand{\titlefooterleft}[1]{\def\@titlefooterleft{#1}}
-\titlefooterleft{
-	\begin{tabular}[b]{@{}l@{}}
+\titlefooterleft{%
+	\begin{tabular}[b]{@{}l@{}}%
 		\ifx\@department\@empty\else
 		\bfhitemlabel\@department \\\par
 		\fi
 		\ifx\@institute\@empty\else
 		\bfhitemlabel\@institute
 		\fi
-	\end{tabular}
+	\end{tabular}%
 }
 
 \providecommand{\titlefooterright}[1]{\def\@titlefooterright{#1}}

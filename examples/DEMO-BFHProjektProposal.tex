@@ -1,0 +1,75 @@
+\documentclass[
+	trilingual,
+	type=projectproposal,
+	twocolumn
+]{bfhpub}
+% Include Packages
+\usepackage[french,ngerman,main=english]{babel}
+
+\begin{document}
+
+\title{BFH projectproposal demo}
+\subject{Das ist ein Teaser auf dem Titelblatt. Inveniat odis vid quist eos ut
+	odicidi psandaest, omnis ex et re laborep eribusamet es ulluptaquia
+	suntur se nihic in eum dero eossit, nihil imaximi llatus repta.}
+
+\department{Leistungsbereich oder Organisationseinheit}
+\titlefooterright{Homepage}
+
+\advisor{Prof. Dr. S. Smart}
+\coadvisor{Dr. M. Smart}
+\expert{EXPERT NAME}
+\projectpartner{COMPANY NAME}
+
+%
+\projectstartdate{24. Dezember 2000}
+\studysubmissiondate{24. Dezember 2000}
+\reportsubmissiondate{24. Dezember 2000}
+\presentationdate{Prüfungs/Präsentationsdatum}
+
+
+\begin{ProjectDescription}
+\section{Projektbeschreibung}
+Es sollen Testverfahren ausgearbeitet und anhand einer konkreten Anwendung überprüft werden, um die Echtzeitfähigkeit eines Linux basierten Embedded Systems zu charakte-risieren\cite{lamport94}. Zur Realisierung der Echtzeitfähigkeit im Linux Kernel wurden verschiedene Echtzeit-Patches entwickelt. Seit 2020 ist der RT Patch in der Kernel-Mainline.
+Weiter soll untersucht werden, ob und wann es sinnvoll ist ein Embedded Linux System mit einem Echtzeitbetriebssystem zu ergänzen.
+\end{ProjectDescription}
+
+\maketitle
+
+\section{Projektziele}
+\begin{itemize}
+	\item In Betrieb nehmen der STM32MP1 basierten Entwicklungsplattform.
+	\item Testkriterien für die Charakterisierung festlegen.
+	\item Schnittstelle zur konkreten Testanwendung festlegen und umsetzen.
+	\item Linux System mit RT Patch und einer Echtzeitanwendung realisieren.
+\end{itemize}
+
+\vfill 
+
+\includegraphics[width=\linewidth]{example-image}
+\par\nointerlineskip\BFHrule
+
+\newpage
+\begin{thebibliography}{9}
+	
+	\bibitem{lamport94}
+	Leslie Lamport,
+	\textit{\LaTeX: a document preparation system},
+	Addison Wesley, Massachusetts,
+	2nd edition,
+	1994.
+	
+\end{thebibliography}
+
+\vfill
+\DisplayCompetenceRatingChart{
+	Experimental=2,
+	Mechanical=3,
+	Programming=1,
+	Electrical=2,
+	Conceptual=6
+}
+
+
+
+\end{document}

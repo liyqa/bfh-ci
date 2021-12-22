@@ -1,11 +1,39 @@
+%% This is file `bfhbeamer.cls' version 2.0.0 (2021/12/16),
+%% it is part of
+%% BFH-CI -- Corporate Design for Bern University of Applied Sciences
+%% ----------------------------------------------------------------------------
+%%
+%%  Copyright (C) 2021 by
+%%      Marei Peischl <marei@peitex.de>
+%%      Andreas Habegger <andreas.habegger@bfh.ch>
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainers of this work are
+%%   Marei Peischl <bfh-ci@peitex.de>
+%%   Andreas Habegger <andreas.habegger@bfh.ch>
+%%
+%% The development respository can be found at
+%% https://gitlab.ti.bfh.ch/bfh-latex/bfh-ci/
+%% Please use the issue tracker for feedback!
+%%
+%% ============================================================================
+%%
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{bfhbeamer}[2021/02/07 BFH beamer class]
+\ProvidesClass{bfhbeamer}[2021/12/16 v2.0.0 BFH-CI beamer layout, CI of Bern University of Applied Sciences]
 
-%% The package provides hooks for the execution of commands before or after loading files, classes or packages.
 \RequirePackage{l3keys2e}
 \PassOptionsToPackage{table}{xcolor}
 
-\RequirePackage{handoutWithNotes}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Option Processing START
 
@@ -58,8 +86,22 @@
 	\RequirePackage{handoutWithNotes}
 	\pgfpagesuselayout{3~on~1~with~notes}[a4paper,border~shrink=5mm]
 }
+
+
+\msg_new:nnn {bfhbeamer} {module-not-found} {
+	You~tried~to~load~the~BFH~layout~module~#1.\\
+	I~could~not~find~a~file~named~bfh-layout-#1.cfg.
+}
+
+\newcommand*\LoadBFHModule[1]{
+	\clist_map_inline:nn {#1} {
+		\file_if_exist_input:nF {bfh-layout-##1.cfg}
+		{\msg_error:nnn {bfhbeamer} {module-not-found} {##1}}
+	}
+}
+
 \ExplSyntaxOff
 
-\input{bfh-layout-tabular.cfg}
+\LoadBFHModule{tabular}
 
 \endinput
