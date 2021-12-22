@@ -74,8 +74,13 @@ Due to trademark restrictions we may not provide access to the logo files for us
 	* bfh-layout-boxes.cfg – tcolorbox layouts for BFH-CI
 	* bfh-layout-listings.cfg – style listings using the listings package
 	* bfh-layout-terminal.cfg – terminal layouts based on tcolorbox
-     
 
+## Translations
+BFH-CI uses the translations package to provide translations for specific elements including the text marks on the logo. The translations are provided in separate files.
+
+- bfhtranslations-english.trsl
+- bfhtranslations-german.trsl
+- bfhtranslations-french.trsl
 
 # Version History
 
