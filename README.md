@@ -1,21 +1,82 @@
-# The BFH LaTeX CI
-Document Classes, Packages and Templates Project
+# BFH-CI – Corporate Design LaTeX Templates for Bern University of Applied Sciences
 
-## Company
-Bern University of Applied Sciences --  Department of Engineering and Information Technology 
+Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021
 
-## Author(s)
- * Andreas HABEGGER <andreas.habegger@bfh.ch>
+bfh 2021/12/16 v2.0.0
 
-## Purpose
-This Git repository hosts the devolopment of LaTeX document classes, packages, and templates for use at the Bern University of Applied Sciences (BFH) in Switzerland.
+***************************************************************************
 
-## Create 
- * BFH-CI:
- ```bash
-  CI_VERSION=0.0.2; git archive HEAD --prefix=tex/latex/bfh-ci/ tex/* --format=zip -o bfh-ci_v${CI_VERSION}zip
- ```
- * EXAMPLES:
- ```bash
-  CI_VERSION=0.0.2; git archive HEAD --prefix=doc/latex/bfh-ci/examples/  --format=zip -o ../bfh-examples_v${CI_VERSION}.zip 
- ```
+This material is subject to the LaTeX Project Public License version 1.3c
+or later. See http://www.latex-project.org/lppl.txt for details.
+
+***************************************************************************
+
+[Link to the GitLab repository](https://gitlab.ti.bfh.ch/bfh-latex/bfh-ci/)
+
+## Summary
+The BFH-CI bundle provides a possibility to use the Corporate Design of BFH with LaTeX.
+Therefore it contains classes as well as some helper packages and config files together with some demo files. 
+
+The extended version of the documentation can be found online at https://latex.ti.bfh.ch.
+
+## Installation 
+Hopefully BFH-CI will become part of the popular TeX distributions. It will be possible to install the templates using TeX Live Manager or the MikTeX Console. An update of other packages might be required as well.
+
+In case you dont have any installed TeX system the following links might be useful:
+- Windows/Linux https://tug.org/texlive/acquire-netinstall.html
+- MacTeX  http://tug.org/mactex/
+
+### Logos
+Due to trademark restrictions we may not provide access to the logo files for users other than BFH members. Installation instructions for the logo can be found at https://latex.ti.bfh.ch. In case the bfhlogo package can't be found the templates are configured to work without a logo file.
+
+## Included files
+
+## Template/Demo files
+
+- DEMO-BFHPub.tex loading bfhpub.cls Includes the basic documentation of BFH-CI and the extension modules.
+	
+	bfhpub.cls also provides two variants as shown in 
+	* DEMO-BFHFactsheet.tex 
+	*  DEMO-BFHProjektProposal.tex 
+	These load a type specific config.
+
+- DEMO-BFHThesis.tex – theses based on bfhthesis.cls Includes mechanism for affidavit and extended title material.
+
+- DEMO-BFHBeamer.tex – basic beamer presentations. There also exists a variant with a sidebar (DEMO-BFHBEamer-Sidebar.tex).
+
+- DEMO-BFHSciPoster.tex – scientific posters based on tcolorbox.sty poster library.
+
+- DEMO-BFHLetter.tex  – letter package based on scrletter.sty
+
+## Classes & Packages
+
+- bfhbeamer.cls – beamer base class
+- bfhpub.cls – flexible base class for print publications. Loads additional department/type specific configs if available.
+- bfhsciposter.cls – tcolorbos posters using BFH CI
+- bfhthesis.cls – class for typesetting theses
+- bfhletter.sty – package to provide letter functionality based on scrletter.sty can be used with bfhpub or any other document class
+
+## Helper Packages
+- bfhcolors.sty – color definitions
+- bfhfonts.sty – font setup 
+- bfhlayout.sty – general layout settings for print publications, loaded by bfhpub.cls and bfhthesis.cls
+- beamer themes: 
+	beamerthemeBFH.sty, beamercolorthemeBFH.sty, beamerfontthemeBFH.sty, beamerinnerthemeBFH.sty, beamerouterthemeBFH.sty, beamerouterthemeBFH-sidebar.sty  
+       
+
+## Additional custom configs
+- bfh-beamerarticle.cfg – beamerarticle support for bfhbeamer/bfhpub
+- bfh-factsheet.cfg – custom title config for fact sheets
+- bfh-projectproposal.cfg – custom title config for project proposals
+- layout modules to be loaded by all document types:
+	* bfh-layout-rules.cfg – user commands to create rules like describe in the CD guideline
+	* bfh-layout-tabular.cfg – tabular and tabularray layouts for BFH-CI
+	* bfh-layout-boxes.cfg – tcolorbox layouts for BFH-CI
+	* bfh-layout-listings.cfg – style listings using the listings package
+	* bfh-layout-terminal.cfg – terminal layouts based on tcolorbox
+     
+
+
+# Version History
+
+* v2.0.0 (2021-12-16) First public version on CTAN
