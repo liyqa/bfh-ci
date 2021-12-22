@@ -51,7 +51,7 @@
   \tableofcontents
  
 
-\section{Quickstart}
+\section{Quickstarter}
 BFH-CI provides mechanisms for different types of documents.
 Most mechanisms exist among all types. These can be extended by using the BFHModule mechanism (see \autoref{sec:bfhmodule}).
 
@@ -72,14 +72,14 @@ An extended variant of this documentation and general advice for LaTeX users can
 
 
 The basic design elements for BFH-CI are implemented by the packages \pkg{bfhcolors}, \pkg{bfhfonts} and \pkg{bfhlogo}.
-The latter one is not included in the CTAN Releas due to trademark restrictions.
+The latter one is not included in the CTAN Release due to trademark restrictions.
 Users can download it from the internal GitLab.
 Detailed Information can be found at the installation instructions at  \url{https://latex.ti.bfh.ch}.
 
 These packages will be loaded automatically if one of the bfh-classes or the letter package are loaded.
 
 The classes \cls{bfhpub} and \cls{bfhthesis} as well as the beamerarticle-mode of bfhbeamer also load the \pkg{bfhlayout} package.
-It provides the basic layout functionality without a documentclass requirement.
+It provides the basic layout functionality without a document class requirement.
 Though it should not be loaded without a \KOMAScript{} class.
 
 
@@ -239,7 +239,7 @@ For further usage information please have a look at the \pkg{tabularray} documen
 
 \subsection{listings module}
 
-Loades the \pkg{listings} package and adjusts colors for the listing environments to match the CI.
+Loads the \pkg{listings} package and adjusts colors for the listing environments to match the CI.
 
 \subsection{terminal module}
 
@@ -247,7 +247,7 @@ Provides some terminal mechanisms to be similar to OSX and ubuntu terminals.
 The mechanism is based on \pkg{tcolorbox} and either \pkg{listings} or \pkg{minted} can be used as listing engine.
 
 The syntax was adapted from internal packages providing this functionality.
-Therefore the syntax for adjusting the terminal propmts is slightly different for the minted engine in contrast to listings.
+Therefore the syntax for adjusting the terminal prompts is slightly different for the minted engine in contrast to listings.
 
 The following examples show the difference.
 
@@ -265,7 +265,7 @@ Please pay attention to the fact that the current implementation to change the p
 	ubuntu`\setupLinuxPrompt{root}`
 	ssh bob@remotehost`\StartConsole`
 	student@remotehost's`\ `password:
-	Linux remotehost 2.6.32-5-686 #1 SMP Sun Sep 23 09:49:36 UTC 2012 i686
+	Linux remote host 2.6.32-5-686 #1 SMP Sun Sep 23 09:49:36 UTC 2012 i686
 	You have mail.
 	Last login: Wed Oct 16 01:12:35 2012 from localhost`\setupLinuxPrompt{remote}`
 	whoami`\StartConsole`
@@ -280,9 +280,9 @@ Please pay attention to the fact that the current implementation to change the p
 	ubuntu`\setupOSXPrompt{root}`
 	ssh bob@remotehost`\StartConsole`
 	bob@remotehost's`\ `password:
-	Linux remotehost 2.6.32-5-686 #1 SMP Sun Sep 23 09:49:36 UTC 2012 i686
+	Linux remote host 2.6.32-5-686 #1 SMP Sun Sep 23 09:49:36 UTC 2012 i686
 	You have mail.
-	Last login: Wed Oct 16 01:12:35 2012 from localhos`\setupOSXPrompt{remote}`
+	Last login: Wed Oct 16 01:12:35 2012 from localhost`\setupOSXPrompt{remote}`
 	whoami`\StartConsole`
 	user`\setupOSXPrompt{remote}`
 	_
@@ -353,29 +353,29 @@ General use of the BFH notification box environment.
 The BFH color box using the option to set user defined color.
 
 \begin{verbatim}
-	\begin{bfh_hbox}[BFH-MediumBlue]{\texttt{bfh\_hbox}}
+	\begin{bfhBox}[BFH-MediumBlue]{\texttt{bfhBox}}
 		Color provided by \texttt{bfhcolors} package: \texttt{BFH-MediumBlue}
-	\end{bfh_hbox}
+	\end{bfhBox}
 \end{verbatim}
 
 
-\begin{bfh_hbox}[BFH-MediumBlue]{\texttt{bfh\_hbox}}
+\begin{bfhBox}[BFH-MediumBlue]{\texttt{bfhBox}}
 	Color provided by \texttt{bfhcolors} package: \texttt{BFH-MediumBlue}
-\end{bfh_hbox}
+\end{bfhBox}
 
 The box without the color option falls back to default color box in BFH medium green.
 
 \begin{verbatim}
-	\begin{bfh_hbox}{\texttt{bfh\_hbox}}
+	\begin{bfhBox}{\texttt{bfhBox}}
 		Color provided by \texttt{bfhcolors} package: \texttt{BFH-MediumGreen}
 		Default color
-	\end{bfh_hbox}
+	\end{bfhBox}
 \end{verbatim}
 
-\begin{bfh_hbox}{\texttt{bfh\_hbox}}
+\begin{bfhBox}{\texttt{bfhBox}}
 	Color provided by \texttt{bfhcolors} package: \texttt{BFH-MediumGreen}
 	Default color
-\end{bfh_hbox}
+\end{bfhBox}
 
 
 \subsubsection{Theme boxes}
