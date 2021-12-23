@@ -20,7 +20,7 @@
 %%
 % !TeX program = lualatex
 %%
-\ProvidesFile{DEMO-BFHFromaddress.lco}[2021/12/16 Address demo LCO file for BFH-CI]
+\ProvidesFile{DEMO-BFHFromaddress.lco}[2021/12/23 Address demo LCO file for BFH-CI]
 
 %Institute
 \setkomavar{frominstitution}{Institut für Musterforschung}
