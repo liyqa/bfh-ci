@@ -182,12 +182,12 @@ This module is automatically loaded by all document types beside \cls{bfhletter.
 	\LoadBFHModule{table}
 \end{verbatim}
 
-BFH-CI should used colored tabulars. It combined all necessary adjustments in the \verb+\setupBFHtabular+ macro. It will adjust the rowcolor using \pkg{xcolor}. To use the recommended tabular setup one could use
+BFH-CI should used colored tabulars. It combined all necessary adjustments in the \verb+\setupBfhTabular+ macro. It will adjust the rowcolor using \pkg{xcolor}. To use the recommended tabular setup one could use
 
 \begin{verbatim}
 \begin{table}
 	\centering
-	\setupBFHtabular
+	\setupBfhTabular
 	\begin{tabular}{lll}
 	\rowcolor{BFH-tablehead}
 	Header 1&Header 2&Header3\\\hline
@@ -201,7 +201,7 @@ BFH-CI should used colored tabulars. It combined all necessary adjustments in th
 
 \begin{table}[ht]
 	\centering
-	\setupBFHtabular
+	\setupBfhTabular
 	\begin{tabular}{lll}
 		\rowcolor{BFH-tablehead}
 		Header 1&Header 2&Header3\\\hline
@@ -212,15 +212,15 @@ BFH-CI should used colored tabulars. It combined all necessary adjustments in th
 	\label{table-label}
 \end{table}
 
-To simplify the usage the \pkg{bfhlayout} also provides a \verb+BFHtabular+ environment. The upper example would be equal to:
+To simplify the usage the \pkg{bfhlayout} also provides a \verb+bfhTabular+ environment. The upper example would be equal to:
 
 \begin{verbatim}
 \begin{table}
-	\begin{BFHtabular}{lll}
+	\begin{bfhTabular}{lll}
 	Header 1&Header 2&Header3\\
 	Content 11&Content 12&Content 13\\
 	Content 21&Content 22&Content 23
-	\end{BFHtabular}
+	\end{bfhTabular}
 	\caption{table caption}
 	\label{table-label}
 \end{table}
@@ -230,11 +230,11 @@ In case the package \pkg{tabularray} is loaded the table module will also implem
 For further usage information please have a look at the \pkg{tabularray} documentation.
 
 \begin{verbatim}
-\begin{BFHtblr}{lll}
+\begin{bfhTblr}{lll}
 	Header 1&Header 2&Header3\\
 	Content 11&Content 12&Content 13\\
 	Content 21&Content 22&Content 23
-\end{BFHtblr}
+\end{bfhTblr}
 \end{verbatim}
 
 \subsection{listings module}
