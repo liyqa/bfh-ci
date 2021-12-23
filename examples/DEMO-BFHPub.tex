@@ -41,8 +41,8 @@
   \institution{Bern University of Applied Sciences}
 %  \department{}
 %  \institute{Mikro- und Medizintechnik}
-  \version{2.0}
-  \date{2021/12/20}
+  \version{2.0.0}
+  \date{2021/12/23}
   %The starred variant will automatically scale and clip the image. the non-starred one will allow you to set the size yourself
   \titlegraphic*{\includegraphics{example-image}}
   
@@ -51,7 +51,7 @@
   \tableofcontents
  
 
-\section{Quickstarter}
+\section{Quickstart}
 BFH-CI provides mechanisms for different types of documents.
 Most mechanisms exist among all types. These can be extended by using the BFHModule mechanism (see \autoref{sec:bfhmodule}).
 
@@ -72,14 +72,14 @@ An extended variant of this documentation and general advice for LaTeX users can
 
 
 The basic design elements for BFH-CI are implemented by the packages \pkg{bfhcolors}, \pkg{bfhfonts} and \pkg{bfhlogo}.
-The latter one is not included in the CTAN Release due to trademark restrictions.
+The latter one is not included in the CTAN Releas due to trademark restrictions.
 Users can download it from the internal GitLab.
 Detailed Information can be found at the installation instructions at  \url{https://latex.ti.bfh.ch}.
 
 These packages will be loaded automatically if one of the bfh-classes or the letter package are loaded.
 
 The classes \cls{bfhpub} and \cls{bfhthesis} as well as the beamerarticle-mode of bfhbeamer also load the \pkg{bfhlayout} package.
-It provides the basic layout functionality without a document class requirement.
+It provides the basic layout functionality without a documentclass requirement.
 Though it should not be loaded without a \KOMAScript{} class.
 
 
@@ -182,12 +182,12 @@ This module is automatically loaded by all document types beside \cls{bfhletter.
 	\LoadBFHModule{table}
 \end{verbatim}
 
-BFH-CI should used colored tabulars. It combined all necessary adjustments in the \verb+\setupBFHtabular+ macro. It will adjust the rowcolor using \pkg{xcolor}. To use the recommended tabular setup one could use
+BFH-CI should used colored tabulars. It combined all necessary adjustments in the \verb+\setupBfhTabular+ macro. It will adjust the rowcolor using \pkg{xcolor}. To use the recommended tabular setup one could use
 
 \begin{verbatim}
 \begin{table}
 	\centering
-	\setupBFHtabular
+	\setupBfhTabular
 	\begin{tabular}{lll}
 	\rowcolor{BFH-tablehead}
 	Header 1&Header 2&Header3\\\hline
@@ -201,7 +201,7 @@ BFH-CI should used colored tabulars. It combined all necessary adjustments in th
 
 \begin{table}[ht]
 	\centering
-	\setupBFHtabular
+	\setupBfhTabular
 	\begin{tabular}{lll}
 		\rowcolor{BFH-tablehead}
 		Header 1&Header 2&Header3\\\hline
@@ -212,34 +212,34 @@ BFH-CI should used colored tabulars. It combined all necessary adjustments in th
 	\label{table-label}
 \end{table}
 
-To simplify the usage the \pkg{bfhlayout} also provides a \verb+BFHtabular+ environment. The upper example would be equal to:
+To simplify the usage the \pkg{bfhlayout} also provides a \verb+bfhTabular+ environment. The upper example would be equal to:
 
 \begin{verbatim}
 \begin{table}
-	\begin{BFHtabular}{lll}
+	\begin{bfhTabular}{lll}
 	Header 1&Header 2&Header3\\
 	Content 11&Content 12&Content 13\\
 	Content 21&Content 22&Content 23
-	\end{BFHtabular}
+	\end{bfhTabular}
 	\caption{table caption}
 	\label{table-label}
 \end{table}
 \end{verbatim}
 
-In case the package \pkg{tabularray} is loaded the table module will also implement a tblr environ to use the layout.
+In case the package \pkg{tabularray} ist loaded the table module will also implement a tblr environ to use the layout.
 For further usage information please have a look at the \pkg{tabularray} documentation.
 
 \begin{verbatim}
-\begin{BFHtblr}{lll}
+\begin{bfhTblr}{lll}
 	Header 1&Header 2&Header3\\
 	Content 11&Content 12&Content 13\\
 	Content 21&Content 22&Content 23
-\end{BFHtblr}
+\end{bfhTblr}
 \end{verbatim}
 
 \subsection{listings module}
 
-Loads the \pkg{listings} package and adjusts colors for the listing environments to match the CI.
+Loades the \pkg{listings} package and adjusts colors for the listing environments to match the CI.
 
 \subsection{terminal module}
 
@@ -247,7 +247,7 @@ Provides some terminal mechanisms to be similar to OSX and ubuntu terminals.
 The mechanism is based on \pkg{tcolorbox} and either \pkg{listings} or \pkg{minted} can be used as listing engine.
 
 The syntax was adapted from internal packages providing this functionality.
-Therefore the syntax for adjusting the terminal prompts is slightly different for the minted engine in contrast to listings.
+Therefore the syntax for adjusting the terminal propmts is slightly different for the minted engine in contrast to listings.
 
 The following examples show the difference.
 
@@ -445,9 +445,9 @@ The box without the color option falls back to default color box in BFH medium g
 The rules module adds user macros to create separation rules as described in the CI guideline.
 
 \begin{verbatim}
-	\BFHrule[optional length]
+	\bfhRule[optional length]
 \end{verbatim}
 
-\BFHrule
+\bfhRule
 
 \end{document}

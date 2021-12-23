@@ -14,7 +14,7 @@
 % Example for a Table in BFH-Style with a simple Design
 \begin{table}[ht]
    \centering
-   \begin{BFHtabular}{lll}
+   \begin{bfhTabular}{lll}
       Stadtteil & Anzahl Personen & Ausländische
       Bevölkerung\\\hline
       Innere Stadt & \num{3748} & \SI{17.9}{\percent}\\\hline
@@ -22,7 +22,7 @@
       Mattenhof-Weissenbühl & \num{26895} & \SI{22.4}{\percent}\\\hline
       Kirchenfeld-Schlosshalde & \num{23384} & \SI{13.4}{\percent}\\\hline
       Breitenrain-Lorraine & \num{24082} & \SI{19.4}{\percent}
-   \end{BFHtabular}
+   \end{bfhTabular}
    \caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
 	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
    \label{tab:tab1}
@@ -32,7 +32,7 @@
    \centering
    \colorlet{BFH-table}{BFH-MediumBlue!10}
    \colorlet{BFH-tablehead}{BFH-MediumBlue!50}
-   \begin{BFHtabular}{lll}
+   \begin{bfhTabular}{lll}
       Stadtteil & Anzahl Personen & Ausländische
       Bevölkerung\\\hline
       Innere Stadt & \num{3748} & \SI{17.9}{\percent}\\\hline
@@ -40,7 +40,7 @@
       Mattenhof-Weissenbühl & \num{26895} & \SI{22.4}{\percent}\\\hline
       Kirchenfeld-Schlosshalde & \num{23384} & \SI{13.4}{\percent}\\\hline
       Breitenrain-Lorraine & \num{24082} & \SI{19.4}{\percent}
-   \end{BFHtabular}
+   \end{bfhTabular}
    \caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
 	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
    \label{tab:tab1}
@@ -50,7 +50,7 @@
    \centering
    \colorlet{BFH-table}{BFH-MediumRed!10}
    \colorlet{BFH-tablehead}{BFH-MediumRed!50}
-   \begin{BFHtabular}{lll}
+   \begin{bfhTabular}{lll}
       Stadtteil & Anzahl Personen & Ausländische
       Bevölkerung\\\hline
       Innere Stadt & \num{3748} & \SI{17.9}{\percent}\\\hline
@@ -58,7 +58,7 @@
       Mattenhof-Weissenbühl & \num{26895} & \SI{22.4}{\percent}\\\hline
       Kirchenfeld-Schlosshalde & \num{23384} & \SI{13.4}{\percent}\\\hline
       Breitenrain-Lorraine & \num{24082} & \SI{19.4}{\percent}
-   \end{BFHtabular}
+   \end{bfhTabular}
    \caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
 	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
    \label{tab:tab1}
@@ -239,21 +239,21 @@ The implementation is shown in listing~\ref{lst:hello}.
 
 %% Examples holding dummy content
 \subsection{Draw boxes}
-\begin{bfh_hbox}[BFH-DarkPurple]{Purple}
+\begin{bfhBox}[BFH-DarkPurple]{Purple}
 	Note\\
-\end{bfh_hbox}
+\end{bfhBox}
 
 \blindtext[1]
 
-\begin{bfh_hbox}[BFH-MediumBlue]{Blue}
+\begin{bfhBox}[BFH-MediumBlue]{Blue}
 	Note\\
-\end{bfh_hbox}
+\end{bfhBox}
 
 \blindtext[1]
 
-\begin{bfh_hbox}[BFH-DarkRed]{Red}
+\begin{bfhBox}[BFH-DarkRed]{Red}
 	Note\\
-\end{bfh_hbox}
+\end{bfhBox}
 
 \blindtext[2]
 
@@ -274,9 +274,9 @@ The implementation is shown in listing~\ref{lst:hello}.
 \end{bfhRecycleBox}
 
 
-\begin{bfh_hbox}{No color set}
+\begin{bfhBox}{No color set}
 	Some BFH box without color option set. Using default.\\
-\end{bfh_hbox}
+\end{bfhBox}
 
 
 \blindtext[3]

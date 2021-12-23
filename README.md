@@ -2,7 +2,7 @@
 
 Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021
 
-bfh 2021/12/16 v2.0.0
+bfh 2021/12/23 v2.0.0
 
 ***************************************************************************
 
@@ -84,4 +84,4 @@ BFH-CI uses the translations package to provide translations for specific elemen
 
 # Version History
 
-* v2.0.0 (2021-12-16) First public version on CTAN
+* v2.0.0 (2021/12/23) First public version on CTAN
