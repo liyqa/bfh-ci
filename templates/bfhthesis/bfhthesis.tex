@@ -2,13 +2,15 @@
 % define document class
 \PassOptionsToPackage{table}{xcolor}
 \documentclass[
+  a4paper,
   BCOR=15mm,            % Binding correction
   twoside,
 % openright,
-  headings=openright,
+%  headings=openright,
   bibliography=totoc,   % If enabled add bibliography to TOC
   listof=totoc,         % If enabled add lists to TOC
   monolingual,
+% bilingual,
   invert-title,
 ]{bfhthesis}
 
@@ -23,7 +25,7 @@
 %-----------------  Base packages     --------------------------------------
 % Include Packages
 \usepackage[french,ngerman,main=english]{babel}  % https://www.namsu.de/Extra/pakete/Babel.html
-\usepackage{translations}
+
 \usepackage{amsmath}          % various features to facilitate writing math formulas
 \usepackage{amsthm}           % enhanced version of latex's newtheorem
 \usepackage{amsfonts}         % set of miscellaneous TeX fonts that augment the standard CM
@@ -44,11 +46,6 @@
 \usepackage{multicol}
 
 \usepackage{longtable}
-%\usepackage[most]{tcolorbox}
-
-%\usepackage{bfhboxes}
-%\usepackage{bfhterminal}
-%\usepackage{bfhlistings}
 
 \usepackage{parskip}
 
@@ -97,14 +94,12 @@
 	,bookmarks
 	,plainpages=false
 	,pdfpagelabels
+        ,pdfusetitle
 	,backref = {false}          % No index backreference
 	,colorlinks = {true}        % Color links in a PDF
 	,hypertexnames = {true}     % no failures "same page(i)"
 	,bookmarksopen = {true}     % opens the bar on the left side
 	,bookmarksopenlevel = {0}   % depth of opened bookmarks
-	,pdftitle = {\@title}       % PDF-property
-	,pdfauthor = {\@author}     % PDF-property
-	,pdfsubject = {\@subtitle}  % PDF-property
 	,linkcolor=.
 	,filecolor=.
 	,urlcolor=.
@@ -112,23 +107,23 @@
 ]{hyperref}
 %---------------------------------------------------------------------------
 
-%% Customize Footer and Headers in Document
-\KOMAoptions{headsepline,plainheadsepline,footsepline,plainfootsepline}%
-\setkomafont{headsepline}{\color{BFH-DarkBlue}}% BFH-DarkBlue required bfhcolors
-\setkomafont{footsepline}{\color{BFH-DarkBlue}}%
-\lehead*{lehead} % the * character does replace the header on the first chapter page as well
-\cehead*{cehead}
-\rehead*{rehead}
-\lohead*{lohead}
-\cohead*{cohead}
-\rohead*{rohead}
+%% %% Customize Footer and Headers in Document
+%% \KOMAoptions{headsepline,plainheadsepline,footsepline,plainfootsepline}%
+%% \setkomafont{headsepline}{\color{BFH-DarkBlue}}% BFH-DarkBlue required bfhcolors
+%% \setkomafont{footsepline}{\color{BFH-DarkBlue}}%
+%% \lehead*{lehead} % the * character does replace the header on the first chapter page as well
+%% \cehead*{cehead}
+%% \rehead*{rehead}
+%% \lohead*{lohead}
+%% \cohead*{cohead}
+%% \rohead*{rohead}
 
-\lefoot*{lefoot}
-\cefoot*{cefoot}
-\refoot*{refoot}
-\lofoot*{lofoot}
-\cofoot*{cofoot}
-\rofoot*{rofoot}
+%% \lefoot*{lefoot}
+%% \cefoot*{cefoot}
+%% \refoot*{refoot}
+%% \lofoot*{lofoot}
+%% \cofoot*{cofoot}
+%% \rofoot*{rofoot}
 %---------------------------------------------------------------------------
 \begin{document}
 
@@ -201,7 +196,7 @@
 \clearpage
 \printindex
 %------------ Appendix ----------------	
-%\appendix
-%\settocdepth{section}
+\appendix
+\chapter{First Appendix Chapter}
 
 \end{document}
