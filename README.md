@@ -1,6 +1,6 @@
 # BFH-CI – Corporate Design LaTeX Templates for Bern University of Applied Sciences
 
-Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021
+Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021–2022
 
 bfh 2022/01/24 v2.1.0
 
