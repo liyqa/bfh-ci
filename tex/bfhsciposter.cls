@@ -557,18 +557,7 @@
 	every~ box~ on~ layer~ 4/.style={reset,\g_ptxcd_boxstyle_tl -inner},
 }
 
-
-\msg_new:nnn {bfhsciposter} {module-not-found} {
-	You~tried~to~load~the~BFH~layout~module~#1.\\
-	I~could~not~find~a~file~named~bfh-layout-#1.cfg.
-}
-
-\newcommand*\LoadBFHModule[1]{
-	\clist_map_inline:nn {#1} {
-		\file_if_exist_input:nF {bfh-layout-##1.cfg}
-		{\msg_error:nnn {bfhsciposter} {module-not-found} {##1}}
-	}
-}
+\RequirePackage{bfhmodule}
 \LoadBFHModule{tabular}
 
 \file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}

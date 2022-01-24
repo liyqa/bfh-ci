@@ -86,22 +86,9 @@
 	\RequirePackage{handoutWithNotes}
 	\pgfpagesuselayout{3~on~1~with~notes}[a4paper,border~shrink=5mm]
 }
-
-
-\msg_new:nnn {bfhbeamer} {module-not-found} {
-	You~tried~to~load~the~BFH~layout~module~#1.\\
-	I~could~not~find~a~file~named~bfh-layout-#1.cfg.
-}
-
-\newcommand*\LoadBFHModule[1]{
-	\clist_map_inline:nn {#1} {
-		\file_if_exist_input:nF {bfh-layout-##1.cfg}
-		{\msg_error:nnn {bfhbeamer} {module-not-found} {##1}}
-	}
-}
-
 \ExplSyntaxOff
 
-\LoadBFHModule{tabular}
+
+\RequirePackage{bfhmodule}
 
 \endinput
