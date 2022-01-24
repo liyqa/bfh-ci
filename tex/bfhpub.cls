@@ -1,11 +1,11 @@
-%% This is file `bfhpub.cls' version 2.0.0 (2021/12/23),
+%% This is file `bfhpub.cls' version 2.1.0 (2022/01/24),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
 %%
-%%  Copyright (C) 2021 by
+%%  Copyright (C) 2021–2022 by
 %%      Marei Peischl <marei@peitex.de>
-%%      Andreas HABEGGER <andreas.habegger@bfh.ch>
+%%      Andreas Habegger <andreas.habegger@bfh.ch>
 %%
 %% ============================================================================
 %% This work may be distributed and/or modified under the
@@ -31,7 +31,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
 \ProvidesExplClass{bfhpub}
-{2021/12/23}{2.0.0}{Publications using Corporate Design of BFH (BFH-CI)}
+{2022/01/24}{2.1.0}{Publications using Corporate Design of BFH (BFH-CI)}
 
 \RequirePackage{l3keys2e}
 

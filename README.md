@@ -2,7 +2,7 @@
 
 Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021
 
-bfh 2021/12/23 v2.0.0
+bfh 2022/01/24 v2.1.0
 
 ***************************************************************************
 
@@ -85,3 +85,7 @@ BFH-CI uses the translations package to provide translations for specific elemen
 # Version History
 
 * v2.0.0 (2021/12/23) First public version on CTAN
+* v2.1.0 (2022/01/24)
+  - Fix some typos and translations
+  - Move the bfhmodule mechanism to bfhmodule.sty
+  - add a starred variant for bfhterminal environments

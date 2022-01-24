@@ -1,9 +1,9 @@
-%% This is file `bfh-a1paper.clo' version 2.0.0 (2021/12/23),
+%% This is file `bfh-a1paper.clo' version 2.1.0 (2022/01/24),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
 %%
-%%  Copyright (C) 2021 by
+%%  Copyright (C) 2021–2022 by
 %%      Marei Peischl <marei@peitex.de>
 %%      Andreas Habegger <andreas.habegger@bfh.ch>
 %%
@@ -28,7 +28,7 @@
 %%
 %% ============================================================================
 %%
-\ProvidesExplFile{bfh-a1paper.clo}{2021/12/23}{2.0.0}{bfh-ci~size~adjustments~for~a1paper}
+\ProvidesExplFile{bfh-a1paper.clo}{2022/01/24}{2.1.0}{bfh-ci~size~adjustments~for~a1paper}
 \cs_set:Nn \ptxcd_setup_title_sizes: {
 	\cs_set:Nn \ptxcd_title_fontsize: {{90bp}{108bp}}
 	\cs_set:Nn \ptxcd_subtitle_fontsize: {{27bp}{32.5bp}}
