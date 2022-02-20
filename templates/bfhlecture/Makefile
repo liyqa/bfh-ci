@@ -62,8 +62,10 @@ endif
 
 clean:
 	@latexmk -c
-	@find . -iname '*~' -exec rm {} \;
 
 mrproper:
+	@find . -iname '*~' -exec rm {} \;
 	@latexmk -C
+
+distclean:
 	@rm -rf _build
