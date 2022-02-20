@@ -36,6 +36,10 @@
 \graphicspath{{lectures/}{pictures/}{figures/}}
 %---------------------------------------------------------------------------
 
+\LoadBFHModule{tabular,rules}
+
+\usepackage{caption}
+
 \usepackage{variables}
 
 %---------------------------------------------------------------------------
@@ -155,8 +159,11 @@
    Content 11&Content 12 & Content 13 \\
    Content 21&Content 22 & Content 23
    \end{bfhTabular}
+   \captionsetup{width=.6\linewidth}
    \caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
 	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
+%   \caption*{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
+%	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
    \label{tab:tab1}
 \end{table}
 
