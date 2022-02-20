@@ -559,6 +559,7 @@
 
 \RequirePackage{bfhmodule}
 \LoadBFHModule{tabular}
+\ExplSyntaxOn% because \LoadBFHModule is required to switch it off
 
 \file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}
 
