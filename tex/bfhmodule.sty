@@ -29,7 +29,7 @@
 %% ============================================================================
 %%
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesExplPackage{bfhlayout}{2022/01/25}{2.1.0}{BFH module package -- modular extensions for bfh-ci}
+\ProvidesExplPackage{bfhmodule}{2022/01/25}{2.1.0}{BFH module package -- modular extensions for bfh-ci}
 
 \msg_new:nnn {bfhmodule} {module-not-found} {
 	You~tried~to~load~the~BFH~layout~module~#1.\\
@@ -49,10 +49,11 @@
 			\msg_warning:nnn {bfhmodule} {module-already-loaded} {##1}
 		}{
 			\file_if_exist_input:nF {bfh-layout-##1.cfg}
-				{\msg_error:nnn {bfhlayout} {module-not-found} {##1}}
+				{\msg_error:nnn {bfhmodule} {module-not-found} {##1}}
 			\seq_gpush:Nn \g__ptxcd_module_seq {##1}
 		}
 	}
+	\ExplSyntaxOff
 }
 
 \endinput
