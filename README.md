@@ -92,3 +92,4 @@ BFH-CI uses the translations package to provide translations for specific elemen
 * v2.1.1 (2022/02/21)
   - Improve fallbacks for missing logos with bfhsciposter
   - Automatically enable handout mode for paperNotes with bfhbeamer
+  - Fix rule setup for landscape mode of bfhsciposter
