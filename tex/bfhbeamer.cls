@@ -47,7 +47,7 @@
 	beamerarticle .bool_gset:N = \g__ptxcd_beamerarticle_bool,
 	printNotes .code:n = \bool_gset_true:N \g__ptxcd_handoutWithNotes_bool \PassOptionsToPackage{beamer-notes=true}{handoutWithNotes},
 	tabletNotes .code:n = \PassOptionsToClass{handout}{beamer},
-	paperNotes .code:n = \bool_gset_true:N \g__ptxcd_handoutWithNotes_bool,
+	paperNotes .code:n = \bool_gset_true:N \g__ptxcd_handoutWithNotes_bool \PassOptionsToPackage{handout}{beamer},
 }
 \ExplSyntaxOff
 
