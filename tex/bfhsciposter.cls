@@ -167,7 +167,9 @@
 	\box_new:N \g__ptxcd_logo_box
 }
 
-\tl_if_empty:NF \g_ptxcd_logofile_tl {
+\tl_if_empty:NTF \g_ptxcd_logofile_tl {
+	\hbox_gset:Nn \g__ptxcd_logo_box {\rule{0pt}{1cm}}%fallback for missing logos
+} {
 	\hbox_gset:Nn \g__ptxcd_logo_box {\includegraphics{\g_ptxcd_logofile_tl}}
 }
 \ExplSyntaxOff
