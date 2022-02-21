@@ -89,3 +89,6 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Fix some typos and translations
   - Move the bfhmodule mechanism to bfhmodule.sty
   - add a starred variant for bfhterminal environments
+* v2.1.1 (2022/02/21)
+  - Improve fallbacks for missing logos with bfhsciposter
+  - Automatically enable handout mode for paperNotes with bfhbeamer
