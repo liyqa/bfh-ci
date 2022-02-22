@@ -2,7 +2,7 @@
 
 Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021–2022
 
-bfh 2022/01/24 v2.1.0
+bfh 2022/02/22 v2.1.1
 
 ***************************************************************************
 
@@ -89,7 +89,7 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Fix some typos and translations
   - Move the bfhmodule mechanism to bfhmodule.sty
   - add a starred variant for bfhterminal environments
-* v2.1.1 (2022/02/21)
+* v2.1.1 (2022/02/22)
   - Improve fallbacks for missing logos with bfhsciposter
   - Automatically enable handout mode for paperNotes with bfhbeamer
   - Fix rule setup for landscape mode of bfhsciposter
