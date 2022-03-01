@@ -1,4 +1,4 @@
-%% This is file `bfhthesis.cls' version 2.1.1 (2022/02/22),
+%% This is file `bfhthesis.cls' version 2.1.2 (2022/03/01),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -30,7 +30,7 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplClass{bfhthesis}{2022/02/22}{2.1.1}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
+\ProvidesExplClass{bfhthesis}{2022/03/01}{2.1.2}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
 
 \RequirePackage{l3keys2e}
 
