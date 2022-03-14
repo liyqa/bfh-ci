@@ -35,11 +35,13 @@ test:
     - cd ../templates
     - find . -maxdepth 1 -type d -exec bash -c 'cd $0 && if ! latexmk -interaction=nonstopmode; then echo -e "\n\nERROR -- $0 FAILED!\n"; exit 1; fi && cd -' {} \;
     - cd ..
-    - mkdir pdfs
+    - mkdir pdfs logs
     - find . -iname "*.pdf" -exec mv {} pdfs \;
+    - find . -iname "*.log" -exec mv {} logs \;
   artifacts:
     paths:
       - pdfs
+      - logs
     expire_in: 2h
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
