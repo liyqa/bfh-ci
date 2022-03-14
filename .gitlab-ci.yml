@@ -31,9 +31,9 @@ test:
     - cp -r $BFH_CI_DIR `kpsewhich --var-value=TEXMFHOME`
   script:
     - cd examples
-    - find . -iname "*.tex" -exec bash -c 'if ! latexmk -interaction=nonstopmode $0; then echo "\n\nERROR: $0 FAILED!\n"; fi' {} \; 
+    - find . -iname "*.tex" -exec bash -c 'if ! latexmk -interaction=nonstopmode $0; then echo "\n\nERROR -- $0 FAILED!\n"; fi' {} \; 
     - cd ../templates
-    - find . -maxdepth 1 -type d -exec bash -c 'cd $0 && if ! latexmk -interaction=nonstopmode; then echo -e "\n\nERROR: $0 FAILED!\n; fi && cd -' {} \;
+    - find . -maxdepth 1 -type d -exec bash -c 'cd $0 && if ! latexmk -interaction=nonstopmode; then echo -e "\n\nERROR -- $0 FAILED!\n; fi && cd -' {} \;
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
 
