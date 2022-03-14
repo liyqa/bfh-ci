@@ -37,7 +37,7 @@ test:
     - cd ..
     - mkdir pdfs
     - find . -iname "*.pdf" -exec mv {} pdfs \;
-  artifacs:
+  artifacts:
     paths:
       - pdfs
     expire_in: 2h
