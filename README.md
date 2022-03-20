@@ -95,3 +95,5 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Fix rule setup for landscape mode of bfhsciposter
 * v2.1.2 (2022/03/01)
   - Small layout adjustments for bfhterminal
+* v2.1.3 (yyyy/mm/dd)
+  - Fix partnerlogo alignment for titlepage=false in bfhlayout

@@ -1,4 +1,4 @@
-%% This is file `bfhlayout.sty' version 2.1.2 (2022/03/01),
+%% This is file `bfhlayout.sty' version 2.1.3 (2022/03/20),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -462,7 +462,7 @@
 	foreground,
 	align=tr,
 	hoffset=\oddsidemargin+1in+\textwidth,
-	voffset=\coverpagetopmargin+\ht\strutbox,
+	voffset=\coverpagetopmargin,
 	width=\textwidth - \box_wd:N \g__ptxcd_logo_box,
 	height=\box_ht:N \g__ptxcd_logo_box,
 	contents={%
@@ -470,7 +470,7 @@
 			\makebox[\layerwidth][r]{%
 				\let\width\layerwidth
 				\let\height\layerheight
-				\g_ptxcd_partnerlogo_tl}%
+				\raisebox{-\height}{\g_ptxcd_partnerlogo_tl}}%
 		}%
 	}%
 ]{title.BFH.partnerlogo}
