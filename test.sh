@@ -45,4 +45,7 @@ if $FAIL; then
   mkdir reports/logs > /dev/null 2>&1 || true
   find ./{${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.log" -exec cp {} reports/logs \;
   echo "[INFO] please inspect reports/logs for failure analysis"
+  exit 1
 fi
+
+exit 0
