@@ -30,18 +30,10 @@ test:
     - mkdir -p `kpsewhich --var-value=TEXMFHOME`
     - cp -r $BFH_CI_DIR `kpsewhich --var-value=TEXMFHOME`
   script:
-    - cd examples
-    - find . -iname "*.tex" -exec bash -c 'if ! latexmk -interaction=nonstopmode $0; then echo "\n\nERROR -- $0 FAILED!\n"; exit 1; fi' {} \; 
-    - cd ../templates
-    - find . -maxdepth 1 -type d -exec bash -c 'cd $0 && if ! latexmk -interaction=nonstopmode; then echo -e "\n\nERROR -- $0 FAILED!\n"; exit 1; fi && cd -' {} \;
-    - cd ..
-    - mkdir pdfs logs
-    - find . -iname "*.pdf" -exec mv {} pdfs \;
-    - find . -iname "*.log" -exec mv {} logs \;
+    - /bin/bash test.sh
   artifacts:
     paths:
-      - pdfs
-      - logs
+      - reports
     expire_in: 2h
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
