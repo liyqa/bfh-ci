@@ -24,6 +24,7 @@ test:
   stage: test
   image: registry.gitlab.ti.bfh.ch/bfh-latex/registry/texlive-min:latest
   before_script:
+    - apt update && apt install -y git
     - git config --global user.email "bot.latex@gitlab.ti.bfh.ch"
     - git config --global user.name "LaTeX Bot"
     - tlmgr update --self --all
@@ -36,6 +37,7 @@ test:
     - git checkout integration
     - git merge --no-ff -m "auto merge from development" integration
     - git push -o merge_request.create -o merge_request.target=master
+    - git push https://${LATEX_BOT_USER_NAME}:${LATEX_BOT_USER_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git
   artifacts:
     paths:
       - reports
