@@ -38,7 +38,7 @@ test:
     - /bin/bash test.sh
     - git pull
     - git checkout integration
-    - git merge --no-ff -m "auto merge from development" integration
+    - git merge --no-ff -m "auto merge from development" development
     - git push -o merge_request.create -o merge_request.target=master
     - git push https://${LATEX_BOT_USER_NAME}:${LATEX_BOT_USER_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git
   artifacts:
