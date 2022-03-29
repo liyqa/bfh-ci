@@ -3,6 +3,7 @@ amsfonts
 amsmath
 anyfontsize
 auxhook
+beamer
 babel
 biber
 biblatex
@@ -11,6 +12,7 @@ bitset
 blindtext
 bookmark
 caption
+catchfile
 cite
 collectbox
 colortbl
@@ -32,6 +34,7 @@ hyperref
 iftex
 infwarerr
 intcalc
+koma-script
 kvdefinekeys
 kvoptions
 kvsetkeys
@@ -58,11 +61,13 @@ sourceserifpro
 stringenc
 substr
 supertabular
+svg
 tcolorbox
 textcase
 textpos
 tracklang
 translations
+transparent
 translator
 trimspaces
 uniquecounter

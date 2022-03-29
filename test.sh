@@ -1,0 +1,51 @@
+#!/bin/bash
+set -eu
+
+BFH_EX_DIR=${BFH_EX_DIR:-examples}
+BFH_TPL_DIR=${BFH_TPL_DIR:-templates}
+
+FAIL=false
+
+if ! $FAIL; then
+  cd $BFH_EX_DIR
+  for FILE in $(find . -iname "*.tex"); do
+    echo -e "\n[INFO] Building $FILE\n"
+    if ! latexmk -interaction=nonstopmode $FILE > /dev/null; then 
+       echo -e "\n\n[ERROR] $FILE FAILED!\n"
+       FAIL=true
+       break
+    fi 
+    echo -e "[INFO] $FILE OK"
+  done
+  
+  cd ..
+fi
+
+if ! $FAIL; then
+  cd $BFH_TPL_DIR
+  for DIR in $(find . -maxdepth 1 -mindepth 1 -type d); do
+    echo -e "\n[INFO] Building $DIR\n"
+    cd $DIR
+    if ! latexmk -interaction=nonstopmode > /dev/null; then 
+       echo -e "\n\n[ERROR] $DIR FAILED!\n"
+       FAIL=true
+       break
+    fi 
+    cd -
+    echo -e "[INFO] $DIR OK"
+  done
+
+  cd ..
+fi
+
+mkdir -p reports/pdfs > /dev/null 2>&1 || true
+find ./{${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.pdf" -exec cp {} reports/pdfs \;
+
+if $FAIL; then
+  mkdir reports/logs > /dev/null 2>&1 || true
+  find ./{${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.log" -exec cp {} reports/logs \;
+  echo "[INFO] please inspect reports/logs for failure analysis"
+  exit 1
+fi
+
+exit 0
