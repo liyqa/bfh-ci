@@ -11,9 +11,9 @@ if ! $FAIL; then
   for FILE in $(find . -iname "*.tex"); do
     echo -e "\n[INFO] Building $FILE\n"
     if ! latexmk -interaction=nonstopmode $FILE > /dev/null; then 
-       echo -e "\n\n[ERROR] $FILE FAILED!\n"
-       FAIL=true
-       break
+      echo -e "\n\n[ERROR] $FILE FAILED!\n"
+      FAIL=true
+      break
     fi 
     echo -e "[INFO] $FILE OK"
   done
@@ -24,13 +24,24 @@ fi
 if ! $FAIL; then
   cd $BFH_TPL_DIR
   for DIR in $(find . -maxdepth 1 -mindepth 1 -type d); do
-    echo -e "\n[INFO] Building $DIR\n"
     cd $DIR
-    if ! latexmk -interaction=nonstopmode > /dev/null; then 
-       echo -e "\n\n[ERROR] $DIR FAILED!\n"
-       FAIL=true
-       break
-    fi 
+    if [[ "$DIR" =~ "bfhlecture" ]]; then
+      for MODE in slides handouts print tablet notes article; do
+        echo -e "\n[INFO] Building $DIR $MODE\n"
+        if ! make ${MODE} > /dev/null; then
+          echo -e "\n\n[ERROR] $DIR $MODE FAILED!\n"
+          FAIL=true
+          break
+        fi
+      done
+    else
+      echo -e "\n[INFO] Building $DIR\n"
+      if ! latexmk -interaction=nonstopmode > /dev/null; then 
+        echo -e "\n\n[ERROR] $DIR FAILED!\n"
+        FAIL=true
+        break
+      fi 
+    fi
     cd -
     echo -e "[INFO] $DIR OK"
   done
