@@ -41,7 +41,7 @@ test:
     - /bin/bash test.sh
     - git checkout integration || git checkout -b integration
     - git merge --no-ff -m "auto merge from development" develop
-    - git push -o merge_request.create -o merge_request.target=master -o merge_request.assign="Habegger Andreas" -u origin integration
+    - git push -o merge_request.create -o merge_request.target=master -o merge_request.assign="10" -u origin integration
   artifacts:
     paths:
       - reports
