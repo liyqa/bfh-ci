@@ -21,6 +21,8 @@ variables:
   REGISTRY_PROJECT_ID: 20951
 
 test:
+  variables:
+    GIT_STRATEGY: clone
   stage: test
   image: registry.gitlab.ti.bfh.ch/bfh-latex/registry/texlive-min:latest
   before_script:
