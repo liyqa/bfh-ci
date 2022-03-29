@@ -21,9 +21,16 @@ variables:
   REGISTRY_PROJECT_ID: 20951
 
 test:
+  variables:
+    GIT_STRATEGY: none
   stage: test
   image: registry.gitlab.ti.bfh.ch/bfh-latex/registry/texlive-min:latest
   before_script:
+    - apt update && apt install -y git
+    - git config --global user.email "bot.latex@gitlab.ti.bfh.ch"
+    - git config --global user.name "LaTeX Bot"
+    - git clone https://${LATEX_BOT_USER_NAME}:${LATEX_BOT_USER_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git bfh-latex
+    - cd bfh-latex && git checkout develop
     - tlmgr update --self --all
     - tlmgr install `cat requirements.txt`
     - tlmgr path add
@@ -31,6 +38,10 @@ test:
     - cp -r $BFH_CI_DIR `kpsewhich --var-value=TEXMFHOME`
   script:
     - /bin/bash test.sh
+    - git checkout integration || git checkout -b integration
+    - git merge --no-ff -m "auto merge from development" develop
+    - git remote set-url origin https://${LATEX_BOT_USER_NAME}:${LATEX_BOT_USER_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git
+    - git push -o merge_request.create -o merge_request.target=master -u origin integration
   artifacts:
     paths:
       - reports
