@@ -40,8 +40,7 @@ test:
     - /bin/bash test.sh
     - git checkout integration || git checkout -b integration
     - git merge --no-ff -m "auto merge from development" develop
-    - git push -o merge_request.create -o merge_request.target=master -u origin integration
-    - git push https://${LATEX_BOT_USER_NAME}:${LATEX_BOT_USER_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git
+    - git push -o merge_request.create -o merge_request.target=master -u https://${LATEX_BOT_USER_NAME}:${LATEX_BOT_USER_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git integration
   artifacts:
     paths:
       - reports
