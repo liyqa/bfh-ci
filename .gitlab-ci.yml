@@ -36,6 +36,7 @@ test:
     - cp -r $BFH_CI_DIR `kpsewhich --var-value=TEXMFHOME`
   script:
     - /bin/bash test.sh
+    - git pull
     - git checkout integration
     - git merge --no-ff -m "auto merge from development" integration
     - git push -o merge_request.create -o merge_request.target=master
