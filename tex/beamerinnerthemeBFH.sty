@@ -387,27 +387,29 @@
 	}
 }
 
+\NewDocumentCommand{\separatorpage}{sm}{
+	\IfBooleanTF{#1}
+		{\bool_set_true:N \l__ptxcd_content_separator_ruled_bool}
+		{\bool_set_false:N \l__ptxcd_content_separator_ruled_bool}
+	\__ptxcd_content_separator:n {#2}
+}
 
 \defbeamertemplate*{section~page}{BFH}{
-	\bool_set_false:N \l__ptxcd_content_separator_ruled_bool
-	\__ptxcd_content_separator:n {section}
+	\separatorpage{section}
 }
 
 \defbeamertemplate{section~page}{BFH-ruled}
 {
-	\bool_set_true:N \l__ptxcd_content_separator_ruled_bool
-	\__ptxcd_content_separator:n {section}
+	\separatorpage*{section}
 }
 
 \defbeamertemplate*{lecture~page}{BFH}{
-	\bool_set_false:N \l__ptxcd_content_separator_ruled_bool
-	\__ptxcd_content_separator:n {lecture}
+	\separatorpage{lecture}
 }
 
 \defbeamertemplate{lecture~page}{BFH-ruled}
 {
-	\bool_set_true:N \l__ptxcd_content_separator_ruled_bool
-	\__ptxcd_content_separator:n {lecture}
+	\separatorpage*{lecture}
 }
 
 \cs_new:Nn \__ptxcd_block_begin:n {
