@@ -435,7 +435,7 @@
 }
 
 
-\clist_step_inline:nn {section,subsection,lecture} {
+\clist_map_inline:nn {section,subsection,lecture} {
 	\exp_args:Nc \def{#1page}{
 		\ifbeamer@inframe\usebeamertemplate*{#1~page}\else\frame[plain]{\usebeamertemplate*{#1~page}}\fi
 	}
