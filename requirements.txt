@@ -50,6 +50,7 @@ multirow
 mwe
 nunito
 parskip
+pdfcol
 pdfescape
 pdftexcmds
 pgf
