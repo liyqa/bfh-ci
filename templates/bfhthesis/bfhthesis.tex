@@ -76,7 +76,7 @@
 %
 % for futher informations go to http://ewus.de/tipp-1029.html
 %---------------------------------------------------------------------------
-\usepackage[nonumberlist]{glossaries}
+\usepackage[nonumberlist]{glossaries-extra}
 \makeglossaries
 \input{content/glossary}
 %---------------------------------------------------------------------------
@@ -144,8 +144,8 @@
 \expert{Some expert}
 \degreeprogram{Bachelor of Science in Computer Science}
 \setupSignature{
-	A. Muster={\includegraphics[width=\linewidth]{sig_muster}},
-	C. Example={\includegraphics[width=\linewidth]{sig_example}\vskip-\baselineskip}
+	A. Muster={\includegraphics[width=.5\linewidth]{sig_muster}},
+	C. Example={\includegraphics[width=.5\linewidth]{sig_example}}
 }
 
 
@@ -188,7 +188,7 @@
 \lstlistoflistings 
  
 %------------ Glossary -------------------
-\printglossary\addcontentsline{toc}{section}{\glossaryname}
+\printglossary
 
 %------------ Index ----------------------
 \clearpage

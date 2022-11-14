@@ -27,6 +27,7 @@ fontspec
 fp
 gettitlestring
 glossaries
+glossaries-extra
 graphics
 handoutwithnotes
 hycolor
