@@ -394,23 +394,6 @@
 	\__ptxcd_content_separator:n {#2}
 }
 
-\defbeamertemplate*{section~page}{BFH}{
-	\separatorpage{section}
-}
-
-\defbeamertemplate{section~page}{BFH-ruled}
-{
-	\separatorpage*{section}
-}
-
-\defbeamertemplate*{lecture~page}{BFH}{
-	\separatorpage{lecture}
-}
-
-\defbeamertemplate{lecture~page}{BFH-ruled}
-{
-	\separatorpage*{lecture}
-}
 
 \cs_new:Nn \__ptxcd_block_begin:n {
 	\par\vskip\medskipamount%
@@ -451,13 +434,19 @@
 	\ifbeamer@inframe\titlepage\else\frame[plain]{\titlepage}\fi
 }
 
-\def\sectionpage{
-	\ifbeamer@inframe\usebeamertemplate*{section~page}\else\frame[plain]{\usebeamertemplate*{section~page}}\fi
+
+\clist_map_inline:nn {section,subsection,lecture} {
+	\exp_args:Nc \def{#1page}{
+		\ifbeamer@inframe\usebeamertemplate*{#1~page}\else\frame[plain]{\usebeamertemplate*{#1~page}}\fi
+	}
+
+\defbeamertemplate*{#1~page}{BFH}
+	{\separatorpage{#1}}
+
+\defbeamertemplate{#1~page}{BFH-ruled}
+	{\separatorpage*{#1}}
 }
 
-\def\lecturepage{
-	\ifbeamer@inframe\usebeamertemplate*{lecture~page}\else\frame[plain]{\usebeamertemplate*{lecture~page}}\fi
-}
 
 
 \mode<all>
