@@ -2,7 +2,7 @@
 
 Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021–2022
 
-bfh 2022/03/20 v2.1.3
+bfh 2022/11/15 v2.1.4
 
 ***************************************************************************
 
@@ -97,3 +97,5 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Small layout adjustments for bfhterminal
 * v2.1.3 (2022/03/20)
   - Fix partnerlogo alignment for titlepage=false in bfhlayout
+* v2.1.4 (2022/11/15)
+  - Fix french translations
