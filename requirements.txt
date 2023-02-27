@@ -67,6 +67,7 @@ svg
 tcolorbox
 textcase
 textpos
+tikzfill
 tracklang
 translations
 transparent
