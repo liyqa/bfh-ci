@@ -561,7 +561,18 @@
 
 \RequirePackage{bfhmodule}
 \LoadBFHModule{tabular}
+
 \ExplSyntaxOn% because \LoadBFHModule is required to switch it off
+
+%itemize
+\AtBeginDocument{
+	\cs_if_exist:NT \frenchsetup {\frenchsetup{StandardItemLabels=true}}
+}
+
+\@ifundefined {scr@fnt@labelitemi}{\newkomafont{labelitemi}{}}{}
+\setkomafont{labelitemi}{\color{BFH-Orange}}
+\cs_new:Nn \__ptxcd_itemlabel: {{\ifvmode\leavevmode\fi\usekomafont{labelitemi}\raise1.25pt\hbox{$\blacktriangleright$}}}
+\renewcommand*{\labelitemi}{\__ptxcd_itemlabel:}
 
 \file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}
 
