@@ -1,8 +1,8 @@
 # BFH-CI – Corporate Design LaTeX Templates for Bern University of Applied Sciences
 
-Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021–2022
+Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021–2023
 
-bfh 2022/11/15 v2.1.4
+bfh 2023/13/07 v2.1.5
 
 ***************************************************************************
 
@@ -99,3 +99,5 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Fix partnerlogo alignment for titlepage=false in bfhlayout
 * v2.1.4 (2022/11/15)
   - Fix french translations
+* v2.1.5 (2023/03/07)
+  - Small layout adjustments in project proposals
