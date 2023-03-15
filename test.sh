@@ -1,6 +1,7 @@
 #!/bin/bash
 set -eu
 
+CWD=$PWD
 BFH_EX_DIR=${BFH_EX_DIR:-examples}
 BFH_TPL_DIR=${BFH_TPL_DIR:-templates}
 
@@ -18,7 +19,7 @@ if ! $FAIL; then
     echo -e "[INFO] $FILE OK"
   done
   
-  cd ..
+  cd $CWD
 fi
 
 if ! $FAIL; then
@@ -46,15 +47,15 @@ if ! $FAIL; then
     echo -e "[INFO] $DIR OK"
   done
 
-  cd ..
+  cd $CWD
 fi
 
 mkdir -p reports/pdfs > /dev/null 2>&1 || true
-find ./{${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.pdf" -exec cp {} reports/pdfs \;
+find {${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.pdf" -exec cp {} reports/pdfs \;
 
 if $FAIL; then
   mkdir reports/logs > /dev/null 2>&1 || true
-  find ./{${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.log" -exec cp {} reports/logs \;
+  find {${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.log" -exec cp {} reports/logs \;
   echo "[INFO] please inspect reports/logs for failure analysis"
   exit 1
 fi
