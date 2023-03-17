@@ -2,8 +2,12 @@
 set -eu
 
 CWD=$PWD
+
 BFH_EX_DIR=${BFH_EX_DIR:-examples}
 BFH_TPL_DIR=${BFH_TPL_DIR:-templates}
+
+LATEXMK_FLAGS="-lualatex -interaction=nonstopmode"
+
 
 FAIL=false
 
@@ -11,7 +15,7 @@ if ! $FAIL; then
   cd $BFH_EX_DIR
   for FILE in $(find . -iname "*.tex"); do
     echo -e "\n[INFO] Building $FILE\n"
-    if ! latexmk -interaction=nonstopmode $FILE > /dev/null; then 
+    if ! latexmk $LATEXMK_FLAGS $FILE > /dev/null; then 
       echo -e "\n\n[ERROR] $FILE FAILED!\n"
       FAIL=true
       break
@@ -37,7 +41,7 @@ if ! $FAIL; then
       done
     else
       echo -e "\n[INFO] Building $DIR\n"
-      if ! latexmk -interaction=nonstopmode > /dev/null; then 
+      if ! latexmk $LATEXMK_FLAGS > /dev/null; then 
         echo -e "\n\n[ERROR] $DIR FAILED!\n"
         FAIL=true
         break
