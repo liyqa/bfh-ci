@@ -1,0 +1,77 @@
+\documentclass[
+	department=hkb,
+]{bfhthesis}
+
+\usepackage[german]{babel}
+\usepackage{microtype}
+
+
+\usepackage[autostyle=true,german=quotes]{csquotes}
+
+% Literatur mit apa
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{datenbanken/bibliography.bib}	
+
+%Für Demozwecke
+\usepackage{blindtext}
+
+\begin{document}				
+
+\title{Dokumentation}
+\subtitle{Untersuchung, Konservierung, Restaurierung}
+\author{Autor}
+
+\ProjectData{
+	Projektnummer= Nummer,
+	Werkbezeichnung=,
+	Titel/Darstellung=,
+	KünstlerIn=,
+	Datierung=,
+	Masse=Höhe:Breite:Tiefe,
+	Material/Technik=,
+	Auflage/Serie=,
+	Problemstellung/Auftrag=,
+	Auftraggeber*In=,
+	Inventar-Nr.=,
+	Eigentümer*In/Standort=,
+	Bearbeitet von=,
+	Verantwortlich=,
+	Datum=,
+}
+
+\maketitle 
+
+% Inhaltsverzeichnis		
+\tableofcontents
+
+
+%----------------Hauptteil---------------------------------------------
+
+
+\input{kapitel/vorbemerkungen}
+%\input{kapitel/identifikation}
+%\input{kapitel/werkbeschreibung}
+%\input{kapitel/zustandsbeschreibung}
+%\input{kapitel/schadensursachen}
+%\input{kapitel/konzeptkonservierung}
+%\input{kapitel/durchgefuehrtemassnahmen}
+%\input{kapitel/verpackung}
+
+
+\Blinddocument
+
+%----------------Anhang--------------------------------------
+
+\appendix
+
+\printbibliography
+
+\listoffigures
+
+\listoftables
+
+\input{anhang/beispielanhang}
+\input{kapitel/selbststaendig}
+
+\end{document}
