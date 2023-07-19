@@ -124,8 +124,9 @@
 \tl_new:N \g__ptxcd_signature_tl
 \newcommand*{\setupSignature}[1]{\tl_gset:Nn \g__ptxcd_signature_tl {#1}}
 
-\newcommand*{\SignatureBox}[1]{%
-	\keyval_parse:NNn \__ptxcd_signature_no_image:n  \__ptxcd_signature_image:nn {#1}
+\NewDocumentCommand{\SignatureBox}{sm}{%
+	\IfBooleanT{#1}{\raisebox{-\height}}
+	{\keyval_parse:NNn \__ptxcd_signature_no_image:n  \__ptxcd_signature_image:nn {#2}}
 }
 
 \cs_new:Nn \__ptxcd_signature_no_image:n {
