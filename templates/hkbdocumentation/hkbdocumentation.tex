@@ -50,14 +50,14 @@
 %----------------Hauptteil---------------------------------------------
 
 
-\input{kapitel/vorbemerkungen}
-%\input{kapitel/identifikation}
-%\input{kapitel/werkbeschreibung}
-%\input{kapitel/zustandsbeschreibung}
-%\input{kapitel/schadensursachen}
-%\input{kapitel/konzeptkonservierung}
-%\input{kapitel/durchgefuehrtemassnahmen}
-%\input{kapitel/verpackung}
+\include{kapitel/vorbemerkungen}
+%\include{kapitel/identifikation}
+%\include{kapitel/werkbeschreibung}
+%\include{kapitel/zustandsbeschreibung}
+%\include{kapitel/schadensursachen}
+%\include{kapitel/konzeptkonservierung}
+%\include{kapitel/durchgefuehrtemassnahmen}
+%\include{kapitel/verpackung}
 
 
 \Blinddocument
@@ -66,13 +66,8 @@
 
 \appendix
 
-\printbibliography
-
-\listoffigures
-
-\listoftables
-
-\input{anhang/beispielanhang}
-\input{kapitel/affidavit}
+\include{anhang/lists}
+\include{anhang/beispielanhang}
+\include{kapitel/affidavit}
 
 \end{document}
