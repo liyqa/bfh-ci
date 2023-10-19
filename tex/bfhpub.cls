@@ -57,7 +57,7 @@
 	department .initial:n = default,
 	department / hkb-doc .code:n {
 		\str_gset:Nn \g_ptxcd_department_str {hkb-doc}
-		\keys_set:nn {ptxcd/pub}{class=scrreprt}
+		\keys_set:nn {ptxcd/pub}{class=scrartcl}
 	},
 	department / unknown .code:n = {
 			\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}

@@ -53,7 +53,7 @@
 	class .initial:n = scrbook,
 	department .choice:,
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
-	department / hkb-doc .code:n = \str_gset:Nn \g_ptxcd_department_str {hkb-doc}\tl_gset:Nn \g_ptxcd_pub_class_tl {scrreprt},
+	department / hkb-doc .code:n = \str_gset:Nn \g_ptxcd_department_str {hkb-doc}\tl_gset:Nn \g_ptxcd_pub_class_tl {scrartcl},
 	department .initial:n = default,
 	department / unknown .code:n = {
 			\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}
