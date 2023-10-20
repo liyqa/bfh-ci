@@ -53,6 +53,7 @@
 	class .initial:n = scrbook,
 	department .choice:,
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
+	department / hkb-doc .code:n = \str_gset:Nn \g_ptxcd_department_str {hkb-doc}\tl_gset:Nn \g_ptxcd_pub_class_tl {scrartcl},
 	department .initial:n = default,
 	department / unknown .code:n = {
 			\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}
@@ -123,8 +124,9 @@
 \tl_new:N \g__ptxcd_signature_tl
 \newcommand*{\setupSignature}[1]{\tl_gset:Nn \g__ptxcd_signature_tl {#1}}
 
-\newcommand*{\SignatureBox}[1]{%
-	\keyval_parse:NNn \__ptxcd_signature_no_image:n  \__ptxcd_signature_image:nn {#1}
+\NewDocumentCommand{\SignatureBox}{sm}{%
+	\IfBooleanT{#1}{\raisebox{-\height}}
+	{\keyval_parse:NNn \__ptxcd_signature_no_image:n  \__ptxcd_signature_image:nn {#2}}
 }
 
 \cs_new:Nn \__ptxcd_signature_no_image:n {

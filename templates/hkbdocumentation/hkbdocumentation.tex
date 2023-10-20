@@ -1,0 +1,74 @@
+% !TeX program=lualatex
+\documentclass[
+	department=hkb-doc
+]{bfhthesis}
+
+\usepackage[german]{babel}
+\usepackage{microtype}
+
+
+\usepackage[autostyle=true,german=quotes]{csquotes}
+
+% Literatur mit apa
+\usepackage[style=apa]{biblatex}
+
+\addbibresource{datenbanken/bibliography.bib}	
+
+%Für Demozwecke
+\usepackage{blindtext}
+
+\begin{document}				
+
+\title{Dokumentation}
+\subtitle{Untersuchung, Konservierung, Restaurierung}
+\author{Autor}
+\titlegraphic*{\includegraphics{example-image}}
+
+\ProjectData{
+	Projektnummer= Nummer,
+	Werkbezeichnung=,
+	Titel/Darstellung=,
+	KünstlerIn=,
+	Datierung=,
+	Masse=Höhe:Breite:Tiefe,
+	Material/Technik=,
+	Auflage/Serie=,
+	Problemstellung/Auftrag=,
+	Auftraggeber*In=,
+	Inventar-Nr.=,
+	Eigentümer*In/Standort=,
+	Bearbeitet von=,
+	Verantwortlich=,
+	Datum=,
+}
+
+\maketitle 
+
+% Inhaltsverzeichnis		
+\tableofcontents
+
+
+%----------------Hauptteil---------------------------------------------
+
+
+\include{kapitel/vorbemerkungen}% \input kann verwendet werden, wenn keine neue Seite begonnen werden soll
+%\include{kapitel/identifikation}
+%\include{kapitel/werkbeschreibung}
+%\include{kapitel/zustandsbeschreibung}
+%\include{kapitel/schadensursachen}
+%\include{kapitel/konzeptkonservierung}
+%\include{kapitel/durchgefuehrtemassnahmen}
+%\include{kapitel/verpackung}
+
+
+\Blinddocument
+
+%----------------Anhang--------------------------------------
+
+\appendix
+
+\include{anhang/lists}
+\include{anhang/beispielanhang}
+\include{kapitel/affidavit}
+
+\end{document}
