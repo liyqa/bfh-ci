@@ -1,4 +1,4 @@
-%% This is file `bfhsciposter.cls' version 2.1.5 (2023/03/07),
+%% This is file `bfhsciposter.cls' version 2.2.0 (2023/10/20),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -30,7 +30,7 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplPackage{bfhsciposter}{2023/03/07}{2.1.5}{Scientific poster layout of BFH}
+\ProvidesExplPackage{bfhsciposter}{2023/10/20}{2.2.0}{Scientific poster layout of BFH}
 
 \RequirePackage{l3keys2e}
 \prop_new:N \g_ptxcd_clsopts_prop

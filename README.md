@@ -2,7 +2,7 @@
 
 Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021–2023
 
-bfh 2023/13/07 v2.1.5
+bfh 2023/10/20 v2.2.0
 
 ***************************************************************************
 
@@ -101,3 +101,6 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Fix french translations
 * v2.1.5 (2023/03/07)
   - Small layout adjustments in project proposals
+ * v2.2.0 (2023/1020)
+  - Add hkbdocumentation template and hkb-doc mode to support HKB project documentation
+  - fix BFHNoteBox to be used with bfhbeamer
