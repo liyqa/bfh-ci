@@ -54,11 +54,8 @@
 	class .initial:n = scrartcl,
 	department .choice:,
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
+	department / hkb-doc .code:n = \str_gset:Nn \g_ptxcd_department_str {hkb-doc}\tl_gset:Nn \g_ptxcd_pub_class_tl {scrartcl},
 	department .initial:n = default,
-	department / hkb-doc =  .code:n {
-		\str_gset:Nn \g_ptxcd_department_str {hkb-doc}
-		\keys_set:nn {ptxcd/pub}{class=scrartcl}
-	},
 	department / unknown .code:n = {
 			\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}
 		},
