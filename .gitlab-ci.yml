@@ -20,7 +20,30 @@ variables:
   BFH_PACKAGE_NAME: "BFH-LATEX"
   REGISTRY_PROJECT_ID: 20951
 
+
 test:
+  variables:
+    TERM: xterm
+  stage: test
+  image: registry.gitlab.ti.bfh.ch/bfh-latex/registry/texlive-min:latest
+  before_script:
+    - tlmgr update --self --all
+    - tlmgr install `cat requirements.txt`
+    - tlmgr path add
+    - mkdir -p `kpsewhich --var-value=TEXMFHOME`
+    - cp -r $BFH_CI_DIR `kpsewhich --var-value=TEXMFHOME`
+  script:
+    - /bin/bash test.sh
+  artifacts:
+    paths:
+      - reports
+    when: always
+    expire_in: 2h
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "develop"'
+    - if: '$CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH'
+
+test-dev:
   variables:
     GIT_STRATEGY: none
     TERM: xterm
