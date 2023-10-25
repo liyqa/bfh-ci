@@ -2,6 +2,7 @@
 set -eu
 
 CWD=$PWD
+CI_PROJECT_DIR=${CI_PROJECT_DIR:-$PWD}
 
 BFH_EX_DIR=${BFH_EX_DIR:-examples}
 BFH_TPL_DIR=${BFH_TPL_DIR:-templates}
@@ -54,12 +55,12 @@ if ! $FAIL; then
   cd $CWD
 fi
 
-mkdir -p reports/pdfs > /dev/null 2>&1 || true
-find {${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.pdf" -exec cp {} reports/pdfs \;
+mkdir -p ${CI_PROJECT_DIR}/reports/pdfs > /dev/null 2>&1 || true
+find {${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.pdf" -exec cp {} ${CI_PROJECT_DIR}/reports/pdfs \;
 
 if $FAIL; then
-  mkdir reports/logs > /dev/null 2>&1 || true
-  find {${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.log" -exec cp {} reports/logs \;
+  mkdir ${CI_PROJECT_DIR}/reports/logs > /dev/null 2>&1 || true
+  find {${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.log" -exec cp {} ${CI_PROJECT_DIR}/reports/logs \;
   echo "[INFO] please inspect reports/logs for failure analysis"
   exit 1
 fi
