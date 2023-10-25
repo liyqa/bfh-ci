@@ -45,6 +45,7 @@ test:
   artifacts:
     paths:
       - reports
+    when: on_failure
     expire_in: 2h
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
