@@ -2,13 +2,12 @@
 set -eu
 
 CWD=$PWD
-CI_PROJECT_DIR=${CI_PROJECT_DIR:-$PWD}
+export CI_PROJECT_DIR=${CI_PROJECT_DIR:-$PWD}
 
 BFH_EX_DIR=${BFH_EX_DIR:-examples}
 BFH_TPL_DIR=${BFH_TPL_DIR:-templates}
 
-LATEXMK_FLAGS="-lualatex -interaction=nonstopmode"
-
+LATEXMK_FLAGS="-r $CI_PROJECT_DIR/CI.rc"
 
 FAIL=false
 
