@@ -30,8 +30,6 @@ test:
     - tlmgr update --self --all
     - tlmgr install `cat requirements.txt`
     - tlmgr path add
-    - mkdir -p `kpsewhich --var-value=TEXMFHOME`
-    - cp -r $BFH_CI_DIR `kpsewhich --var-value=TEXMFHOME`
   script:
     - /bin/bash test.sh
   artifacts:
@@ -58,8 +56,6 @@ test-dev:
     - tlmgr update --self --all
     - tlmgr install `cat requirements.txt`
     - tlmgr path add
-    - mkdir -p `kpsewhich --var-value=TEXMFHOME`
-    - cp -r $BFH_CI_DIR `kpsewhich --var-value=TEXMFHOME`
   script:
     - /bin/bash test.sh
     - git checkout integration || git checkout -b integration
