@@ -69,6 +69,7 @@ svg
 tcolorbox
 textcase
 textpos
+tex-gyre
 tikzfill
 tracklang
 translations

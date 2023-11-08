@@ -1,0 +1,16 @@
+# BFH-CI latexmk config file to allow special requirements for testing.
+
+$pdf_mode=4;
+$do_cd=1;
+
+## Find bfh-ci sources if running via CI without l3build
+if(defined $ENV{CI_PROJECT_DIR})
+{
+	ensure_path('TEXINPUTS',"$ENV{CI_PROJECT_DIR}/tex//");
+}
+
+# internal command to allow allow the hkb logos to be optional
+$pre_tex_code="\\expandafter\\def\\csname BFH-optional-Logo\\endcsname{true}\\def\\include{\\clearpage\\input}";
+
+$lualatex="lualatex %O %P";
+$lualatex_silent_switch=1;
