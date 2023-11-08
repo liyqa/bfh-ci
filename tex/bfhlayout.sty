@@ -1,4 +1,4 @@
-%% This is file `bfhlayout.sty' version 2.1.5 (2023/03/07),
+%% This is file `bfhlayout.sty' version 2.2.0 (2023/10/20),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -29,7 +29,7 @@
 %% ============================================================================
 %%
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bfhlayout}[2023/03/07 v2.1.5 BFH style package (layout)]
+\ProvidesPackage{bfhlayout}[2023/10/20 v2.2.0 BFH style package (layout)]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Process Options created for bfharticle
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -277,10 +277,11 @@
 %% ============================== BFH Item List ==============================
 %%
 \@ifundefined {scr@fnt@labelitemi}{\newkomafont{labelitemi}{}}{}
-\setkomafont{labelitemi}{\color{BFH-Orange}}
+
 \cs_new:Nn \__ptxcd_itemlabel: {{\ifvmode\leavevmode\fi\usekomafont{labelitemi}\raise1.25pt\hbox{$\blacktriangleright$}}}
+\AddToHook{begindocument/end}[bfh-ci-label]{\renewcommand*{\labelitemi}{\__ptxcd_itemlabel:}\setkomafont{labelitemi}{\color{BFH-Orange}}}
 \newcommand*{\bfhitemlabel}{\__ptxcd_itemlabel:\quad}
-\renewcommand*{\labelitemi}{\__ptxcd_itemlabel:}
+
 %%
 %%
 %% ===================== Set fonts for caption, chapter etc. ==================

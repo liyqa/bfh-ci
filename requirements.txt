@@ -7,6 +7,7 @@ beamer
 babel
 biber
 biblatex
+biblatex-apa
 bigintcalc
 bitset
 blindtext
@@ -46,6 +47,7 @@ listingsutf8
 ltxcmds
 luatex
 lua-uni-algos
+microtype
 mfirstuc
 multirow
 mwe
@@ -67,6 +69,7 @@ svg
 tcolorbox
 textcase
 textpos
+tex-gyre
 tikzfill
 tracklang
 translations

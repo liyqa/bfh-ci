@@ -1,4 +1,4 @@
-%% This is file `bfhpub.cls' version 2.1.5 (2023/03/07),
+%% This is file `bfhpub.cls' version 2.2.0 (2023/10/20),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -31,7 +31,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
 \ProvidesExplClass{bfhpub}
-{2023/03/07}{2.1.5}{Publications using Corporate Design of BFH (BFH-CI)}
+{2023/10/20}{2.2.0}{Publications using Corporate Design of BFH (BFH-CI)}
 
 \RequirePackage{l3keys2e}
 
@@ -54,6 +54,7 @@
 	class .initial:n = scrartcl,
 	department .choice:,
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
+	department / hkb-doc .code:n = \str_gset:Nn \g_ptxcd_department_str {hkb-doc}\tl_gset:Nn \g_ptxcd_pub_class_tl {scrartcl},
 	department .initial:n = default,
 	department / unknown .code:n = {
 			\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}
