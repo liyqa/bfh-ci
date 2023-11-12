@@ -4,10 +4,8 @@
 \documentclass[
 	invert-title=true,
 	titlepage=false,
-	titleimage-ratio=13,
-	parskip=half-
+	titleimage-ratio=13
 ]{bfhpub}				% KOMA-script report
-%---------------------------------------------------------------------------
 %---------------------------------------------------------------------------
 % Documents paths
 %---------------------------------------------------------------------------
@@ -19,10 +17,17 @@
 % Include Packages
 \usepackage[french,ngerman,main=english]{babel}
 %---------------------------------------------------------------------------
+\usepackage{geometry}
+\geometry{
+   a4paper, % Papierformat
+   top=3cm, bottom=4cm, % Rand oben/unten
+   outer=2.5cm, inner=3cm % aussen/inne
+}
+%---------------------------------------------------------------------------
 % Hyperref Package (Create links in a pdf)
 %---------------------------------------------------------------------------
 \usepackage[
- 	hidelinks
+   hidelinks
   ,colorlinks
   ,linkcolor=.
   ,filecolor=BFH-MediumGreen
@@ -33,13 +38,23 @@
   ,hypertexnames = {true},	% no failures "same page(i)"
 ]{hyperref}
 
+\LoadBFHModule{boxes}
+
 \usepackage{multicol}
 
-\newcommand*{\pkg}[1]{\texttt{#1}}
-\newcommand*{\cls}[1]{\texttt{#1}}
-\newcommand*{\code}[1]{\texttt{#1}}
+\newcommand*{\key}[1]{\enquote{\texttt{#1}}}
+\newcommand*{\code}[1]{\enquote{\texttt{#1}}}
 
-\LoadBFHModule{boxes}
+%---------------------------------------------------------------------------
+\ihead*{\csname@title\endcsname{}}
+\chead*{}
+\ohead*{\csname@subtitle\endcsname{}}
+
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+
+\colorlet{BFH-Title}{white}
 
 \begin{document}
 %----------------  BFH tile page   -----------------------------------------
