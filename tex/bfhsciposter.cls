@@ -574,7 +574,9 @@
 \cs_new:Nn \__ptxcd_itemlabel: {{\ifvmode\leavevmode\fi\usekomafont{labelitemi}\raise1.25pt\hbox{$\blacktriangleright$}}}
 \renewcommand*{\labelitemi}{\__ptxcd_itemlabel:}
 
-\file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}
+%custom config depends on department_str
+\file_if_exist_input:nF {bfh-\g_ptxcd_department_str.cfg}
+	{\file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}}
 
 \endinput
 %end of bfhsciposter.cls

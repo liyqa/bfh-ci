@@ -164,7 +164,8 @@
 } % End declarationOfAuthorship
 
 %custom config depends on department_str
-\file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}
+\file_if_exist_input:nF {bfh-\g_ptxcd_department_str.cfg}
+	{\file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}}
 
 \endinput
 %End of class bfhthesis.cls
