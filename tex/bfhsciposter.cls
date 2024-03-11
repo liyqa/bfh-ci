@@ -1,9 +1,9 @@
-%% This is file `bfhsciposter.cls' version 2.2.0 (2023/10/20),
+%% This is file `bfhsciposter.cls' version 2.2.1 (2024-03-11),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
 %%
-%%  Copyright (C) 2021-2023 by
+%%  Copyright (C) 2021–2024 by
 %%      Marei Peischl <marei@peitex.de>
 %%      Andreas Habegger <andreas.habegger@bfh.ch>
 %%
@@ -30,7 +30,7 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplPackage{bfhsciposter}{2023/10/20}{2.2.0}{Scientific poster layout of BFH}
+\ProvidesExplPackage{bfhsciposter}{2024-03-11}{2.2.1}{Scientific poster layout of BFH}
 
 \RequirePackage{l3keys2e}
 \prop_new:N \g_ptxcd_clsopts_prop

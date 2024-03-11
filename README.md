@@ -1,8 +1,8 @@
 # BFH-CI – Corporate Design LaTeX Templates for Bern University of Applied Sciences
 
-Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021–2023
+Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021–2024
 
-bfh 2023/10/20 v2.2.0
+bfh 2024-03-11 v2.2.1
 
 ***************************************************************************
 
@@ -104,3 +104,5 @@ BFH-CI uses the translations package to provide translations for specific elemen
 * v2.2.0 (2023/10/20)
   - Add hkbdocumentation template and hkb-doc mode to support HKB project documentation
   - fix BFHNoteBox to be used with bfhbeamer
+* v2.2.1 (2024/03/11)
+  - Layout adjustment for hkbdocument and fix file structure for this mode

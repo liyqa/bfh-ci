@@ -1,9 +1,9 @@
-%% This is file `bfhbeamer.cls' version 2.2.0 (2023/10/20),
+%% This is file `bfhbeamer.cls' version 2.2.1 (2024-03-11),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
 %%
-%%  Copyright (C) 2021-2023 by
+%%  Copyright (C) 2021–2024 by
 %%      Marei Peischl <marei@peitex.de>
 %%      Andreas Habegger <andreas.habegger@bfh.ch>
 %%
@@ -29,7 +29,7 @@
 %% ============================================================================
 %%
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{bfhbeamer}[2023/10/20 v2.2.0 BFH-CI beamer layout, CI of Bern University of Applied Sciences]
+\ProvidesClass{bfhbeamer}[2024-03-11 v2.2.1 BFH-CI beamer layout, CI of Bern University of Applied Sciences]
 
 \RequirePackage{l3keys2e}
 \PassOptionsToPackage{table}{xcolor}
