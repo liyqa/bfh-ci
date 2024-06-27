@@ -1,5 +1,5 @@
 \ProvideDictionaryFor{German}{bfhtranslations}[2022/03/01]
-%% ==== Translations for 
+%% ==== Translations for
 \ProvideDictTranslation{Learning Objectives}{Lernziele}
 \ProvideDictTranslation{learning objectives}{Lernziele}
 \ProvideDictTranslation{topic of study}{Studienrichtung}
@@ -22,10 +22,10 @@
 \ProvideDictTranslation{Expert}{Experte}
 \ProvideDictTranslation{experts}{Experten}
 \ProvideDictTranslation{Experts}{Experten}
-\ProvideDictTranslation{project partner}{Projekt Partner}
-\ProvideDictTranslation{Project partner}{Projekt Partner}
-\ProvideDictTranslation{project partners}{Projekt Partner}
-\ProvideDictTranslation{Project partners}{Projekt Partner}
+\ProvideDictTranslation{project partner}{Projektpartner}
+\ProvideDictTranslation{Project partner}{Projektpartner}
+\ProvideDictTranslation{project partners}{Projektpartner}
+\ProvideDictTranslation{Project partners}{Projektpartner}
 \ProvideDictTranslation{Supervisor}{Betreuer}
 \ProvideDictTranslation{supervisor}{Betreuer}
 \ProvideDictTranslation{Co-Supervisor}{Co-Betreuer}
