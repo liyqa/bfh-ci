@@ -63,3 +63,31 @@ function update_tag(file,content,tagname,tagdate)
   end
 	return replaced
 end
+
+--[[
+  # CTAN/Upload configuration
+]]
+gitlab_base_url = "https://gitlab.ti.bfh.ch/bfh-latex/bfh-ci"
+ctanpkg = module
+ctanzip=ctanpkg.."-ctan_v"..packageversion
+uploadconfig = {
+	author = "Marei Peischl, Andreas Habegger",
+	uploader = "Marei Peischl",
+	description = "This bundle provides possibilities to use the Corporate Design of Bern University of Applied Sciences (BFH) with LaTeX. It contains document classes as well as some auxiliary packages for the layout settings as well as some demo files.",
+	pkg = ctanpkg,
+	version = packageversion .. " " .. packagedate,
+	license = "lppl1.3c",
+	summary = "Corporate Design for Bern University of Applied Sciences",
+	ctanPath = "/macros/latex/contrib/" .. ctanpkg,
+	home = "https://www.ulb.tu-darmstadt.de/finden_nutzen/medien_nutzen/dokumente_erstellen/latex/index.en.jsp",
+	support = "https://www.ulb.tu-darmstadt.de/lernen_arbeiten/lehr_und_lernformate/textverarbeitung/textverarbeitung.en.jsp",
+	repository = {gitlab_base_url .. ".git"},
+	bugtracker = {gitlab_base_url .. "/-/issues"},
+	announcement_file = "ctan.ann",
+	update = true,
+	-- copied from CTAN entry https://ctan.org/json/2.0/pkg/bfh-ci on 2025-04-01
+	topic = {
+		"doc-templ", "std-conform", "presentation", "dissertation", "class", "letter", "poster"
+	},
+	note_file = "ctan.note"
+}
