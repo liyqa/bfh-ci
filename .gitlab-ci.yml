@@ -81,10 +81,10 @@ package_job:
     - cd $BFH_EX_DIR && git archive ${CI_COMMIT_TAG} --prefix=${BFH_EX_PATH_PREFIX} ./ --format=${BFH_ARCHIVE_TYPE} -o ../${BFH_EX_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} && cd ..
     - cd $BFH_TPL_DIR && git archive ${CI_COMMIT_TAG} --prefix=${BFH_TPL_PATH_PREFIX} ./ --format=${BFH_ARCHIVE_TYPE} -o ../${BFH_TPL_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} && cd ..
     - git tag -l -n | grep ${CI_COMMIT_TAG} | awk '{$1=""; print $0}' | cut -d ' ' -f2- | tee release.txt
-    - 'curl --header "PRIVATE-TOKEN: $REGISTRY_UPLOAD_TOKEN" --upload-file ${BFH_CI_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_CI_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
-    - 'curl --header "PRIVATE-TOKEN: $REGISTRY_UPLOAD_TOKEN" --upload-file ${BFH_EX_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_EX_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
-    - 'curl --header "PRIVATE-TOKEN: $REGISTRY_UPLOAD_TOKEN" --upload-file ${BFH_TPL_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_TPL_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
-    - 'curl --header "PRIVATE-TOKEN: $REGISTRY_UPLOAD_TOKEN" --upload-file release.txt "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/release_${CI_COMMIT_TAG}.txt"'
-    - 'curl --header "PRIVATE-TOKEN: $REGISTRY_UPLOAD_TOKEN" --upload-file requirements.txt "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/requirements.txt"'
+    - 'curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${BFH_CI_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_CI_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
+    - 'curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${BFH_EX_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_EX_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
+    - 'curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${BFH_TPL_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_TPL_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
+    - 'curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file release.txt "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/release_${CI_COMMIT_TAG}.txt"'
+    - 'curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file requirements.txt "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/requirements.txt"'
   rules:
     - if: $CI_COMMIT_TAG
