@@ -1,9 +1,9 @@
-%% This is file `bfhthesis.cls' version 2.2.1 (2024-03-11),
+%% This is file `bfhthesis.cls' version 2.2.3 (2025-04-01),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
 %%
-%%  Copyright (C) 2021–2024 by
+%%  Copyright (C) 2021--2025 by
 %%      Marei Peischl <marei@peitex.de>
 %%      Andreas Habegger <andreas.habegger@bfh.ch>
 %%
@@ -30,7 +30,7 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplClass{bfhthesis}{2024-03-11}{2.2.1}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
+\ProvidesExplClass{bfhthesis}{2025-04-01}{2.2.3}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
 
 \RequirePackage{l3keys2e}
 
