@@ -24,7 +24,7 @@
 \usepackage[french,ngerman,main=english]{babel}
 %% To disable the french list setting you can add -- see https://gitlab.ti.bfh.ch/bfh-latex/bfh-ci/-/issues/166
 %\frenchsetup{StandardLists=true}
-\usepackage[babel, german=quotes]{csquotes}
+\usepackage[babel,german=quotes]{csquotes}
 %---------------------------------------------------------------------------
 \usepackage{blindtext}  %% For placeholder text only
 %---------------------------------------------------------------------------
@@ -109,6 +109,22 @@
 echo hello `\StartConsole`
 hello
 \end{ubuntu}
+
+
+\setupLinuxPrompt[john][myserver][][\$ ][17]{color=BFH-LightGreen}
+
+\begin{ubuntu}
+Set-ExecutionPolicy Unrestricted -Scope Process `\StartConsole`
+Die Ausführungsrichtlinie trägt zum Schutz vor nicht vertrauenswürdigen Skripts bei. ... Möchten Sie die Ausführungsrichtlinie ändern?
+[J]Ja  [A]Ja,alle  [N]Nein  [K]Nein,keine  [H]Anhalten  [?]Hilfe
+(Standard ist "N"): J`\setupLinuxPrompt{student}`
+python -m venv btm1503venv # create new virtual environment
+cd btm1503venv`\setupLinuxPrompt[john][myserver][/home/john/btm1503venv][\$ ]{color=green}`
+.\Scripts\activate # work within venv -> '(btm1503venv)' prompt `\setupLinuxPrompt[(btm1503venv)john][myserver][/home/john/btm1503venv][\$ ][9]{color=green}`
+pip install spyder-kernels numpy mnist
+deactivate # exit virtual environment after you are done
+\end{ubuntu}
+
 
 Using \texttt{biblatex} you can display bibliography divided into sections, depending of citation type. 
 Let's cite! The Einstein's journal paper \cite{einstein} and the Dirac's book \cite{dirac} are physics related items. 
