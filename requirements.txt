@@ -82,5 +82,6 @@ wrapfig
 xcolor
 xfor
 xkeyval
+xstring
 xpatch
 zref
