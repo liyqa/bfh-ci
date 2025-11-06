@@ -258,36 +258,60 @@ Please pay attention to the fact that the current implementation to change the p
 \tcbset{listing engine=listings}
 \setupLinuxPrompt{student}
 \begin{ubuntu}
-	whoami `\StartConsole`
-	student `\setupLinuxPrompt{student}`
-	sudo su `\setupLinuxPrompt{root}`
-	hostname `\StartConsole`
-	ubuntu`\setupLinuxPrompt{root}`
-	ssh bob@remotehost`\StartConsole`
-	student@remotehost's`\ `password:
-	Linux remote host 2.6.32-5-686 #1 SMP Sun Sep 23 09:49:36 UTC 2012 i686
-	You have mail.
-	Last login: Wed Oct 16 01:12:35 2012 from localhost`\setupLinuxPrompt{remote}`
-	whoami`\StartConsole`
-	user`\setupLinuxPrompt{remote}`
-	_
+whoami `\StartConsole`
+student `\setupLinuxPrompt{student}`
+sudo su `\setupLinuxPrompt{root}`
+hostname `\StartConsole`
+ubuntu`\setupLinuxPrompt{root}`
+ssh bob@remotehost`\StartConsole`
+student@remotehost's`\ `password:
+Linux remote host 2.6.32-5-686 #1 SMP Sun Sep 23 09:49:36 UTC 2012 i686
+You have mail.
+Last login: Wed Oct 16 01:12:35 2012 from localhost`\setupLinuxPrompt{remote}`
+whoami`\StartConsole`
+user`\setupLinuxPrompt{remote}`
+_
 \end{ubuntu}
 
 \begin{macos}
-	whoami `\StartConsole`
-	root `\setupOSXPrompt{root}`
-	hostname `\StartConsole`
-	ubuntu`\setupOSXPrompt{root}`
-	ssh bob@remotehost`\StartConsole`
-	bob@remotehost's`\ `password:
-	Linux remote host 2.6.32-5-686 #1 SMP Sun Sep 23 09:49:36 UTC 2012 i686
-	You have mail.
-	Last login: Wed Oct 16 01:12:35 2012 from localhost`\setupOSXPrompt{remote}`
-	whoami`\StartConsole`
-	user`\setupOSXPrompt{remote}`
-	_
+whoami `\StartConsole`
+root `\setupOSXPrompt{root}`
+hostname `\StartConsole`
+ubuntu`\setupOSXPrompt{root}`
+ssh bob@remotehost`\StartConsole`
+bob@remotehost's`\ `password:
+Linux remote host 2.6.32-5-686 #1 SMP Sun Sep 23 09:49:36 UTC 2012 i686
+You have mail.
+Last login: Wed Oct 16 01:12:35 2012 from localhost`\setupOSXPrompt{remote}`
+whoami`\StartConsole`
+user`\setupOSXPrompt{remote}`
+_
 \end{macos}
 \end{multicols}
+
+\subsubsection{terminal environment with more optional arguments}
+There is a newer version of the terminal environment which is fully compliant to the initial variant. The evolution of this environment provides the follwoing fatures.
+
+\begin{itemize}
+ \item provides \verb|\setupLinuxPrompt[user][host][pwd][prompt char][pwd chars]|
+ \item preserves \verb|\setupLinuxPrompt{student}| command uses instead of \verb|\newcommand| use \verb|\NewDocumentCommand|
+ \item the \verb|[pwd chars]| limit the chars count of \verb|[pwd]| string and thus truncate the string. It is useful in multi column context to limit prompt overrun.
+\end{itemize}
+
+\setupLinuxPrompt[john][myserver][][\$ ]{color=BFH-LightGreen}
+
+\begin{ubuntu}
+Set-ExecutionPolicy Unrestricted -Scope Process `\StartConsole`
+Die Ausführungsrichtlinie trägt zum Schutz vor nicht vertrauenswürdigen Skripts bei. ... Möchten Sie die Ausführungsrichtlinie ändern?
+[J]Ja  [A]Ja,alle  [N]Nein  [K]Nein,keine  [H]Anhalten  [?]Hilfe
+(Standard ist "N"): J`\setupLinuxPrompt{student}`
+python -m venv btm1503venv # create new virtual environment
+cd btm1503venv`\setupLinuxPrompt[john][myserver][/home/john/btm1503venv][\$ ]{color=green}`
+.\Scripts\activate # work within venv -> '(btm1503venv)' prompt `\setupLinuxPrompt[(btm1503venv)john][myserver][/home/john/btm1503venv][\$ ]{color=green}`
+pip install spyder-kernels numpy mnist
+deactivate # exit virtual environment after you are done
+\end{ubuntu}
+
 
 \subsubsection{terminal using minted}
 
