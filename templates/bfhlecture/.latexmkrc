@@ -16,6 +16,15 @@ sub eps2pdf {
    system("epstopdf $_[0].eps");
    }
 
+## Find bfh-ci sources if running via CI without l3build
+## switch to batchmode in CI to simplify debugging
+
+if(defined $ENV{CI_PROJECT_DIR})
+{
+	$lualatex_silent_switch=1;
+	ensure_path('TEXINPUTS',"$ENV{CI_PROJECT_DIR}/tex//");
+}
+
 ##
 ## GLO to GLS conversion hook
 ##

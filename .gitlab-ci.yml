@@ -20,7 +20,27 @@ variables:
   BFH_PACKAGE_NAME: "BFH-LATEX"
   REGISTRY_PROJECT_ID: 20951
 
+
 test:
+  variables:
+    TERM: xterm
+  stage: test
+  image: registry.gitlab.ti.bfh.ch/bfh-latex/registry/texlive-min:latest
+  before_script:
+    - tlmgr update --self --all
+    - tlmgr install `cat requirements.txt`
+    - tlmgr path add
+  script:
+    - /bin/bash test.sh
+  artifacts:
+    paths:
+      - reports
+    when: always
+    expire_in: 2h
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "develop" && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH'
+
+test-dev:
   variables:
     GIT_STRATEGY: none
     TERM: xterm
@@ -30,13 +50,11 @@ test:
     - apt update && apt install -y git make
     - git config --global user.email "bot.latex@gitlab.ti.bfh.ch"
     - git config --global user.name "LaTeX Bot"
-    - git clone https://${LATEX_BOT_USER_NAME}:${LATEX_BOT_USER_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git bfh-latex
-    - cd bfh-latex && git checkout develop
+    - git clone https://${LATEX_BOT_USER_NAME}:${LATEX_BOT_USER_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git ${CI_PROJECT_DIR}
+    - cd ${CI_PROJECT_DIR} && git checkout develop
     - tlmgr update --self --all
     - tlmgr install `cat requirements.txt`
     - tlmgr path add
-    - mkdir -p `kpsewhich --var-value=TEXMFHOME`
-    - cp -r $BFH_CI_DIR `kpsewhich --var-value=TEXMFHOME`
   script:
     - /bin/bash test.sh
     - git checkout integration || git checkout -b integration
@@ -45,6 +63,7 @@ test:
   artifacts:
     paths:
       - reports
+    when: always
     expire_in: 2h
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
@@ -62,10 +81,10 @@ package_job:
     - cd $BFH_EX_DIR && git archive ${CI_COMMIT_TAG} --prefix=${BFH_EX_PATH_PREFIX} ./ --format=${BFH_ARCHIVE_TYPE} -o ../${BFH_EX_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} && cd ..
     - cd $BFH_TPL_DIR && git archive ${CI_COMMIT_TAG} --prefix=${BFH_TPL_PATH_PREFIX} ./ --format=${BFH_ARCHIVE_TYPE} -o ../${BFH_TPL_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} && cd ..
     - git tag -l -n | grep ${CI_COMMIT_TAG} | awk '{$1=""; print $0}' | cut -d ' ' -f2- | tee release.txt
-    - 'curl --header "PRIVATE-TOKEN: $REGISTRY_UPLOAD_TOKEN" --upload-file ${BFH_CI_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_CI_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
-    - 'curl --header "PRIVATE-TOKEN: $REGISTRY_UPLOAD_TOKEN" --upload-file ${BFH_EX_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_EX_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
-    - 'curl --header "PRIVATE-TOKEN: $REGISTRY_UPLOAD_TOKEN" --upload-file ${BFH_TPL_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_TPL_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
-    - 'curl --header "PRIVATE-TOKEN: $REGISTRY_UPLOAD_TOKEN" --upload-file release.txt "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/release_${CI_COMMIT_TAG}.txt"'
-    - 'curl --header "PRIVATE-TOKEN: $REGISTRY_UPLOAD_TOKEN" --upload-file requirements.txt "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/requirements.txt"'
+    - 'curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${BFH_CI_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_CI_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
+    - 'curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${BFH_EX_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_EX_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
+    - 'curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${BFH_TPL_ARCHIVE_NAME}.${BFH_ARCHIVE_TYPE} "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/${BFH_TPL_ARCHIVE_NAME}_${CI_COMMIT_TAG}.${BFH_ARCHIVE_TYPE}"'
+    - 'curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file release.txt "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/release_${CI_COMMIT_TAG}.txt"'
+    - 'curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file requirements.txt "${CI_API_V4_URL}/projects/${REGISTRY_PROJECT_ID}/packages/generic/${BFH_PACKAGE_NAME}/${CI_COMMIT_TAG}/requirements.txt"'
   rules:
     - if: $CI_COMMIT_TAG

@@ -1,8 +1,13 @@
 #!/bin/bash
 set -eu
 
+CWD=$PWD
+export CI_PROJECT_DIR=${CI_PROJECT_DIR:-$PWD}
+
 BFH_EX_DIR=${BFH_EX_DIR:-examples}
 BFH_TPL_DIR=${BFH_TPL_DIR:-templates}
+
+LATEXMK_FLAGS="-r ${CI_PROJECT_DIR}/CI.rc"
 
 FAIL=false
 
@@ -10,7 +15,7 @@ if ! $FAIL; then
   cd $BFH_EX_DIR
   for FILE in $(find . -iname "*.tex"); do
     echo -e "\n[INFO] Building $FILE\n"
-    if ! latexmk -interaction=nonstopmode $FILE > /dev/null; then 
+    if ! latexmk $LATEXMK_FLAGS $FILE > /dev/null; then 
       echo -e "\n\n[ERROR] $FILE FAILED!\n"
       FAIL=true
       break
@@ -18,7 +23,7 @@ if ! $FAIL; then
     echo -e "[INFO] $FILE OK"
   done
   
-  cd ..
+  cd $CWD
 fi
 
 if ! $FAIL; then
@@ -36,7 +41,7 @@ if ! $FAIL; then
       done
     else
       echo -e "\n[INFO] Building $DIR\n"
-      if ! latexmk -interaction=nonstopmode > /dev/null; then 
+      if ! latexmk $LATEXMK_FLAGS > /dev/null; then 
         echo -e "\n\n[ERROR] $DIR FAILED!\n"
         FAIL=true
         break
@@ -46,15 +51,15 @@ if ! $FAIL; then
     echo -e "[INFO] $DIR OK"
   done
 
-  cd ..
+  cd $CWD
 fi
 
-mkdir -p reports/pdfs > /dev/null 2>&1 || true
-find ./{${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.pdf" -exec cp {} reports/pdfs \;
+mkdir -p ${CI_PROJECT_DIR}/reports/pdfs > /dev/null 2>&1 || true
+find {${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.pdf" -exec cp {} ${CI_PROJECT_DIR}/reports/pdfs \;
 
 if $FAIL; then
-  mkdir reports/logs > /dev/null 2>&1 || true
-  find ./{${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.log" -exec cp {} reports/logs \;
+  mkdir ${CI_PROJECT_DIR}/reports/logs > /dev/null 2>&1 || true
+  find {${BFH_EX_DIR},${BFH_TPL_DIR}} -iname "*.log" -exec cp {} ${CI_PROJECT_DIR}/reports/logs \;
   echo "[INFO] please inspect reports/logs for failure analysis"
   exit 1
 fi

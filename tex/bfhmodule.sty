@@ -1,9 +1,9 @@
-%% This is file `bfhmodule.sty' version 2.1.3 (2022/03/20),
+%% This is file `bfhmodule.sty' version 2.2.3 (2025-04-01),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
 %%
-%%  Copyright (C) 2021–2022 by
+%%  Copyright (C) 2021--2025 by
 %%      Marei Peischl <marei@peitex.de>
 %%      Andreas Habegger <andreas.habegger@bfh.ch>
 %%
@@ -29,7 +29,7 @@
 %% ============================================================================
 %%
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesExplPackage{bfhmodule}{2022/03/01}{2.1.2}{BFH module package -- modular extensions for bfh-ci}
+\ProvidesExplPackage{bfhmodule}{2025-04-01}{2.2.3}{BFH module package -- modular extensions for bfh-ci}
 
 \msg_new:nnn {bfhmodule} {module-not-found} {
 	You~tried~to~load~the~BFH~layout~module~#1.\\
@@ -51,6 +51,7 @@
 			\file_if_exist_input:nF {bfh-layout-##1.cfg}
 				{\msg_error:nnn {bfhmodule} {module-not-found} {##1}}
 			\seq_gpush:Nn \g__ptxcd_module_seq {##1}
+			\ExplSyntaxOff
 		}
 	}
 	\ExplSyntaxOff

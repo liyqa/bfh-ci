@@ -1,9 +1,9 @@
-%% This is file `bfhthesis.cls' version 2.1.3 (2022/03/20),
+%% This is file `bfhthesis.cls' version 2.2.3 (2025-04-01),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
 %%
-%%  Copyright (C) 2021–2022 by
+%%  Copyright (C) 2021--2025 by
 %%      Marei Peischl <marei@peitex.de>
 %%      Andreas Habegger <andreas.habegger@bfh.ch>
 %%
@@ -30,9 +30,12 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplClass{bfhthesis}{2022/03/01}{2.1.2}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
+\ProvidesExplClass{bfhthesis}{2025-04-01}{2.2.3}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
 
 \RequirePackage{l3keys2e}
+\RequirePackage{bfhcolors}
+
+\AddToHook{begindocument/before}{\RequirePackage{hyperref}}
 
 \str_const:Nn \c__ptxcd_base_str {pub}
 \tl_new:N \g_ptxcd_pub_class_tl
@@ -53,6 +56,7 @@
 	class .initial:n = scrbook,
 	department .choice:,
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
+	department / hkb-doc .code:n = \str_gset:Nn \g_ptxcd_department_str {hkb-doc}\tl_gset:Nn \g_ptxcd_pub_class_tl {scrartcl},
 	department .initial:n = default,
 	department / unknown .code:n = {
 			\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}
@@ -90,25 +94,38 @@
 }
 \ExplSyntaxOff
 
-\providecommand{\doade}{German}
-\providecommand{\doafr}{French}
-\providecommand{\doaen}{English}
+%% \providecommand{\doade}{German}
+%% \providecommand{\doafr}{French}
+%% \providecommand{\doaen}{English}
+
 
 \DeclareTranslationFallback{doa-heading}{Declaration of Authorship}
 \DeclareTranslation{German}{doa-heading}{Eigenständigkeitserklärung}
 \DeclareTranslation{French}{doa-heading}{D\'eclaration sur l'honneur}
 
-\DeclareTranslationFallback{doa-body}{I hereby declare that I have written this thesis independently and have not used any sources or aids other than those acknowledged.\par
-	All statements taken from other writings, either literally or in essence, have been marked as such.\par
-	I hereby agree that the present work may be reviewed in electronic form using appropriate software.}
+\DeclareTranslationFallback{doa-KiPolicy}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:ead6bdcd-9c3e-4c67-b4e0-3c4b7babf989/ki-policy-e-barrierefrei.pdf}{AI principles of BFH}}}
+\DeclareTranslation{German}{doa-KiPolicy}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:3b64bdc7-c5d6-4c62-8dc5-0e6a60901c70/KI-Policy_BFH_FHL7Mai25_verabschiedet-1.pdf}{KI-Grundsätze der BFH}}}
+\DeclareTranslation{French}{doa-KiPolicy}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:5b0a3e77-f0da-46ba-9347-e6ddcc85b481/FR_KI-Policy_BFH_FHL7Mai25_verabschiedet_Alphabetisch.pdf}{r\`eglement IA de la BFH}}}
 
-\DeclareTranslation{German}{doa-body}{Hiermit erkläre ich, dass ich die hier vorliegende Arbeit selbstständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt habe.\par
-	Sämtliche Ausführungen, die anderen Schriften wörtlich oder sinngemäß entnommen wurden, habe ich als solche kenntlich gemacht.\par
-	Hiermit stimme ich zu, dass die vorliegende Arbeit in elektronischer Form mit entsprechender Software überprüft wird.}
+\DeclareTranslationFallback{doa-WissIR}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:4c5d701f-c16a-4d9e-9dcc-83e39078409b/20221116\%20WissIR\%20e\%20barrierefrei.pdf}{regulations on Scientific Integrity}}}
+\DeclareTranslation{German}{doa-WissIR}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:44166581-ea8b-4a91-aeac-330048e431bb/20221116\%20WissIR\%20barrierefrei.pdf}{Reglement zur wissenschaftlichen Integrität an der BFH}}}
+\DeclareTranslation{French}{doa-WissIR}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:5b0234cc-bf4a-40ef-af89-70cbdd37ee38/20221116\%20WissIR\%20fr\%20barrierefrei.pdf}{r\`eglement sur l'int\'egrit\'e scientifique \`a la BFH}}}
 
-\DeclareTranslation{French}{doa-body}{Je d\'eclare par la pr\'esente avoir r\'edig\'e cette thèse de mani\`ere ind\'ependante et n'avoir utilis\'e aucune autre source ou aide que celles qui sont mentionn\'ees.\par
-	Toutes les d\'eclarations tir\'ees d'autres \'ecrits, litt\'eralement ou en substance, ont \'et\'e marqu\'ees comme telles.\par
-	J'accepte par la pr\'esente que le pr\'esent travail puisse \^etre revu sous forme \'electronique \`a l'aide de logiciels appropri\'es.}
+
+\DeclareTranslationFallback{doa-body}{With my signature, I confirm that I have completed this work independently. All sources of information (specialist literature, discussions with experts, AI tools, etc.) and other aids that have contributed significantly to my work are listed in full in my work report in the appendix. All content that does not originate from me is marked with a precise reference to its source.\par
+I further confirm that I have worked independently throughout the preparation of this student project and have not uncritically adopted content generated by AI in accordance with the \GetTranslation{doa-KiPolicy}.\par
+I confirm that I am aware of Articles 38 to 40 of the BFH's \GetTranslation{doa-WissIR} and agree that this thesis may be checked for plagiarism in electronic form using appropriate software.}
+
+
+\DeclareTranslation{German}{doa-body}{Ich bestätige mit meiner Unterschrift, dass ich die hier vorliegende Arbeit selbstständig durchgeführt habe. Alle Informationsquellen (Fachliteratur, Besprechungen mit Fachleuten, KI-Tools usw.) und anderen Hilfsmittel, die wesentlich zu meiner Arbeit beigetragen haben, sind in meinem Arbeitsbericht im Anhang vollständig aufgeführt. Sämtliche Inhalte, die nicht von mir stammen, sind mit dem genauen Hinweis auf ihre Quelle gekennzeichnet.\par
+Ich bestätige weiterhin, dass ich bei der Erstellung dieser Studienarbeit durchgehend steuernd gearbeitet habe und von einer KI erzeugte Inhalte im Sinne der \GetTranslation{doa-KiPolicy} nicht unreflektiert übernommen habe.\par
+Ich bestätige, über die Artikel 38 bis 40 im \GetTranslation{doa-WissIR} informiert zu sein und stimme zu, dass die vorliegende Arbeit in elektronischer Form mit entsprechender Software auf Plagiarismus überprüft werden darf. }
+
+
+\DeclareTranslation{French}{doa-body}{Je confirme par ma signature que j\'ai r\'ealis\'e le pr\'esent travail de mani\`ere ind\'ependante. Toutes les sources d'information (litt\'erature sp\'ecialis\'ee, discussions avec des experts, outils d'IA, etc.) et autres ressources qui ont contribu\'e de mani\`ere significative \`a mon travail sont r\'epertori\'ees dans leur int\'egralit\'e dans mon rapport de travail en annexe. Tous les contenus qui ne proviennent pas de moi sont signal\'es avec la mention exacte de leur source.\par
+Je confirme en outre que j'ai travaill\'e de mani\`ere autonome tout au long de la r\'edaction de ce travail d'\'etude et que, conform\'ement aux \GetTranslation{doa-KiPolicy}, je n'ai pas repris sans r\'eflexion des contenus g\'en\'er\'es par une IA.\par
+Je confirme \'egalement avoir pris connaissance des articles 38 \`a 40 du \GetTranslation{doa-WissIR} et j'accepte que le pr\'esent travail soit v\'erifi\'e sous forme \'electronique \`a l'aide d'un logiciel appropri\'e afin de d\'etecter tout plagiat.\par
+}
 
 %====================== Declaration of Authorship for BFH Thesis ===================================
 
@@ -123,8 +140,9 @@
 \tl_new:N \g__ptxcd_signature_tl
 \newcommand*{\setupSignature}[1]{\tl_gset:Nn \g__ptxcd_signature_tl {#1}}
 
-\newcommand*{\SignatureBox}[1]{%
-	\keyval_parse:NNn \__ptxcd_signature_no_image:n  \__ptxcd_signature_image:nn {#1}
+\NewDocumentCommand{\SignatureBox}{sm}{%
+	\IfBooleanT{#1}{\raisebox{-\height}}
+	{\keyval_parse:NNn \__ptxcd_signature_no_image:n  \__ptxcd_signature_image:nn {#2}}
 }
 
 \cs_new:Nn \__ptxcd_signature_no_image:n {
@@ -162,7 +180,8 @@
 } % End declarationOfAuthorship
 
 %custom config depends on department_str
-\file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}
+\file_if_exist_input:nF {bfh-\g_ptxcd_department_str.cfg}
+	{\file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}}
 
 \endinput
 %End of class bfhthesis.cls

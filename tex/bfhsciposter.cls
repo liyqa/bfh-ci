@@ -1,9 +1,9 @@
-%% This is file `bfhsciposter.cls' version 2.1.3 (2022/03/20),
+%% This is file `bfhsciposter.cls' version 2.2.3 (2025-04-01),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
 %%
-%%  Copyright (C) 2021–2022 by
+%%  Copyright (C) 2021--2025 by
 %%      Marei Peischl <marei@peitex.de>
 %%      Andreas Habegger <andreas.habegger@bfh.ch>
 %%
@@ -30,7 +30,7 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplPackage{bfhsciposter}{2022/03/01}{2.1.2}{Scientific poster layout of BFH}
+\ProvidesExplPackage{bfhsciposter}{2025-04-01}{2.2.3}{Scientific poster layout of BFH}
 
 \RequirePackage{l3keys2e}
 \prop_new:N \g_ptxcd_clsopts_prop
@@ -561,9 +561,22 @@
 
 \RequirePackage{bfhmodule}
 \LoadBFHModule{tabular}
+
 \ExplSyntaxOn% because \LoadBFHModule is required to switch it off
 
-\file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}
+%itemize
+\AtBeginDocument{
+	\cs_if_exist:NT \frenchsetup {\frenchsetup{StandardItemLabels=true}}
+}
+
+\@ifundefined {scr@fnt@labelitemi}{\newkomafont{labelitemi}{}}{}
+\setkomafont{labelitemi}{\color{BFH-Orange}}
+\cs_new:Nn \__ptxcd_itemlabel: {{\ifvmode\leavevmode\fi\usekomafont{labelitemi}\raise1.25pt\hbox{$\blacktriangleright$}}}
+\renewcommand*{\labelitemi}{\__ptxcd_itemlabel:}
+
+%custom config depends on department_str
+\file_if_exist_input:nF {bfh-\g_ptxcd_department_str.cfg}
+	{\file_if_exist_input:n {bfh\g_ptxcd_department_str.cfg}}
 
 \endinput
 %end of bfhsciposter.cls
