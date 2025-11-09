@@ -2,6 +2,7 @@
 
 $pdf_mode=4;
 $do_cd=1;
+$bibtex_use = 2;
 
 ## Find bfh-ci sources if running via CI without l3build
 if(defined $ENV{CI_PROJECT_DIR})
