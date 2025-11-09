@@ -101,7 +101,7 @@
 
 \DeclareTranslationFallback{doa-heading}{Declaration of Authorship}
 \DeclareTranslation{German}{doa-heading}{Eigenständigkeitserklärung}
-\DeclareTranslation{French}{doa-heading}{D\'eclaration sur l'honneur}
+\DeclareTranslation{French}{doa-heading}{D\'eclaration d'ind\'ependance pour les travaux d’\'etudiant-e-s}
 
 \DeclareTranslationFallback{doa-KiPolicy}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:ead6bdcd-9c3e-4c67-b4e0-3c4b7babf989/ki-policy-e-barrierefrei.pdf}{AI principles of BFH}}}
 \DeclareTranslation{German}{doa-KiPolicy}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:3b64bdc7-c5d6-4c62-8dc5-0e6a60901c70/KI-Policy_BFH_FHL7Mai25_verabschiedet-1.pdf}{KI-Grundsätze der BFH}}}
@@ -122,7 +122,7 @@ Ich bestätige weiterhin, dass ich bei der Erstellung dieser Studienarbeit durch
 Ich bestätige, über die Artikel 38 bis 40 im \GetTranslation{doa-WissIR} informiert zu sein und stimme zu, dass die vorliegende Arbeit in elektronischer Form mit entsprechender Software auf Plagiarismus überprüft werden darf. }
 
 
-\DeclareTranslation{French}{doa-body}{Je confirme par ma signature que j\'ai r\'ealis\'e le pr\'esent travail de mani\`ere ind\'ependante. Toutes les sources d'information (litt\'erature sp\'ecialis\'ee, discussions avec des experts, outils d'IA, etc.) et autres ressources qui ont contribu\'e de mani\`ere significative \`a mon travail sont r\'epertori\'ees dans leur int\'egralit\'e dans mon rapport de travail en annexe. Tous les contenus qui ne proviennent pas de moi sont signal\'es avec la mention exacte de leur source.\par
+\DeclareTranslation{French}{doa-body}{Je confirme par ma signature que j\'ai r\'ealis\'e le pr\'esent travail de mani\`ere ind\'ependante. Toutes les sources d'information (litt\'erature sp\'ecialis\'ee, discussions avec des expert-e-s, outils d'IA, etc.) et autres ressources qui ont contribu\'e de mani\`ere significative \`a mon travail sont r\'epertori\'ees dans leur int\'egralit\'e dans mon rapport de travail en annexe. Tous les contenus qui ne proviennent pas de moi sont signal\'es avec la mention exacte de leur source.\par
 Je confirme en outre que j'ai travaill\'e de mani\`ere autonome tout au long de la r\'edaction de ce travail d'\'etude et que, conform\'ement aux \GetTranslation{doa-KiPolicy}, je n'ai pas repris sans r\'eflexion des contenus g\'en\'er\'es par une IA.\par
 Je confirme \'egalement avoir pris connaissance des articles 38 \`a 40 du \GetTranslation{doa-WissIR} et j'accepte que le pr\'esent travail soit v\'erifi\'e sous forme \'electronique \`a l'aide d'un logiciel appropri\'e afin de d\'etecter tout plagiat.\par
 }
