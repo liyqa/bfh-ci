@@ -29,8 +29,8 @@ if not options["target"] == "tag" then
 	excludefiles={table.unpack(excludefiles),"build.lua","config-*.lua"}
 end
 
-packageversion = "2.2.3"
-packagedate = "2025-04-01"
+packageversion = "2.2.6"
+packagedate = "2026-01-12"
 
 tagfiles = {"*.sty", "*.cls", "*.cfg", "*.md", "*.clo", "*.tex", "*.lco", "*.def", "*.bib", "*.lua", "*.ins","*.dtx","README.md"}
 

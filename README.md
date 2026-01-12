@@ -1,8 +1,8 @@
 # BFH-CI – Corporate Design LaTeX Templates for Bern University of Applied Sciences
 
-Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021--2025
+Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021--2026
 
-bfh-ci 2025-04-01 v2.2.3
+bfh-ci 2026-01-12 v2.2.6
 
 ***************************************************************************
 
@@ -110,3 +110,7 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Fixed Translations improved babel compatibility
 * v2.2.3 (2025/04/01)
   - Removed obsolete use of scrhack
+* v2.2.6 (2026/01/12)
+  - Improved Translations
+  - New Terminal module extension
+  - Several Bugfixes

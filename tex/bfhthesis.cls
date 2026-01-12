@@ -1,4 +1,4 @@
-%% This is file `bfhthesis.cls' version 2.2.3 (2025-04-01),
+%% This is file `bfhthesis.cls' version 2.2.6 (2026-01-12),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -30,7 +30,7 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplClass{bfhthesis}{2025-04-01}{2.2.3}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
+\ProvidesExplClass{bfhthesis}{2026-01-12}{2.2.6}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
 
 \RequirePackage{l3keys2e}
 \RequirePackage{bfhcolors}
@@ -109,7 +109,7 @@
 
 \DeclareTranslationFallback{doa-WissIR}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:4c5d701f-c16a-4d9e-9dcc-83e39078409b/20221116\%20WissIR\%20e\%20barrierefrei.pdf}{regulations on Scientific Integrity}}}
 \DeclareTranslation{German}{doa-WissIR}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:44166581-ea8b-4a91-aeac-330048e431bb/20221116\%20WissIR\%20barrierefrei.pdf}{Reglement zur wissenschaftlichen Integrität an der BFH}}}
-\DeclareTranslation{French}{doa-WissIR}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:5b0234cc-bf4a-40ef-af89-70cbdd37ee38/20221116\%20WissIR\%20fr\%20barrierefrei.pdf}{r\`eglement sur l'int\'egrit\'e scientifique \`a la BFH}}}
+\DeclareTranslation{French}{doa-WissIR}{\textcolor{BFH-DarkBlue}{\href{https://www.bfh.ch/dam/jcr:5b0234cc-bf4a-40ef-af89-70cbdd37ee38/2022--2026\%20WissIR\%20fr\%20barrierefrei.pdf}{r\`eglement sur l'int\'egrit\'e scientifique \`a la BFH}}}
 
 
 \DeclareTranslationFallback{doa-body}{With my signature, I confirm that I have completed this work independently. All sources of information (specialist literature, discussions with experts, AI tools, etc.) and other aids that have contributed significantly to my work are listed in full in my work report in the appendix. All content that does not originate from me is marked with a precise reference to its source.\par
