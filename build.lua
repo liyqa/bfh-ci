@@ -6,7 +6,7 @@ sourcefiledir = "tex"
 sourcefiles  = { "*.sty",  "*.cls", "*.clo", "*.cfg","*.trsl"}
 installfiles = sourcefiles
 
-docfiledir="examples"
+docfiledir="."
 typesetexe = "lualatex"
 
 textfiles = {"*.md", "DEPENDS.txt"}
@@ -15,7 +15,7 @@ typesetdemofiles = {"DEMO*.tex"}
 docfiles={"examples/*.pdf"}
 demofiles={"examples/DEMO*.tex"}
 
-typesetsuppfiles = {"examples/*.lco"}
+typesetsuppfiles = {"**/*.lco"}
 
 
 typesetopts = ""
@@ -24,7 +24,7 @@ supportdir="."
 flatten=false
 
 -- allow to tag the build.lua file by only excluding it for other targets
-excludefiles={"*~"}
+excludefiles={"*~","LICENSE.md"}
 if not options["target"] == "tag" then
 	excludefiles={table.unpack(excludefiles),"build.lua","config-*.lua"}
 end
@@ -91,3 +91,57 @@ uploadconfig = {
 	},
 	note_file = "ctan.note"
 }
+
+
+--[[
+	# CTAN packaging
+	customized version of l3build's copyctan function
+   split directories to match TeX Lives default setup
+]]
+
+if options["target"] == "ctan" then
+	ctandocfiledir ="doc"
+	ctandemofiledir =ctandocfiledir.."/example"
+	docfiledir ="."
+	demofiledir ="examples"
+	ctansourcefiledir ="source"
+	ctantexfiledir ="tex"
+	typesetdemofiles = {}
+	typesetfiles = {"**/DEMO-*.tex"}
+end
+
+function copyctan()
+	local pkgdir = ctandir .. "/" .. ctanpkg
+	mkdir(pkgdir)
+	local function copyfiles(files,source,target)
+		target = target or source
+		for _,filetype in pairs(files) do
+			io.write("\n\n"..filetype .. " " .. source .. ":\n")
+			for _,p in ipairs(tree(source,filetype)) do
+				io.write(p.src)
+				local path = dirname(p.src)
+				local ctantarget = pkgdir .. "/" .. target
+				mkdir(ctantarget)
+				cp(p.src,source,ctantarget)
+			end
+		end
+	end
+	for _,tab in pairs({bibfiles,docfiles,pdffiles,scriptmanfiles}) do
+		copyfiles(tab,docfiledir,ctandocfiledir)
+	end
+	for _,tab in pairs({bibfiles,demofiles,typesetlist}) do
+		copyfiles(tab,demofiledir,ctandemofiledir)
+	end
+	copyfiles(sourcefiles,sourcefiledir,ctansourcefiledir)
+	-- move sourcefiles which are not unpacked to ctantexfiledir to avoid duplicates
+	for _,filetype in pairs(installfiles) do
+		local ctansource = pkgdir .. "/".. ctansourcefiledir
+		local ctantarget = pkgdir .. "/".. ctantexfiledir
+		for _,p in ipairs(tree(ctansource,filetype)) do
+			io.write(p.src)
+			mkdir(ctantarget)
+			cp(p.src,ctansource,ctantarget)
+			rm(ctansource,p.src)
+		end
+	end
+end
