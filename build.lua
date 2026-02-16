@@ -11,10 +11,9 @@ typesetexe = "lualatex"
 
 textfiles = {"*.md", "DEPENDS.txt"}
 
-typesetdemofiles = {"DEMO*.tex"}
-docfiles={"examples/*.pdf"}
-demofiles={"examples/DEMO*.tex"}
-
+typesetdemofiles = {"**/DEMO*.tex"}
+docfiles={"**/*.pdf"}
+demofiles={"**/DEMO*.tex"}
 typesetsuppfiles = {"**/*.lco"}
 
 
@@ -79,8 +78,7 @@ uploadconfig = {
 	license = "lppl1.3c",
 	summary = "Corporate Design for Bern University of Applied Sciences",
 	ctanPath = "/macros/latex/contrib/" .. ctanpkg,
-	home = "https://www.ulb.tu-darmstadt.de/finden_nutzen/medien_nutzen/dokumente_erstellen/latex/index.en.jsp",
-	support = "https://www.ulb.tu-darmstadt.de/lernen_arbeiten/lehr_und_lernformate/textverarbeitung/textverarbeitung.en.jsp",
+	home = "https://latex.ti.bfh.ch/",
 	repository = {gitlab_base_url .. ".git"},
 	bugtracker = {gitlab_base_url .. "/-/issues"},
 	announcement_file = "ctan.ann",
@@ -100,25 +98,30 @@ uploadconfig = {
 ]]
 
 if options["target"] == "ctan" then
-	ctandocfiledir ="doc"
-	ctandemofiledir =ctandocfiledir.."/example"
+	ctandocfiledir = "doc"
+	ctandemofiledir = "example"
 	docfiledir ="."
-	demofiledir ="examples"
-	ctansourcefiledir ="source"
-	ctantexfiledir ="tex"
+	demofiledir ="."
+	ctansourcefiledir ="tex"
+	-- this one is not using docstrip
+	-- ctantexfiledir ="tex"
 	typesetdemofiles = {}
 	typesetfiles = {"**/DEMO-*.tex"}
+	docfiles={"*.pdf"}
+	supportdir = "examples"
 end
 
+--[[
+	# modified version of l3build's copyctan function to allow custom structure of the bundle
+]]
 function copyctan()
 	local pkgdir = ctandir .. "/" .. ctanpkg
 	mkdir(pkgdir)
 	local function copyfiles(files,source,target)
 		target = target or source
 		for _,filetype in pairs(files) do
-			io.write("\n\n"..filetype .. " " .. source .. ":\n")
+
 			for _,p in ipairs(tree(source,filetype)) do
-				io.write(p.src)
 				local path = dirname(p.src)
 				local ctantarget = pkgdir .. "/" .. target
 				mkdir(ctantarget)
@@ -132,16 +135,8 @@ function copyctan()
 	for _,tab in pairs({bibfiles,demofiles,typesetlist}) do
 		copyfiles(tab,demofiledir,ctandemofiledir)
 	end
-	copyfiles(sourcefiles,sourcefiledir,ctansourcefiledir)
-	-- move sourcefiles which are not unpacked to ctantexfiledir to avoid duplicates
-	for _,filetype in pairs(installfiles) do
-		local ctansource = pkgdir .. "/".. ctansourcefiledir
-		local ctantarget = pkgdir .. "/".. ctantexfiledir
-		for _,p in ipairs(tree(ctansource,filetype)) do
-			io.write(p.src)
-			mkdir(ctantarget)
-			cp(p.src,ctansource,ctantarget)
-			rm(ctansource,p.src)
-		end
+	for _,tab in pairs({bibfiles,demofiles,typesetlist}) do
+		copyfiles(tab,".",ctandemofiledir)
 	end
+	copyfiles(sourcefiles,sourcefiledir,ctansourcefiledir)
 end
