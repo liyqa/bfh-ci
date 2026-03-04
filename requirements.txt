@@ -61,7 +61,7 @@ qrcode
 refcount
 rerunfilecheck
 siunitx
-sourceserifpro
+source-serif-pro
 stringenc
 substr
 supertabular
