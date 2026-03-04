@@ -64,6 +64,7 @@ siunitx
 stringenc
 substr
 supertabular
+sourceserif
 svg
 tcolorbox
 textcase
