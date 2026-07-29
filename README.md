@@ -105,7 +105,7 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Add hkbdocumentation template and hkb-doc mode to support HKB project documentation
   - fix BFHNoteBox to be used with bfhbeamer
 * v2.2.1 (2024/03/11)
-  - Layout adjustment for hkbdocument and fix file structure for this mode
+  - Layout adjustment for hkbdocumentation and fix file structure for this mode
 * v2.2.2 (2024/06/27)
   - Fixed Translations improved babel compatibility
 * v2.2.3 (2025/04/01)
@@ -114,3 +114,5 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Improved Translations
   - New Terminal module extension
   - Several Bugfixes
+* v2.2.7 (YYYY/MM/DD)
+  - New titlepage for hkbdocumentation
