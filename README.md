@@ -116,3 +116,4 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Several Bugfixes
 * v2.2.7 (2026/08/05)
   - New titlepage for hkbdocumentation
+  - Rename hkb config file to wrong position in TeX Live
