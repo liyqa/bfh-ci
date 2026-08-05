@@ -2,7 +2,7 @@
 
 Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021--2026
 
-bfh-ci 2026-01-12 v2.2.6
+bfh-ci 2026-08-05 v2.2.7
 
 ***************************************************************************
 
@@ -114,5 +114,5 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Improved Translations
   - New Terminal module extension
   - Several Bugfixes
-* v2.2.7 (YYYY/MM/DD)
+* v2.2.7 (2026/08/05)
   - New titlepage for hkbdocumentation
