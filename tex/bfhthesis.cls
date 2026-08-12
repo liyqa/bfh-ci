@@ -1,4 +1,4 @@
-%% This is file `bfhthesis.cls' version 2.2.6 (2026-01-12),
+%% This is file `bfhthesis.cls' version 2.2.7 (2026-08-05),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -30,7 +30,7 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplClass{bfhthesis}{2026-01-12}{2.2.6}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
+\ProvidesExplClass{bfhthesis}{2026-08-05}{2.2.7}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
 
 \RequirePackage{l3keys2e}
 \RequirePackage{bfhcolors}
@@ -56,7 +56,7 @@
 	class .initial:n = scrbook,
 	department .choice:,
 	department / default .code:n = \str_gset:Nn \g_ptxcd_department_str {default},
-	department / hkb-doc .code:n = \str_gset:Nn \g_ptxcd_department_str {hkb-doc}\tl_gset:Nn \g_ptxcd_pub_class_tl {scrartcl},
+	department / hkb-doc .code:n = \str_gset:Nn \g_ptxcd_department_str {hkb-report}\tl_gset:Nn \g_ptxcd_pub_class_tl {scrartcl},
 	department .initial:n = default,
 	department / unknown .code:n = {
 			\str_gset:Nx \g_ptxcd_department_str {\l_keys_value_tl}

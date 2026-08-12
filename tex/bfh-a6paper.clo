@@ -1,4 +1,4 @@
-%% This is file `bfh-a6paper.clo' version 2.2.6 (2026-01-12),
+%% This is file `bfh-a6paper.clo' version 2.2.7 (2026-08-05),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -30,7 +30,7 @@
 %%
 \def\fileversion{2.1.2}
 \def\filedate{2022/03/01}
-\ProvidesExplFile{bfh-a5paper.clo}{2026-01-12}{2.2.6}{bfh-ci~size~adjustments~for~a5paper}
+\ProvidesExplFile{bfh-a5paper.clo}{2026-08-05}{2.2.7}{bfh-ci~size~adjustments~for~a5paper}
 \cs_set:Nn \ptxcd_setup_base_sizes: {
 	\dim_gset:Nn \g_ptxcd_rule_height_dim {2mm}
 	\dim_gset:Nn \g_ptxcd_rule_arc_dim {.4mm}%

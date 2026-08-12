@@ -3,7 +3,10 @@ include:
   file: pipeline.yml
   ref: master
 
-image: ubuntu:latest
+default:
+  image: ubuntu:latest
+  tags:
+    - dind
 
 variables:
   BFH_CI_PATH_PREFIX: "tex/latex/bfh-ci/"
