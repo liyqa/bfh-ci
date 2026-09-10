@@ -1,4 +1,4 @@
-%% This is file `bfh-a2paper.clo' version 2.2.7 (2026-08-05),
+%% This is file `bfh-a2paper.clo' version 2.2.8 (2026-08-13),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -28,7 +28,7 @@
 %%
 %% ============================================================================
 %%
-\ProvidesExplFile{bfh-a2paper.clo}{2026-08-05}{2.2.7}{bfh-ci~size~adjustments~for~a2paper}
+\ProvidesExplFile{bfh-a2paper.clo}{2026-08-13}{2.2.8}{bfh-ci~size~adjustments~for~a2paper}
 \cs_set:Nn \ptxcd_setup_title_sizes: {
 	\cs_set:Nn \ptxcd_title_fontsize: {{64bp}{77bp}}
 	\cs_set:Nn \ptxcd_subtitle_fontsize: {{19.5bp}{23.4bp}}

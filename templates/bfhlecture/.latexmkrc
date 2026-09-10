@@ -29,9 +29,12 @@ if(defined $ENV{CI_PROJECT_DIR})
 ## GLO to GLS conversion hook
 ##
 add_cus_dep( 'slo', 'sls', 0, 'makeglossaries' );
+push @generated_exts, 'slo', 'sls', 'slg';
 add_cus_dep( 'acn', 'acr', 0, 'makeglossaries' );
+push @generated_exts, 'acn', 'acr', 'alg';
 add_cus_dep( 'glo', 'gls', 0, 'makeglossaries' );
-$clean_ext .= "slo sls slg acr acn alg glo gls glg";
+push @generated_exts, 'glo', 'gls', 'glg';
+
 sub makeglossaries {
    my ($base_name, $path) = fileparse( $_[0] );
    pushd $path;
@@ -39,6 +42,8 @@ sub makeglossaries {
    popd;
    return $return;
 }
+
+push @generated_exts, 'ist';
 
 ##
 ## To enable shell-escape for all *latex commands  
@@ -55,8 +60,7 @@ set_tex_cmds( '--shell-escape %O %S' );
 ## Latexmk build properties
 ##
 $pdf_mode = 4;
-$postscript_mode = $dvi_mode = 0;
-$bibtex_use = 1;
+$bibtex_use = 1.5;
 
 ##
 ## Build directory
@@ -72,7 +76,6 @@ $out_dir = '_build';
 #$success_cmd = 'mkdir -p _output && cp _build/*.pdf _output/ && ln -s _output/%R.pdf';
 
 ##
-## List of file extensions to clean up
+## Additional file extensions to clean up
 ## 
-$clean_ext .= '%R.aux %R.dvi %R.log %R.out tex~';
-$clean_full_ext = 'bbl synctex.gz';
+push @generated_exts, 'lol';
