@@ -1,0 +1,89 @@
+% DEMO for beamerouterthemeBFH-progressbar.sty
+%
+% Compile twice: \inserttotalframenumber is only known on the second run.
+%
+\documentclass{bfhbeamer}
+
+\useoutertheme{BFH-progressbar}
+% Load the theme only ONCE. Options can be given here ...
+%   \useoutertheme[position=bottom]{BFH-progressbar}
+%   \useoutertheme[unit=page,height=3pt]{BFH-progressbar}
+%   \useoutertheme[inset,track=false]{BFH-progressbar}
+%   \useoutertheme[counter=total]{BFH-progressbar}
+% ... or changed at any later point with:
+   \BFHProgressbarSetup{position=top}
+%
+% It also stacks with the head bar theme:
+%   \useoutertheme{BFH-headbar}
+%   \useoutertheme{BFH-progressbar}
+
+\title{\LaTeX-Beamer using BFH CI}
+\subtitle{Progress bar variant}
+\author[M. Muster]{Marcel Muster}
+\institute{Berner Fachhochschule}
+\date{\today}
+\version{0.1}
+
+\begin{document}
+
+\maketitle
+
+%second title variant
+\setbeamertemplate{title page}[BFH-Orange]
+\maketitle
+
+\setbeamertemplate{title page}[BFH-graphic]
+\maketitle
+
+\setbeamertemplate{title page}[BFH-fullgraphic]
+\maketitle
+
+
+\section{Introduction}
+
+\begin{frame}{A first frame}{With a subtitle}
+	The bar above the footline shows how far the presentation has advanced.
+	\begin{itemize}
+		\item BFH-Orange for the covered part.
+		\item A light BFH-Gray track for the rest.
+		\item The BFH footline itself is unchanged.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{Overlays}
+	With \texttt{unit=frame} the bar moves once per frame, so it stays put
+	across overlays:
+	\begin{itemize}
+		\item<1-> first
+		\item<2-> second
+		\item<3-> third
+	\end{itemize}
+	Use \texttt{unit=page} to advance on every slide instead.
+\end{frame}
+
+\section{Main Part}
+
+\begin{frame}{Blocks}
+	\begin{block}{Block with a title}
+		Content.
+	\end{block}
+	\begin{exampleblock}{Example block}
+		Content.
+	\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Halfway}
+	Text.
+\end{frame}
+
+\begin{frame}{Nearly there}
+	Text.
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Wrap up}
+	On the last frame the bar is full.
+\end{frame}
+
+\end{document}
