@@ -11,7 +11,7 @@
 %   \useoutertheme[inset,track=false]{BFH-progressbar}
 %   \useoutertheme[counter=total]{BFH-progressbar}
 % ... or changed at any later point with:
-   \BFHProgressbarSetup{position=top}
+   \BFHProgressbarSetup{position=footline}
 %
 % It also stacks with the head bar theme:
 %   \useoutertheme{BFH-headbar}
@@ -21,6 +21,8 @@
 \subtitle{Progress bar variant}
 \author[M. Muster]{Marcel Muster}
 \institute{Berner Fachhochschule}
+\titlegraphic*{\includegraphics{example-image}}%is only used with BFH-graphic and BFH-fullgraphic
+
 \date{\today}
 \version{0.1}
 
@@ -55,7 +57,7 @@
 	across overlays:
 	\begin{itemize}
 		\item<1-> first
-		\item<2-> second
+		\item<2-> second\footnote{Some foot note}
 		\item<3-> third
 	\end{itemize}
 	Use \texttt{unit=page} to advance on every slide instead.

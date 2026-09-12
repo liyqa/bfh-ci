@@ -1,4 +1,4 @@
-%% This is file `beamerouterthemeBFH-progressbar.sty' version 0.1 (2026-09-10),
+%% This is file `beamerouterthemeBFH-progressbar.sty' version 0.3 (2026-09-12),
 %% an add-on for
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -59,6 +59,10 @@
 %%   unit     = frame|page     advance the bar once per frame (default) or
 %%                             once per slide, i.e. per overlay
 %%   height   = <dimen>        thickness of the bar (default: 2pt)
+%%   gap      = <dimen>        vertical clearance between the bar and the BFH
+%%                             footline (default: 2pt)
+%%   titlepage = true|false     show the progress bar on title pages
+%%                             (default: false)
 %%   track    = true|false     draw the not-yet-covered part of the bar in
 %%                             light gray (default: true)
 %%   inset    = true|false     keep the bar inside the text margins instead of
@@ -73,7 +77,7 @@
 %% Note: \inserttotalframenumber is only known after the first run, so LaTeX
 %% has to be run twice before the bar is correct.
 %%
-\ProvidesPackage{beamerouterthemeBFH-progressbar}[2026-09-10 v0.1 BFH-CI beamer outer theme progressbar variant, CI of Bern University of Applied Sciences]
+\ProvidesPackage{beamerouterthemeBFH-progressbar}[2026-09-12 v0.3 BFH-CI beamer outer theme progressbar variant, CI of Bern University of Applied Sciences]
 
 \RequirePackage{l3keys2e}
 
@@ -97,6 +101,8 @@
 \bool_new:N \g__ptxcd_pb_pos_top_bool
 \bool_new:N \g__ptxcd_pb_headline_installed_bool
 \bool_new:N \g__ptxcd_pb_unit_page_bool
+\bool_new:N \g__ptxcd_pb_titlepage_bool
+\bool_new:N \g__ptxcd_pb_in_titlepage_bool
 
 \tl_new:N \g__ptxcd_pb_counter_tl
 
@@ -104,6 +110,11 @@
 
 \dim_new:N \l__ptxcd_pb_width_dim
 \dim_new:N \l__ptxcd_pb_fill_dim
+
+% Extra vertical clearance between the progress bar and the BFH footline.
+% This is especially important on plain title/section pages and when
+% footnotes are present.
+\dim_new:N \g__ptxcd_pb_gap_dim
 
 % What the bar measures. Both have to be usable as an <integer> inside
 % \dimexpr, so they expand to a counter or to plain digits.
@@ -137,6 +148,45 @@
 	\bool_gset_false:N \g__ptxcd_pb_pos_top_bool
 }
 
+% Runtime marker set while the BFH title page is being typeset. This is
+% more reliable than testing the physical page number: a document may contain
+% material before \maketitle.
+\prg_new_conditional:Npnn \__ptxcd_pb_show_current_frame: { T, F, TF } {
+	\bool_if:NTF \g__ptxcd_pb_titlepage_bool
+		{\prg_return_true:}
+		{
+			\bool_if:NTF \g__ptxcd_pb_in_titlepage_bool
+				{\prg_return_false:}
+				{\prg_return_true:}
+		}
+}
+
+% bfhbeamer defines \maketitle itself. Mark the title frame while its
+% contents (including the plain-frame footline) are being typeset. The marker
+% is scoped to the title command so later plain frames such as section pages
+% are unaffected.
+\cs_new_eq:NN \__ptxcd_pb_original_maketitle: \maketitle
+\cs_set_protected:Npn \maketitle {
+\bool_gset_true:N \g__ptxcd_pb_in_titlepage_bool
+\__ptxcd_pb_original_maketitle:
+\bool_gset_false:N \g__ptxcd_pb_in_titlepage_bool
+}
+
+% The BFH title-page templates call the footline from inside their content
+% vbox, whose horizontal origin is the BFH left margin. Compensate only at
+% that call site. The normal frame footline and the top/bottom positions are
+% already page-relative and must not receive this correction.
+\cs_new_protected:Npn \__ptxcd_pb_use_footline_bar: {
+	\bool_if:NTF \g__ptxcd_pb_in_titlepage_bool
+		{
+			\makebox[0pt][l]{%
+				\hspace*{-\beamer@leftmargin}%
+				\usebeamertemplate{progress~bar}%
+			}
+		}
+		{\usebeamertemplate{progress~bar}}
+}
+
 % The head line is only claimed when it is actually asked for, so that this
 % theme can be combined with BFH-headbar.
 \cs_new_protected:Npn \__ptxcd_pb_install_headline: {
@@ -144,8 +194,10 @@
 		\bool_gset_true:N \g__ptxcd_pb_headline_installed_bool
 		\defbeamertemplate*{headline}{BFH-progressbar}{
 			\bool_if:NT \g__ptxcd_pb_pos_top_bool {
-				\usebeamertemplate{progress~bar}
-				\nointerlineskip
+				\__ptxcd_pb_show_current_frame:T {
+					\usebeamertemplate{progress~bar}
+					\nointerlineskip
+				}
 			}
 		}
 	}
@@ -181,6 +233,9 @@
 	height .dim_gset:N = \g__ptxcd_pb_height_dim,
 	height .initial:n  = 2pt,
 
+	gap .dim_gset:N = \g__ptxcd_pb_gap_dim,
+	gap .initial:n  = 2pt,
+
 	track .bool_gset:N = \g__ptxcd_pb_track_bool,
 	track .initial:n    = true,
 	track .default:n    = true,
@@ -188,6 +243,10 @@
 	inset .bool_gset:N = \g__ptxcd_pb_inset_bool,
 	inset .initial:n    = false,
 	inset .default:n    = true,
+
+	titlepage .bool_gset:N = \g__ptxcd_pb_titlepage_bool,
+	titlepage .initial:n    = false,
+	titlepage .default:n    = true,
 
 	counter .choice:,
 	counter / none .code:n =
@@ -230,32 +289,38 @@
 		\bool_if:NT \g__ptxcd_pb_inset_bool {- \beamer@leftmargin - \beamer@rightmargin}
 	}
 	\dim_set:Nn \l__ptxcd_pb_fill_dim {
-		\int_compare:nNnTF {\__ptxcd_pb_total:} > {0}
-			{
-				\dim_min:nn
-					{\l__ptxcd_pb_width_dim}
-					{\l__ptxcd_pb_width_dim * \__ptxcd_pb_current: / \__ptxcd_pb_total:}
-			}
-			{\c_zero_dim}
-	}
-	\hbox~to~\paperwidth {
-		\bool_if:NT \g__ptxcd_pb_inset_bool {\kern\beamer@leftmargin}
-		{
-			\usebeamercolor[fg]{progress~bar}
-			\rule[\c_zero_dim]{\l__ptxcd_pb_fill_dim}{\g__ptxcd_pb_height_dim}
-		}
-		\bool_if:NTF \g__ptxcd_pb_track_bool
-			{
-				{
-					\usebeamercolor{progress~bar}\color{bg}
-					\rule[\c_zero_dim]
-						{\dim_eval:n {\l__ptxcd_pb_width_dim - \l__ptxcd_pb_fill_dim}}
-						{\g__ptxcd_pb_height_dim}
-				}
-			}
-			{\hss}
-		\bool_if:NT \g__ptxcd_pb_inset_bool {\kern\beamer@rightmargin}
-	}
+\int_compare:nNnTF {\__ptxcd_pb_total:} > {0}
+{
+\dim_max:nn
+{\c_zero_dim}
+{\dim_min:nn
+{\l__ptxcd_pb_width_dim}
+{\l__ptxcd_pb_width_dim * \__ptxcd_pb_current: / \__ptxcd_pb_total:}}
+}
+{\c_zero_dim}
+}
+% The template is page-relative. \addtobeamertemplate inserts this code
+% before/after the BFH footline box, not inside that box, so no horizontal
+% compensation for the footline's leftskip is required. This also keeps the
+% same geometry for the footline, bottom, and top positions.
+\makebox[0pt][l]{%
+\hbox to \paperwidth {
+\bool_if:NT \g__ptxcd_pb_inset_bool {\kern\beamer@leftmargin}
+{
+\usebeamercolor[fg]{progress~bar}
+\rule[\c_zero_dim]{\l__ptxcd_pb_fill_dim}{\g__ptxcd_pb_height_dim}
+}
+\bool_if:NTF \g__ptxcd_pb_track_bool
+{
+{\usebeamercolor{progress~bar}\color{bg}%
+\rule[\c_zero_dim]
+{\dim_eval:n {\l__ptxcd_pb_width_dim - \l__ptxcd_pb_fill_dim}}
+{\g__ptxcd_pb_height_dim}}
+}
+{\hss}
+\bool_if:NT \g__ptxcd_pb_inset_bool {\kern\beamer@rightmargin}
+}
+}%
 }
 
 %% ============================================================================
@@ -268,14 +333,19 @@
 \addtobeamertemplate{footline}
 	{
 		\bool_if:NT \g__ptxcd_pb_pos_footline_bool {
-			\usebeamertemplate{progress~bar}
-			\par\nointerlineskip
+			\__ptxcd_pb_show_current_frame:T {
+				\__ptxcd_pb_use_footline_bar:
+				\par\nointerlineskip
+				\vskip\g__ptxcd_pb_gap_dim
+			}
 		}
 	}
 	{
 		\bool_if:NT \g__ptxcd_pb_pos_bottom_bool {
-			\par\nointerlineskip
-			\usebeamertemplate{progress~bar}
+			\__ptxcd_pb_show_current_frame:T {
+				\par\nointerlineskip
+				\__ptxcd_pb_use_footline_bar:
+			}
 		}
 	}
 
