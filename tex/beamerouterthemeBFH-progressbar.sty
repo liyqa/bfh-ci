@@ -1,4 +1,4 @@
-%% This is file `beamerouterthemeBFH-progressbar.sty' version 0.3 (2026-09-12),
+%% This is file `beamerouterthemeBFH-progressbar.sty' version 0.4 (2026-09-12),
 %% an add-on for
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -77,7 +77,7 @@
 %% Note: \inserttotalframenumber is only known after the first run, so LaTeX
 %% has to be run twice before the bar is correct.
 %%
-\ProvidesPackage{beamerouterthemeBFH-progressbar}[2026-09-12 v0.3 BFH-CI beamer outer theme progressbar variant, CI of Bern University of Applied Sciences]
+\ProvidesPackage{beamerouterthemeBFH-progressbar}[2026-09-12 v0.4 BFH-CI beamer outer theme progressbar variant, CI of Bern University of Applied Sciences]
 
 \RequirePackage{l3keys2e}
 
@@ -103,6 +103,7 @@
 \bool_new:N \g__ptxcd_pb_unit_page_bool
 \bool_new:N \g__ptxcd_pb_titlepage_bool
 \bool_new:N \g__ptxcd_pb_in_titlepage_bool
+\bool_new:N \g__ptxcd_pb_in_separatorpage_bool
 
 \tl_new:N \g__ptxcd_pb_counter_tl
 
@@ -167,24 +168,52 @@
 % are unaffected.
 \cs_new_eq:NN \__ptxcd_pb_original_maketitle: \maketitle
 \cs_set_protected:Npn \maketitle {
-\bool_gset_true:N \g__ptxcd_pb_in_titlepage_bool
+\bool_set_true:N \g__ptxcd_pb_in_titlepage_bool
 \__ptxcd_pb_original_maketitle:
-\bool_gset_false:N \g__ptxcd_pb_in_titlepage_bool
+\bool_set_false:N \g__ptxcd_pb_in_titlepage_bool
 }
 
-% The BFH title-page templates call the footline from inside their content
-% vbox, whose horizontal origin is the BFH left margin. Compensate only at
-% that call site. The normal frame footline and the top/bottom positions are
-% already page-relative and must not receive this correction.
+% BFH title and section/separator pages call the footline from inside their
+% content vbox. That vbox starts at the BFH left text margin, whereas the
+% progress bar is intentionally page-wide. Compensate only while one of those
+% embedded footlines is being typeset. A normal frame footline must not get
+% this correction.
 \cs_new_protected:Npn \__ptxcd_pb_use_footline_bar: {
-	\bool_if:NTF \g__ptxcd_pb_in_titlepage_bool
-		{
-			\makebox[0pt][l]{%
-				\hspace*{-\beamer@leftmargin}%
-				\usebeamertemplate{progress~bar}%
-			}
+	\bool_if:nTF {
+		\bool_if_p:N \g__ptxcd_pb_in_titlepage_bool ||
+		\bool_if_p:N \g__ptxcd_pb_in_separatorpage_bool
+	}
+	{
+		\makebox[0pt][l]{%
+			\hspace*{-\beamer@leftmargin}%
+			\usebeamertemplate{progress~bar}%
 		}
-		{\usebeamertemplate{progress~bar}}
+	}
+	{\usebeamertemplate{progress~bar}}
+}
+
+% BFH's section, subsection and lecture page commands all render their
+% separator template on a plain frame. Mark those commands while the template
+% (and its embedded footline) is being typeset. Do not use \ifbeamer@plainframe
+% itself: ordinary user-created plain frames use the normal footline machinery.
+\cs_new_eq:NN \__ptxcd_pb_original_sectionpage: \sectionpage
+\cs_new_eq:NN \__ptxcd_pb_original_subsectionpage: \subsectionpage
+\cs_new_eq:NN \__ptxcd_pb_original_lecturepage: \lecturepage
+
+\cs_set_protected:Npn \sectionpage {
+\bool_gset_true:N \g__ptxcd_pb_in_separatorpage_bool
+\__ptxcd_pb_original_sectionpage:
+\bool_gset_false:N \g__ptxcd_pb_in_separatorpage_bool
+}
+\cs_set_protected:Npn \subsectionpage {
+\bool_gset_true:N \g__ptxcd_pb_in_separatorpage_bool
+\__ptxcd_pb_original_subsectionpage:
+\bool_gset_false:N \g__ptxcd_pb_in_separatorpage_bool
+}
+\cs_set_protected:Npn \lecturepage {
+\bool_gset_true:N \g__ptxcd_pb_in_separatorpage_bool
+\__ptxcd_pb_original_lecturepage:
+\bool_gset_false:N \g__ptxcd_pb_in_separatorpage_bool
 }
 
 % The head line is only claimed when it is actually asked for, so that this
