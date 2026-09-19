@@ -44,6 +44,10 @@
 	footline / author .default:n = true,
 	footline / title .code:n = \bool_gset:Nn \g__ptxcd_footline_title_bool {#1},
 	footline / title .default:n = true,
+	sidebar .bool_gset:N = \g__ptxcd_sidebar_bool,
+	sidebar .initial:n = false,
+	sidebar .default:n = true,
+	sidebar .usage:n = load
 }
 
 \ProcessKeyOptions[ptxcd/beamer/outer]
@@ -86,5 +90,7 @@
 }
 
 \mode<all>
+
+\bool_if:NT \g__ptxcd_sidebar_bool {\useoutertheme{BFH-sidebar}}
 
 \endinput

@@ -47,6 +47,7 @@
 	printNotes .code:n = \bool_gset_true:N \g__ptxcd_handoutWithNotes_bool \PassOptionsToPackage{beamer-notes=true}{handoutWithNotes},
 	tabletNotes .code:n = \PassOptionsToClass{handout}{beamer},
 	paperNotes .code:n = \bool_gset_true:N \g__ptxcd_handoutWithNotes_bool \PassOptionsToClass{handout}{beamer},
+	sidebar .code:n = \PassOptionsToPackage{sidebar=#1}{beamerouterthemeBFH},
 }
 \ExplSyntaxOff
 
