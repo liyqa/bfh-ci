@@ -32,7 +32,6 @@
 \RequirePackage{expl3}
 \ProvidesExplPackage{bfhsciposter}{2026-08-13}{2.2.8}{Scientific poster layout of BFH}
 
-\RequirePackage{l3keys2e}
 \prop_new:N \g_ptxcd_clsopts_prop
 \tl_new:N \g_ptxcd_boxstyle_tl
 \int_new:N \g_ptxcd_paper_int
@@ -118,7 +117,7 @@
 \let\raggedtitle\centering
 \let\raggedfooter\raggedright
 
-\ProcessKeysOptions{ptxcd/poster}
+\ProcessKeyOptions[ptxcd/poster]
 
 \dim_new:N \g_ptxcd_margin_dim
 \bool_if:NTF \g_ptxcd_smalltitle_bool {

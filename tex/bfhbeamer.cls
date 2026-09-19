@@ -31,7 +31,6 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{bfhbeamer}[2026-08-13 v2.2.8 BFH-CI beamer layout, CI of Bern University of Applied Sciences]
 
-\RequirePackage{l3keys2e}
 \PassOptionsToPackage{table}{xcolor}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -54,7 +53,7 @@
 \PassOptionsToClass{aspectratio=169}{beamer}
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
-\ProcessKeysOptions{ptxcd/beamer}
+\ProcessKeyOptions[ptxcd/beamer]
 \ProcessOptions\relax
 
 \ExplSyntaxOn

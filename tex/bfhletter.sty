@@ -32,7 +32,6 @@
 
 \PassOptionsToPackage{fromlogo=true,refline=false,addrfield=topaligned,pagenumber=botright}{scrletter}
 
-\RequirePackage{l3keys2e}
 
 \ExplSyntaxOn
 \keys_define:nn {ptxcd/letter} {
@@ -42,7 +41,7 @@
 }
 \ExplSyntaxOff
 
-\ProcessKeysOptions{ptxcd/letter}
+\ProcessKeyOptions[ptxcd/letter]
 
 \RequirePackage{scrletter}
 
