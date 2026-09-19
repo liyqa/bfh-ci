@@ -79,7 +79,6 @@
 %%
 \ProvidesPackage{beamerouterthemeBFH-progressbar}[2026-09-12 v0.4 BFH-CI beamer outer theme progressbar variant, CI of Bern University of Applied Sciences]
 
-\RequirePackage{l3keys2e}
 
 \mode<presentation>
 
@@ -288,7 +287,7 @@
 	counter .default:n = total,
 }
 
-\ProcessKeysOptions{ptxcd/beamer/outer/progressbar}
+\ProcessKeyOptions[ptxcd/beamer/outer/progressbar]
 
 \NewDocumentCommand \BFHProgressbarSetup {m} {
 	\keys_set:nn {ptxcd/beamer/outer/progressbar} {#1}

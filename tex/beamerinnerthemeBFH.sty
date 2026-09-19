@@ -30,8 +30,6 @@
 %%
 \ProvidesExplPackage{beamerinnerthemeBFH}{2026-08-13}{2.2.8}{BFH-CI beamer inner theme, CI of Bern University of Applied Sciences}
 
-\RequirePackage{l3keys2e}
-
 \mode<presentation>
 
 \RequirePackage{trimclip}
@@ -46,7 +44,7 @@
 	enforce-title-logo .bool_gset:N = \g_ptxcd_enforce_titlelogo_bool,
 	enforce-title-logo .initial:n = false,
 }
-\ProcessKeysOptions{ptxcd/beamer/inner}
+\ProcessKeyOptions[ptxcd/beamer/inner]
 
 %logo setup & fallback
 \PassOptionsToPackage{variant=C,init-inverted=true,height=\g__ptxcd_logo_height_dim}{bfhlogo}

@@ -60,7 +60,6 @@
 %%
 \ProvidesPackage{beamerouterthemeBFH-headbar}[2026-09-10 v0.1 BFH-CI beamer outer theme headbar variant, CI of Bern University of Applied Sciences]
 
-\RequirePackage{l3keys2e}
 
 \mode<presentation>
 
@@ -112,7 +111,7 @@
 	compress .default:n    = true,
 }
 
-\ProcessKeysOptions{ptxcd/beamer/outer/headbar}
+\ProcessKeyOptions[ptxcd/beamer/outer/headbar]
 
 % put all mini frames of a section into one row
 \bool_if:NT \g__ptxcd_headbar_compress_bool {\beamer@compresstrue}

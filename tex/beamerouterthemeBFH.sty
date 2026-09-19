@@ -30,7 +30,6 @@
 %%
 \ProvidesPackage{beamerouterthemeBFH}[2026-08-13 v2.2.8 BFH-CI beamer outer theme, CI of Bern University of Applied Sciences]
 
-\RequirePackage{l3keys2e}
 
 \mode<presentation>
 \ExplSyntaxOn
@@ -47,7 +46,7 @@
 	footline / title .default:n = true,
 }
 
-\ProcessKeysOptions{ptxcd/beamer/outer}
+\ProcessKeyOptions[ptxcd/beamer/outer]
 \ExplSyntaxOff
 
 \defbeamertemplate*{footline}{BFH}{%
