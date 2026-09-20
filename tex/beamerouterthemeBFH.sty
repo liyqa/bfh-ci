@@ -51,6 +51,10 @@
 }
 
 \ProcessKeyOptions[ptxcd/beamer/outer]
+
+\hook_gput_code:nnn {package/beamerouterthemeBFH/after} {sidebar-option} {
+  \bool_if:NT \g__ptxcd_sidebar_bool {\useoutertheme{BFH-sidebar}}
+}
 \ExplSyntaxOff
 
 \defbeamertemplate*{footline}{BFH}{%
@@ -90,7 +94,5 @@
 }
 
 \mode<all>
-
-\bool_if:NT \g__ptxcd_sidebar_bool {\useoutertheme{BFH-sidebar}}
 
 \endinput
