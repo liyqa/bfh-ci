@@ -105,13 +105,13 @@
 
 \setkomavar{backaddressseparator}{\space|\space}
 
-\@setplength{toaddrvpos}{\dimexpr51.8mm-7bp}
-\@setplength{toaddrhpos}{25.3mm}
-\@setplength{firstheadhpos}{25.3mm}
-\@setplength{locvpos}{22.9mm}
-\@setplength{refvpos}{\dimexpr94.6mm-\ht\strutbox}
-\@setplength{locwidth}{53mm}
-\@setplength{lochpos}{-139.3mm}
+\setplength{toaddrvpos}{\dimexpr51.8mm-7bp}
+\setplength{toaddrhpos}{25.3mm}
+\setplength{firstheadhpos}{25.3mm}
+\setplength{locvpos}{22.9mm}
+\setplength{refvpos}{\dimexpr94.6mm-\ht\strutbox}
+\setplength{locwidth}{53mm}
+\setplength{lochpos}{-139.3mm}
 
 \cs_set:Nn \__ptxcd_locfield: {%
 	\usekomafont{ptxcd_location}\usekomafont{fromaddress}
@@ -172,8 +172,8 @@
 	\renewcommand*{\@datefield}{%
 		{%
 				\setparsizes{\z@}{\z@}{\z@ plus 1fil}\par@updaterelative
-				\@setplength{refwidth}{\useplength{locwidth}}%
-				\@setplength{refhpos}{-\useplength{lochpos}}%
+				\setplength{refwidth}{\useplength{locwidth}}%
+				\setplength{refhpos}{-\useplength{lochpos}}%
 				\@tempswafalse
 				\move@topt\vskip\useplength{refvpos}%
 				\@tempswafalse
