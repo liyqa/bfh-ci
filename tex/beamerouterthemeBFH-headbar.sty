@@ -82,42 +82,6 @@
 \dim_new:N \g__ptxcd_headbar_logo_ht_dim
 \dim_new:N \g__ptxcd_headbar_rule_dim
 
-\keys_define:nn {ptxcd/beamer/outer/headbar} {
-	subsection .bool_gset:N = \g__ptxcd_headbar_subsection_bool,
-	subsection .initial:n    = true,
-	subsection .default:n    = true,
-
-	subline .bool_gset:N = \g__ptxcd_headbar_subline_bool,
-	subline .initial:n    = true,
-	subline .default:n    = true,
-
-	version .bool_gset:N = \g__ptxcd_headbar_version_bool,
-	version .initial:n    = true,
-	version .default:n    = true,
-
-	logo .bool_gset:N = \g__ptxcd_headbar_logo_bool,
-	logo .initial:n    = false,
-	logo .default:n    = true,
-
-	logoheight .dim_gset:N = \g__ptxcd_headbar_logo_ht_dim,
-	logoheight .initial:n  = .06\paperheight,
-
-	rule .dim_gset:N = \g__ptxcd_headbar_rule_dim,
-	rule .initial:n  = 1.5pt,
-
-	compress .choices:nn = {true, false}{\use:c {beamer@compress#1}},
-	compress .default:n    = true,
-}
-
-\ProcessKeyOptions[ptxcd/beamer/outer/headbar]
-%% ============================================================================
-%% Fonts -- kept in line with the BFH font theme (footline is \tiny there)
-%% ============================================================================
-
-\setbeamerfont{section~in~head/foot}    {size=\scriptsize}
-\setbeamerfont{subsection~in~head/foot} {size=\tiny}
-\setbeamerfont{version~in~head/foot}    {size=\tiny}
-
 %% ============================================================================
 %% Navigation entries
 %% ============================================================================
@@ -126,42 +90,12 @@
 % for the shaded variant is \color{fg!50!bg}, which would render the inactive
 % sections as a washed out orange instead of BFH-Gray.
 
-\defbeamertemplate*{section~in~head/foot}{BFH-headbar}{%
-	{\usebeamercolor[fg]{section~in~head/foot}\bfseries\insertsectionhead}%
-}
-
 \defbeamertemplate*{section~in~head/foot~shaded}{BFH-headbar}{%
-	{\usebeamercolor[fg]{section~in~head/foot~shaded}\insertsectionhead}%
+	{\usebeamercolor[fg]{section~in~head/foot~shaded}\usebeamerfont{section~in~head/foot~shaded}\insertsectionhead}%
 }
 
-\defbeamertemplate*{subsection~in~head/foot}{BFH-headbar}{%
-	{\usebeamercolor[fg]{subsection~in~head/foot}\insertsubsectionhead}%
-}
-
-%% ============================================================================
-%% Optional logo inside the head bar
-%% ============================================================================
-%
-% Uses the same mechanism as the sidebar variant. If the bfhlogo package is
-% not available the box simply stays empty and the navigation uses the full
-% paper width.
-
-\box_new:N \g__ptxcd_headbar_logo_box
-
-\cs_new_protected:Npn \__ptxcd_headbar_set_logo: {
-	\bool_if:NT \g__ptxcd_headbar_logo_bool {
-		\box_if_empty:NT \g__ptxcd_headbar_logo_box {
-			\cs_if_exist:NT \__ptxcd_set_logobox_A:N {
-				\__ptxcd_set_logobox_A:N \g__ptxcd_headbar_logo_box
-				\box_gresize_to_ht:Nn \g__ptxcd_headbar_logo_box
-					{\g__ptxcd_headbar_logo_ht_dim}
-			}
-		}
-	}
-}
 
 \defbeamertemplate*{navigation~in~head/foot}{BFH-headbar}{%
-	\__ptxcd_headbar_set_logo:
 	\hbox~to~\paperwidth {%
 		% \insertnavigation insets its content by .3cm on both sides; compensate
 		% for that so the bar lines up with the BFH text margins.
@@ -183,19 +117,34 @@
 %% ============================================================================
 
 \defbeamertemplate*{headline}{BFH-headbar}{%
-	\begin{beamercolorbox}[wd=\paperwidth]{section~in~head/foot}
-		\vskip1.2ex
-		\usebeamerfont{section~in~head/foot}%
-		\usebeamertemplate{navigation~in~head/foot}%
+%\vskip-1ex
+	\begin{beamercolorbox}[wd=\paperwidth]{headline}
+		\vskip\baselineskip
+    \vskip-.7\baselineskip
+	  \usebeamertemplate{navigation~in~head/foot}%
 		% the mini frames stick out below the declared box dimensions
 		\vskip2ex
+  \usebeamertemplate{subheadline}
 	\end{beamercolorbox}%
-	\bool_if:nT
-		{
-			\g__ptxcd_headbar_subline_bool &&
-			( \g__ptxcd_headbar_subsection_bool || \g__ptxcd_headbar_version_bool )
-		}
-		{
+	\dim_compare:nNnT {\g__ptxcd_headbar_rule_dim} > {\c_zero_dim} {
+		\begin{beamercolorbox}[wd=\paperwidth,ht=\g__ptxcd_headbar_rule_dim,dp=0pt]{headbar~rule}
+		\end{beamercolorbox}%
+	}
+	\nointerlineskip
+}
+
+\defbeamertemplate*{version~in~head~foot}{BFH-headbar}{
+  \ifx\insertversion\@empty
+					\else
+						{%
+							\usebeamercolor[fg]{version~in~head/foot}%
+							\usebeamerfont{version~in~head/foot}%
+							\insertversion
+						}%
+}
+
+\defbeamertemplate{subheadline}{BFH-headbar}{
+  \bool_lazy_or:nnT {\g__ptxcd_headbar_subsection_bool} {\g__ptxcd_headbar_version_bool} {
 			\begin{beamercolorbox}[
 					wd=\paperwidth,
 					ht=2.25ex,
@@ -203,29 +152,69 @@
 					leftskip=\beamer@leftmargin,
 					rightskip=\beamer@rightmargin
 				]{subsection~in~head/foot}
-				\leavevmode
+        \leavevmode\usebeamerfont{subheadline}
 				\bool_if:NT \g__ptxcd_headbar_subsection_bool {
 					\usebeamerfont{subsection~in~head/foot}%
 					\usebeamertemplate*{subsection~in~head/foot}%
 				}
 				\hfill
 				\bool_if:NT \g__ptxcd_headbar_version_bool {
-					\ifx\insertversion\@empty
-					\else
-						{%
-							\usebeamercolor[fg]{version~in~head/foot}%
-							\usebeamerfont{version~in~head/foot}%
-							\insertversion
-						}%
-					\fi
+          \usebeamertemplate***{version~in~head/foot}%
 				}
 			\end{beamercolorbox}%
-		}
-	\dim_compare:nNnT {\g__ptxcd_headbar_rule_dim} > {\c_zero_dim} {
-		\begin{beamercolorbox}[wd=\paperwidth,ht=\g__ptxcd_headbar_rule_dim,dp=0pt]{headbar~rule}
-		\end{beamercolorbox}%
-	}
-	\nointerlineskip
+  }
+}
+
+
+
+\keys_define:nn {ptxcd/beamer/outer/headbar} {
+	subsection .bool_gset:N = \g__ptxcd_headbar_subsection_bool,
+	subsection .initial:n    = true,
+	subsection .default:n    = true,
+
+	subline .choice:,
+  subline / true .code:n  = \setbeamertemplate{subheadline}[BFH-headbar],
+  subline /false .code:n = \setbeamertemplate{subheadline}{},
+	subline .default:n    = true,
+
+	version .bool_gset:N = \g__ptxcd_headbar_version_bool,
+	version .initial:n    = true,
+	version .default:n    = true,
+
+	logo .bool_gset:N = \g__ptxcd_headbar_logo_bool,
+	logo .initial:n    = false,
+	logo .default:n    = true,
+
+	logoheight .dim_gset:N = \g__ptxcd_headbar_logo_ht_dim,
+	logoheight .initial:n  = .06\paperheight,
+  logoheight .usage:n = load,
+
+	rule .dim_gset:N = \g__ptxcd_headbar_rule_dim,
+	rule .initial:n  = 1.5pt,
+
+	compress .choices:nn = {true, false}{\use:c {beamer@compress#1}},
+	compress .default:n    = true,
+}
+
+\ProcessKeyOptions[ptxcd/beamer/outer/headbar]
+
+
+
+%% ============================================================================
+%% Optional logo inside the head bar
+%% ============================================================================
+%
+% Uses the same mechanism as the sidebar variant. If the bfhlogo package is
+% not available the box simply stays empty and the navigation uses the full
+% paper width.
+
+\box_new:N \g__ptxcd_headbar_logo_box
+\bool_if:NT \g__ptxcd_headbar_logo_bool {
+	\cs_if_exist:NT \__ptxcd_set_logobox_A:N {
+				\__ptxcd_set_logobox_A:N \g__ptxcd_headbar_logo_box
+  }
+\box_gresize_to_ht:Nn \g__ptxcd_headbar_logo_box
+					{\g__ptxcd_headbar_logo_ht_dim}
 }
 
 \ExplSyntaxOff
