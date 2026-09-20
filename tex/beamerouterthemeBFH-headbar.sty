@@ -110,28 +110,6 @@
 }
 
 \ProcessKeyOptions[ptxcd/beamer/outer/headbar]
-
-
-%% ============================================================================
-%% Colors -- all taken from the BFH color theme / bfhcolors
-%% ============================================================================
-%
-% `section~in~head/foot' is used both as the background of the navigation bar
-% and as the color of the *current* section; `...~shaded' is used for all
-% other sections. This mirrors the sidebar variant, where the current section
-% is highlighted in BFH-Orange and the remaining ones stay BFH-Gray.
-
-\setbeamercolor{headline}                       {fg=BFH-Gray,bg=white}
-\setbeamercolor{section~in~head/foot}           {fg=BFH-Orange,bg=white}
-\setbeamercolor{section~in~head/foot~shaded}    {fg=BFH-Gray,bg=white}
-\setbeamercolor{subsection~in~head/foot}        {fg=BFH-Gray,bg=white}
-\setbeamercolor{subsection~in~head/foot~shaded} {fg=BFH-Gray,bg=white}
-\setbeamercolor{version~in~head/foot}           {fg=BFH-Gray,bg=white}
-\setbeamercolor{mini~frame}                     {fg=BFH-Orange,bg=white}
-
-% same color as the BFH title rule (BFH-Orange), see beamercolorthemeBFH
-\setbeamercolor{headbar~rule}{use=BFH,bg=BFH.fg}
-
 %% ============================================================================
 %% Fonts -- kept in line with the BFH font theme (footline is \tiny there)
 %% ============================================================================
