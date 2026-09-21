@@ -168,25 +168,6 @@
 \bool_set_false:N \g__ptxcd_pb_in_titlepage_bool
 }
 
-% BFH title and section/separator pages call the footline from inside their
-% content vbox. That vbox starts at the BFH left text margin, whereas the
-% progress bar is intentionally page-wide. Compensate only while one of those
-% embedded footlines is being typeset. A normal frame footline must not get
-% this correction.
-\cs_new_protected:Npn \__ptxcd_pb_use_footline_bar: {
-	\bool_if:nTF {
-		\bool_if_p:N \g__ptxcd_pb_in_titlepage_bool ||
-		\bool_if_p:N \g__ptxcd_pb_in_separatorpage_bool
-	}
-	{
-		\makebox[0pt][l]{%
-			\hspace*{-\beamer@leftmargin}%
-			\usebeamertemplate{progress~bar}%
-		}
-	}
-	{\usebeamertemplate{progress~bar}}
-}
-
 
 % The head line is only claimed when it is actually asked for, so that this
 % theme can be combined with BFH-headbar.
