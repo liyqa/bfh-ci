@@ -197,10 +197,7 @@
 				wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 			]{title~rule}
 		\end{beamercolorbox}
-		\ifbeamer@plainframe
-			\vspace*{\fill}
-			\usebeamertemplate{footline}\par
-		\fi
+		\usebeamertemplate{separator~footline}
 	}
 }
 
@@ -242,10 +239,7 @@
 				wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 			]{title~rule.invert}
 		\end{beamercolorbox}
-		\ifbeamer@plainframe
-			\vspace*{\fill}
-			\usebeamertemplate{footline}\par
-		\fi
+		\usebeamertemplate{separator~footline}
 	}
 }
 
@@ -293,10 +287,7 @@
 				\usebeamertemplate{author~in~title~page}
 			}
 		\end{beamercolorbox}
-		\ifbeamer@plainframe
-			\vspace*{\fill}
-			\usebeamertemplate{footline}\par
-		\fi
+		\usebeamertemplate{separator~footline}
 	}
 }
 
@@ -347,10 +338,7 @@
 			}
 			}
 		\end{beamercolorbox}
-		\ifbeamer@plainframe
-			\vspace*{\fill}
-			\usebeamertemplate{footline}\par
-		\fi
+		\usebeamertemplate{separator~footline}
 	}
 }
 
@@ -378,18 +366,24 @@
 		\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 		\end{beamercolorbox}
 		\bool_if:NT \l__ptxcd_content_separator_ruled_bool {\vfill}
+		\usebeamertemplate{separator~footline}
+	}
+}
+
+\defbeamertemplate*{separator~footline}{BFH}{
 		\ifbeamer@plainframe
 		\vspace*{\fill}
 		\usebeamertemplate{footline}\par
 		\fi
-	}
 }
 
 \NewDocumentCommand{\separatorpage}{sm}{
+	\begingroup
 	\IfBooleanTF{#1}
 		{\bool_set_true:N \l__ptxcd_content_separator_ruled_bool}
 		{\bool_set_false:N \l__ptxcd_content_separator_ruled_bool}
 	\__ptxcd_content_separator:n {#2}
+	\endgroup
 }
 
 
