@@ -57,8 +57,6 @@
 %%   unit     = frame|page     advance the bar once per frame (default) or
 %%                             once per slide, i.e. per overlay
 %%   height   = <dimen>        thickness of the bar (default: 2pt)
-%%   gap      = <dimen>        vertical clearance between the bar and the BFH
-%%                             footline (default: 2pt)
 %%   titlepage = true|false     show the progress bar on title pages
 %%                             (default: false)
 %%   track    = true|false     draw the not-yet-covered part of the bar in
@@ -258,9 +256,6 @@
 
 	height .dim_gset:N = \g__ptxcd_pb_height_dim,
 	height .initial:n  = 2pt,
-
-	gap .dim_gset:N = \g__ptxcd_pb_gap_dim,
-	gap .initial:n  = 2pt,
 
 	track .bool_gset:N = \g__ptxcd_pb_track_bool,
 	track .initial:n    = true,
