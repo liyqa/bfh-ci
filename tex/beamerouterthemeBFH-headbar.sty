@@ -1,0 +1,262 @@
+%% This is file `beamerouterthemeBFH-headbar.sty' version 0.1 (2026-09-10),
+%% an add-on for
+%% BFH-CI -- Corporate Design for Bern University of Applied Sciences
+%% ----------------------------------------------------------------------------
+%%
+%%  Derived from `beamerouterthemeBFH.sty' and `beamerouterthemeBFH-sidebar.sty'
+%%      Copyright (C) 2021--2026 by
+%%      Marei Peischl <marei@peitex.de>
+%%      Andreas Habegger <andreas.habegger@bfh.ch>
+%%
+%%  The head bar layout follows the idea of the `miniframes' outer theme
+%%  (as used by the beamer theme `Singapore')
+%%      Copyright 2007 by Till Tantau
+%%      Copyright 2015 by Vedran Mileti\'c, Joseph Wright
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% ============================================================================
+%%
+%% This is an unofficial variant of the BFH-CI beamer outer theme. It replaces
+%% the vertical navigation of `beamerouterthemeBFH-sidebar' by a horizontal
+%% navigation bar in the head line, similar to the beamer theme `Singapore'.
+%% Everything else (colors, fonts, footline, frame titles, title pages) is
+%% inherited unchanged from the BFH-CI themes.
+%%
+%% Usage:
+%%   \documentclass{bfhbeamer}
+%%   \useoutertheme{BFH-headbar}
+%%
+%% Options (given as \useoutertheme[<options>]{BFH-headbar}):
+%%   subsection = true|false   show the current subsection below the
+%%                                 navigation (default: true)
+%%   version    = true|false   show \version{...} at the right of the
+%%                                 subsection line (default: true)
+%%   subline    = true|false   show the second head line at all
+%%                             (default: true)
+%%   logo       = true|false   show the BFH logo at the right end of the
+%%                             navigation bar; requires the bfhlogo package
+%%                             (default: false)
+%%   logoheight = <dimen>      height of that logo (default: .06\paperheight)
+%%   rule       = <dimen>      thickness of the orange rule below the head bar
+%%                             (default: 1.5pt); use rule=0pt to remove it
+%%   compress   = true|false   put all mini frames of a section into a single
+%%                             row (default: false)
+%%
+%% Notes:
+%%   * Like every navigation bar this theme only makes sense in a document
+%%     that uses \section. Without sections the bar stays empty; use the
+%%     plain `BFH' outer theme in that case.
+%%   * Do not combine it with `BFH-sidebar' -- both are outer themes and would
+%%     fight over the same templates.
+%%   * Run LaTeX twice so that the navigation knows about all sections.
+%%
+\ProvidesPackage{beamerouterthemeBFH-headbar}[2026-09-10 v0.1 BFH-CI beamer outer theme headbar variant, CI of Bern University of Applied Sciences]
+
+\RequirePackage{l3keys2e}
+
+\mode<presentation>
+
+%% ============================================================================
+%% Inherit the BFH outer theme (footline, frame title, ...)
+%% ============================================================================
+\useoutertheme{BFH}
+
+\ExplSyntaxOn
+
+%% ============================================================================
+%% Options
+%% ============================================================================
+
+\bool_new:N \g__ptxcd_headbar_subsection_bool
+\bool_new:N \g__ptxcd_headbar_subline_bool
+\bool_new:N \g__ptxcd_headbar_version_bool
+\bool_new:N \g__ptxcd_headbar_logo_bool
+\bool_new:N \g__ptxcd_headbar_compress_bool
+
+\dim_new:N \g__ptxcd_headbar_logo_ht_dim
+\dim_new:N \g__ptxcd_headbar_rule_dim
+
+\keys_define:nn {ptxcd/beamer/outer/headbar} {
+	subsection .bool_gset:N = \g__ptxcd_headbar_subsection_bool,
+	subsection .initial:n    = true,
+	subsection .default:n    = true,
+
+	subline .bool_gset:N = \g__ptxcd_headbar_subline_bool,
+	subline .initial:n    = true,
+	subline .default:n    = true,
+
+	version .bool_gset:N = \g__ptxcd_headbar_version_bool,
+	version .initial:n    = true,
+	version .default:n    = true,
+
+	logo .bool_gset:N = \g__ptxcd_headbar_logo_bool,
+	logo .initial:n    = false,
+	logo .default:n    = true,
+
+	logoheight .dim_gset:N = \g__ptxcd_headbar_logo_ht_dim,
+	logoheight .initial:n  = .06\paperheight,
+
+	rule .dim_gset:N = \g__ptxcd_headbar_rule_dim,
+	rule .initial:n  = 1.5pt,
+
+	compress .bool_gset:N = \g__ptxcd_headbar_compress_bool,
+	compress .initial:n    = false,
+	compress .default:n    = true,
+}
+
+\ProcessKeysOptions{ptxcd/beamer/outer/headbar}
+
+% put all mini frames of a section into one row
+\bool_if:NT \g__ptxcd_headbar_compress_bool {\beamer@compresstrue}
+
+%% ============================================================================
+%% Colors -- all taken from the BFH color theme / bfhcolors
+%% ============================================================================
+%
+% `section~in~head/foot' is used both as the background of the navigation bar
+% and as the color of the *current* section; `...~shaded' is used for all
+% other sections. This mirrors the sidebar variant, where the current section
+% is highlighted in BFH-Orange and the remaining ones stay BFH-Gray.
+
+\setbeamercolor{headline}                       {fg=BFH-Gray,bg=white}
+\setbeamercolor{section~in~head/foot}           {fg=BFH-Orange,bg=white}
+\setbeamercolor{section~in~head/foot~shaded}    {fg=BFH-Gray,bg=white}
+\setbeamercolor{subsection~in~head/foot}        {fg=BFH-Gray,bg=white}
+\setbeamercolor{subsection~in~head/foot~shaded} {fg=BFH-Gray,bg=white}
+\setbeamercolor{version~in~head/foot}           {fg=BFH-Gray,bg=white}
+\setbeamercolor{mini~frame}                     {fg=BFH-Orange,bg=white}
+
+% same color as the BFH title rule (BFH-Orange), see beamercolorthemeBFH
+\setbeamercolor{headbar~rule}{use=BFH,bg=BFH.fg}
+
+%% ============================================================================
+%% Fonts -- kept in line with the BFH font theme (footline is \tiny there)
+%% ============================================================================
+
+\setbeamerfont{section~in~head/foot}    {size=\scriptsize}
+\setbeamerfont{subsection~in~head/foot} {size=\tiny}
+\setbeamerfont{version~in~head/foot}    {size=\tiny}
+
+%% ============================================================================
+%% Navigation entries
+%% ============================================================================
+%
+% Redefined so that only the current section is emphasized. The beamer default
+% for the shaded variant is \color{fg!50!bg}, which would render the inactive
+% sections as a washed out orange instead of BFH-Gray.
+
+\defbeamertemplate*{section~in~head/foot}{BFH-headbar}{%
+	{\usebeamercolor[fg]{section~in~head/foot}\bfseries\insertsectionhead}%
+}
+
+\defbeamertemplate*{section~in~head/foot~shaded}{BFH-headbar}{%
+	{\usebeamercolor[fg]{section~in~head/foot~shaded}\insertsectionhead}%
+}
+
+\defbeamertemplate*{subsection~in~head/foot}{BFH-headbar}{%
+	{\usebeamercolor[fg]{subsection~in~head/foot}\insertsubsectionhead}%
+}
+
+%% ============================================================================
+%% Optional logo inside the head bar
+%% ============================================================================
+%
+% Uses the same mechanism as the sidebar variant. If the bfhlogo package is
+% not available the box simply stays empty and the navigation uses the full
+% paper width.
+
+\box_new:N \g__ptxcd_headbar_logo_box
+
+\cs_new_protected:Npn \__ptxcd_headbar_set_logo: {
+	\bool_if:NT \g__ptxcd_headbar_logo_bool {
+		\box_if_empty:NT \g__ptxcd_headbar_logo_box {
+			\cs_if_exist:NT \__ptxcd_set_logobox_A:N {
+				\__ptxcd_set_logobox_A:N \g__ptxcd_headbar_logo_box
+				\box_gresize_to_ht:Nn \g__ptxcd_headbar_logo_box
+					{\g__ptxcd_headbar_logo_ht_dim}
+			}
+		}
+	}
+}
+
+\defbeamertemplate*{navigation~in~head/foot}{BFH-headbar}{%
+	\__ptxcd_headbar_set_logo:
+	\hbox~to~\paperwidth {%
+		% \insertnavigation insets its content by .3cm on both sides; compensate
+		% for that so the bar lines up with the BFH text margins.
+		\kern\dim_eval:n {\beamer@leftmargin - .3cm}%
+		\insertnavigation{
+			\dim_eval:n {
+				\paperwidth - \beamer@leftmargin - \beamer@rightmargin + .6cm
+				- \box_wd:N \g__ptxcd_headbar_logo_box
+			}
+		}%
+		\raisebox{\dim_eval:n {.9ex - .5\box_ht:N \g__ptxcd_headbar_logo_box}}
+			{\box_use:N \g__ptxcd_headbar_logo_box}%
+		\kern\dim_eval:n {\beamer@rightmargin - .3cm}%
+	}%
+}
+
+%% ============================================================================
+%% Head line
+%% ============================================================================
+
+\defbeamertemplate*{headline}{BFH-headbar}{%
+	\begin{beamercolorbox}[wd=\paperwidth]{section~in~head/foot}
+		\vskip1.2ex
+		\usebeamerfont{section~in~head/foot}%
+		\usebeamertemplate{navigation~in~head/foot}%
+		% the mini frames stick out below the declared box dimensions
+		\vskip2ex
+	\end{beamercolorbox}%
+	\bool_if:nT
+		{
+			\g__ptxcd_headbar_subline_bool &&
+			( \g__ptxcd_headbar_subsection_bool || \g__ptxcd_headbar_version_bool )
+		}
+		{
+			\begin{beamercolorbox}[
+					wd=\paperwidth,
+					ht=2.25ex,
+					dp=1ex,
+					leftskip=\beamer@leftmargin,
+					rightskip=\beamer@rightmargin
+				]{subsection~in~head/foot}
+				\leavevmode
+				\bool_if:NT \g__ptxcd_headbar_subsection_bool {
+					\usebeamerfont{subsection~in~head/foot}%
+					\usebeamertemplate*{subsection~in~head/foot}%
+				}
+				\hfill
+				\bool_if:NT \g__ptxcd_headbar_version_bool {
+					\ifx\insertversion\@empty
+					\else
+						{%
+							\usebeamercolor[fg]{version~in~head/foot}%
+							\usebeamerfont{version~in~head/foot}%
+							\insertversion
+						}%
+					\fi
+				}
+			\end{beamercolorbox}%
+		}
+	\dim_compare:nNnT {\g__ptxcd_headbar_rule_dim} > {\c_zero_dim} {
+		\begin{beamercolorbox}[wd=\paperwidth,ht=\g__ptxcd_headbar_rule_dim,dp=0pt]{headbar~rule}
+		\end{beamercolorbox}%
+	}
+	\nointerlineskip
+}
+
+\ExplSyntaxOff
+
+\mode<all>
+
+\endinput

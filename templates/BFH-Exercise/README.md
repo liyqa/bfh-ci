@@ -1,0 +1,12 @@
+# About this template
+
+This is a template for creating short exercise descriptions based on the bfh-ci
+package using the bfhpub class. It helps to get started quickly. Problems and
+improvements can be reported via our issue tracker. Any kind of improvement is
+welcome, also other templates that cover a use case based on bfhpub class.
+
+## Information about the structure
+
+The "*.tex" is a LaTeX document with a preamble and a LaTeX body with
+placeholder text. We recommend that you use this example as a quick introduction
+to writing short reports, such as a lab report.

@@ -1,0 +1,385 @@
+%% This is file `beamerouterthemeBFH-progressbar.sty' version 0.4 (2026-09-12),
+%% an add-on for
+%% BFH-CI -- Corporate Design for Bern University of Applied Sciences
+%% ----------------------------------------------------------------------------
+%%
+%%  Derived from `beamerouterthemeBFH.sty'
+%%      Copyright (C) 2021--2026 by
+%%      Marei Peischl <marei@peitex.de>
+%%      Andreas Habegger <andreas.habegger@bfh.ch>
+%%
+%%  The idea of a presentation progress bar is taken from the `progressbar'
+%%  beamer theme by Sylvain Bouveret
+%%  (https://github.com/rob-p/carlworld-beamer-slide-theme).
+%%  No code is shared: that theme draws the bar with TikZ and replaces the
+%%  footline, whereas this one uses plain rules and *adds* the bar to the
+%%  unmodified BFH footline.
+%%
+%% ============================================================================
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%% http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2008/05/04 or later.
+%%
+%% ============================================================================
+%%
+%% This is an unofficial variant of the BFH-CI beamer outer theme. It adds a
+%% progress bar showing how far the presentation has advanced. Colors, fonts,
+%% footline, frame titles and title pages are inherited unchanged from the
+%% BFH-CI themes; the bar uses BFH-Orange on a light BFH-Gray track, matching
+%% the orange rule of the BFH title page.
+%%
+%% Usage:
+%%   \documentclass{bfhbeamer}
+%%   \useoutertheme{BFH-progressbar}
+%%
+%% Load the theme exactly ONCE -- \useoutertheme[<options>]{...} is a
+%% \usepackage in disguise, so a second load with different options raises an
+%% option clash. To change settings afterwards use
+%%
+%%   \BFHProgressbarSetup{<options>}
+%%
+%% which takes the same keys and works anywhere, including inside the document.
+%%
+%% It can be combined with `BFH-headbar' as long as the bar is not put at the
+%% top (both would define the headline):
+%%
+%%   \useoutertheme{BFH-headbar}
+%%   \useoutertheme{BFH-progressbar}
+%%
+%% Options (for \useoutertheme[<options>]{BFH-progressbar} or the setup command):
+%%   position = footline|bottom|top|none
+%%                             where the bar goes: directly above the BFH
+%%                             footline text (default), flush with the bottom
+%%                             edge below it, as a head line at the very top,
+%%                             or nowhere
+%%   unit     = frame|page     advance the bar once per frame (default) or
+%%                             once per slide, i.e. per overlay
+%%   height   = <dimen>        thickness of the bar (default: 2pt)
+%%   gap      = <dimen>        vertical clearance between the bar and the BFH
+%%                             footline (default: 2pt)
+%%   titlepage = true|false     show the progress bar on title pages
+%%                             (default: false)
+%%   track    = true|false     draw the not-yet-covered part of the bar in
+%%                             light gray (default: true)
+%%   inset    = true|false     keep the bar inside the text margins instead of
+%%                             running the full paper width (default: false)
+%%   counter  = none|current|total
+%%                             what the BFH footline shows next to the
+%%                             institution line. Beamer's default template is
+%%                             empty, so BFH slides are unnumbered unless this
+%%                             is set (default: none). It follows `unit', i.e.
+%%                             with unit=page it counts slides, not frames.
+%%
+%% Note: \inserttotalframenumber is only known after the first run, so LaTeX
+%% has to be run twice before the bar is correct.
+%%
+\ProvidesPackage{beamerouterthemeBFH-progressbar}[2026-09-12 v0.4 BFH-CI beamer outer theme progressbar variant, CI of Bern University of Applied Sciences]
+
+\RequirePackage{l3keys2e}
+
+\mode<presentation>
+
+%% ============================================================================
+%% Inherit the BFH outer theme (footline, frame title, ...)
+%% ============================================================================
+\useoutertheme{BFH}
+
+\ExplSyntaxOn
+
+%% ============================================================================
+%% Options
+%% ============================================================================
+
+\bool_new:N \g__ptxcd_pb_track_bool
+\bool_new:N \g__ptxcd_pb_inset_bool
+\bool_new:N \g__ptxcd_pb_pos_footline_bool
+\bool_new:N \g__ptxcd_pb_pos_bottom_bool
+\bool_new:N \g__ptxcd_pb_pos_top_bool
+\bool_new:N \g__ptxcd_pb_headline_installed_bool
+\bool_new:N \g__ptxcd_pb_unit_page_bool
+\bool_new:N \g__ptxcd_pb_titlepage_bool
+\bool_new:N \g__ptxcd_pb_in_titlepage_bool
+\bool_new:N \g__ptxcd_pb_in_separatorpage_bool
+
+\tl_new:N \g__ptxcd_pb_counter_tl
+
+\dim_new:N \g__ptxcd_pb_height_dim
+
+\dim_new:N \l__ptxcd_pb_width_dim
+\dim_new:N \l__ptxcd_pb_fill_dim
+
+% Extra vertical clearance between the progress bar and the BFH footline.
+% This is especially important on plain title/section pages and when
+% footnotes are present.
+\dim_new:N \g__ptxcd_pb_gap_dim
+
+% What the bar measures. Both have to be usable as an <integer> inside
+% \dimexpr, so they expand to a counter or to plain digits.
+\cs_new:Npn \__ptxcd_pb_current: {\c@framenumber}
+\cs_new:Npn \__ptxcd_pb_total: {\inserttotalframenumber}
+
+% Keeps the number in the footline consistent with what the bar measures.
+% Beamer's default `page number in head/foot' template is empty, so BFH slides
+% carry no number unless one is asked for here.
+\cs_new_protected:Npn \__ptxcd_pb_apply_counter: {
+	\tl_if_eq:NnTF \g__ptxcd_pb_counter_tl {none}
+		{\setbeamertemplate{page~number~in~head/foot}[default]}
+		{
+			\tl_if_eq:NnTF \g__ptxcd_pb_counter_tl {current}
+				{
+					\bool_if:NTF \g__ptxcd_pb_unit_page_bool
+						{\setbeamertemplate{page~number~in~head/foot}[pagenumber]}
+						{\setbeamertemplate{page~number~in~head/foot}[framenumber]}
+				}
+				{
+					\bool_if:NTF \g__ptxcd_pb_unit_page_bool
+						{\setbeamertemplate{page~number~in~head/foot}[totalpagenumber]}
+						{\setbeamertemplate{page~number~in~head/foot}[totalframenumber]}
+				}
+		}
+}
+
+\cs_new_protected:Npn \__ptxcd_pb_clear_position: {
+	\bool_gset_false:N \g__ptxcd_pb_pos_footline_bool
+	\bool_gset_false:N \g__ptxcd_pb_pos_bottom_bool
+	\bool_gset_false:N \g__ptxcd_pb_pos_top_bool
+}
+
+% Runtime marker set while the BFH title page is being typeset. This is
+% more reliable than testing the physical page number: a document may contain
+% material before \maketitle.
+\prg_new_conditional:Npnn \__ptxcd_pb_show_current_frame: { T, F, TF } {
+	\bool_if:NTF \g__ptxcd_pb_titlepage_bool
+		{\prg_return_true:}
+		{
+			\bool_if:NTF \g__ptxcd_pb_in_titlepage_bool
+				{\prg_return_false:}
+				{\prg_return_true:}
+		}
+}
+
+% bfhbeamer defines \maketitle itself. Mark the title frame while its
+% contents (including the plain-frame footline) are being typeset. The marker
+% is scoped to the title command so later plain frames such as section pages
+% are unaffected.
+\cs_new_eq:NN \__ptxcd_pb_original_maketitle: \maketitle
+\cs_set_protected:Npn \maketitle {
+\bool_set_true:N \g__ptxcd_pb_in_titlepage_bool
+\__ptxcd_pb_original_maketitle:
+\bool_set_false:N \g__ptxcd_pb_in_titlepage_bool
+}
+
+% BFH title and section/separator pages call the footline from inside their
+% content vbox. That vbox starts at the BFH left text margin, whereas the
+% progress bar is intentionally page-wide. Compensate only while one of those
+% embedded footlines is being typeset. A normal frame footline must not get
+% this correction.
+\cs_new_protected:Npn \__ptxcd_pb_use_footline_bar: {
+	\bool_if:nTF {
+		\bool_if_p:N \g__ptxcd_pb_in_titlepage_bool ||
+		\bool_if_p:N \g__ptxcd_pb_in_separatorpage_bool
+	}
+	{
+		\makebox[0pt][l]{%
+			\hspace*{-\beamer@leftmargin}%
+			\usebeamertemplate{progress~bar}%
+		}
+	}
+	{\usebeamertemplate{progress~bar}}
+}
+
+% BFH's section, subsection and lecture page commands all render their
+% separator template on a plain frame. Mark those commands while the template
+% (and its embedded footline) is being typeset. Do not use \ifbeamer@plainframe
+% itself: ordinary user-created plain frames use the normal footline machinery.
+\cs_new_eq:NN \__ptxcd_pb_original_sectionpage: \sectionpage
+\cs_new_eq:NN \__ptxcd_pb_original_subsectionpage: \subsectionpage
+\cs_new_eq:NN \__ptxcd_pb_original_lecturepage: \lecturepage
+
+\cs_set_protected:Npn \sectionpage {
+\bool_gset_true:N \g__ptxcd_pb_in_separatorpage_bool
+\__ptxcd_pb_original_sectionpage:
+\bool_gset_false:N \g__ptxcd_pb_in_separatorpage_bool
+}
+\cs_set_protected:Npn \subsectionpage {
+\bool_gset_true:N \g__ptxcd_pb_in_separatorpage_bool
+\__ptxcd_pb_original_subsectionpage:
+\bool_gset_false:N \g__ptxcd_pb_in_separatorpage_bool
+}
+\cs_set_protected:Npn \lecturepage {
+\bool_gset_true:N \g__ptxcd_pb_in_separatorpage_bool
+\__ptxcd_pb_original_lecturepage:
+\bool_gset_false:N \g__ptxcd_pb_in_separatorpage_bool
+}
+
+% The head line is only claimed when it is actually asked for, so that this
+% theme can be combined with BFH-headbar.
+\cs_new_protected:Npn \__ptxcd_pb_install_headline: {
+	\bool_if:NF \g__ptxcd_pb_headline_installed_bool {
+		\bool_gset_true:N \g__ptxcd_pb_headline_installed_bool
+		\defbeamertemplate*{headline}{BFH-progressbar}{
+			\bool_if:NT \g__ptxcd_pb_pos_top_bool {
+				\__ptxcd_pb_show_current_frame:T {
+					\usebeamertemplate{progress~bar}
+					\nointerlineskip
+				}
+			}
+		}
+	}
+}
+
+\keys_define:nn {ptxcd/beamer/outer/progressbar} {
+	position .choice:,
+	position / footline .code:n =
+		{\__ptxcd_pb_clear_position: \bool_gset_true:N \g__ptxcd_pb_pos_footline_bool},
+	position / bottom .code:n =
+		{\__ptxcd_pb_clear_position: \bool_gset_true:N \g__ptxcd_pb_pos_bottom_bool},
+	position / top .code:n =
+		{\__ptxcd_pb_clear_position: \bool_gset_true:N \g__ptxcd_pb_pos_top_bool
+			\__ptxcd_pb_install_headline:},
+	position / none .code:n = {\__ptxcd_pb_clear_position:},
+	position .initial:n = footline,
+
+	unit .choice:,
+	unit / frame .code:n = {
+			\cs_gset:Npn \__ptxcd_pb_current: {\c@framenumber}
+			\cs_gset:Npn \__ptxcd_pb_total: {\inserttotalframenumber}
+			\bool_gset_false:N \g__ptxcd_pb_unit_page_bool
+			\__ptxcd_pb_apply_counter:
+		},
+	unit / page .code:n = {
+			\cs_gset:Npn \__ptxcd_pb_current: {\c@page}
+			\cs_gset:Npn \__ptxcd_pb_total: {\beamer@endpageofdocument}
+			\bool_gset_true:N \g__ptxcd_pb_unit_page_bool
+			\__ptxcd_pb_apply_counter:
+		},
+	unit .initial:n = frame,
+
+	height .dim_gset:N = \g__ptxcd_pb_height_dim,
+	height .initial:n  = 2pt,
+
+	gap .dim_gset:N = \g__ptxcd_pb_gap_dim,
+	gap .initial:n  = 2pt,
+
+	track .bool_gset:N = \g__ptxcd_pb_track_bool,
+	track .initial:n    = true,
+	track .default:n    = true,
+
+	inset .bool_gset:N = \g__ptxcd_pb_inset_bool,
+	inset .initial:n    = false,
+	inset .default:n    = true,
+
+	titlepage .bool_gset:N = \g__ptxcd_pb_titlepage_bool,
+	titlepage .initial:n    = false,
+	titlepage .default:n    = true,
+
+	counter .choice:,
+	counter / none .code:n =
+		{\tl_gset:Nn \g__ptxcd_pb_counter_tl {none} \__ptxcd_pb_apply_counter:},
+	counter / current .code:n =
+		{\tl_gset:Nn \g__ptxcd_pb_counter_tl {current} \__ptxcd_pb_apply_counter:},
+	counter / total .code:n =
+		{\tl_gset:Nn \g__ptxcd_pb_counter_tl {total} \__ptxcd_pb_apply_counter:},
+	counter .initial:n = none,
+	counter .default:n = total,
+}
+
+\ProcessKeysOptions{ptxcd/beamer/outer/progressbar}
+
+\NewDocumentCommand \BFHProgressbarSetup {m} {
+	\keys_set:nn {ptxcd/beamer/outer/progressbar} {#1}
+}
+
+%% ============================================================================
+%% Colors -- BFH-Orange on a light BFH-Gray track
+%% ============================================================================
+%
+% fg is the covered part, bg the remaining one. BFH.fg resolves to BFH-Orange,
+% the same color the BFH title rule uses.
+
+\setbeamercolor{progress~bar}{use=BFH,fg=BFH.fg,bg=BFH-Gray!20}
+
+%% ============================================================================
+%% The bar itself
+%% ============================================================================
+%
+% Drawn from two abutting rules rather than with TikZ, which keeps the theme
+% free of further dependencies. \dimexpr keeps the intermediate result of
+% <width> * <current> / <total> in 64 bit, so there is no overflow even for
+% long presentations.
+
+\defbeamertemplate*{progress~bar}{BFH-progressbar}{
+	\dim_set:Nn \l__ptxcd_pb_width_dim {
+		\paperwidth
+		\bool_if:NT \g__ptxcd_pb_inset_bool {- \beamer@leftmargin - \beamer@rightmargin}
+	}
+	\dim_set:Nn \l__ptxcd_pb_fill_dim {
+\int_compare:nNnTF {\__ptxcd_pb_total:} > {0}
+{
+\dim_max:nn
+{\c_zero_dim}
+{\dim_min:nn
+{\l__ptxcd_pb_width_dim}
+{\l__ptxcd_pb_width_dim * \__ptxcd_pb_current: / \__ptxcd_pb_total:}}
+}
+{\c_zero_dim}
+}
+% The template is page-relative. \addtobeamertemplate inserts this code
+% before/after the BFH footline box, not inside that box, so no horizontal
+% compensation for the footline's leftskip is required. This also keeps the
+% same geometry for the footline, bottom, and top positions.
+\makebox[0pt][l]{%
+\hbox to \paperwidth {
+\bool_if:NT \g__ptxcd_pb_inset_bool {\kern\beamer@leftmargin}
+{
+\usebeamercolor[fg]{progress~bar}
+\rule[\c_zero_dim]{\l__ptxcd_pb_fill_dim}{\g__ptxcd_pb_height_dim}
+}
+\bool_if:NTF \g__ptxcd_pb_track_bool
+{
+{\usebeamercolor{progress~bar}\color{bg}%
+\rule[\c_zero_dim]
+{\dim_eval:n {\l__ptxcd_pb_width_dim - \l__ptxcd_pb_fill_dim}}
+{\g__ptxcd_pb_height_dim}}
+}
+{\hss}
+\bool_if:NT \g__ptxcd_pb_inset_bool {\kern\beamer@rightmargin}
+}
+}%
+}
+
+%% ============================================================================
+%% Placement
+%% ============================================================================
+%
+% \addtobeamertemplate keeps whatever footline is currently selected -- the
+% BFH one, or the one of another outer theme loaded before this package.
+
+\addtobeamertemplate{footline}
+	{
+		\bool_if:NT \g__ptxcd_pb_pos_footline_bool {
+			\__ptxcd_pb_show_current_frame:T {
+				\__ptxcd_pb_use_footline_bar:
+				\par\nointerlineskip
+				\vskip\g__ptxcd_pb_gap_dim
+			}
+		}
+	}
+	{
+		\bool_if:NT \g__ptxcd_pb_pos_bottom_bool {
+			\__ptxcd_pb_show_current_frame:T {
+				\par\nointerlineskip
+				\__ptxcd_pb_use_footline_bar:
+			}
+		}
+	}
+
+\ExplSyntaxOff
+
+\mode<all>
+
+\endinput
