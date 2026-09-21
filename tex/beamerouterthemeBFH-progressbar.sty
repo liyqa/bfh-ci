@@ -90,15 +90,9 @@
 %% ============================================================================
 
 \bool_new:N \g__ptxcd_pb_track_bool
-\bool_new:N \g__ptxcd_pb_inset_bool
 \bool_new:N \g__ptxcd_pb_pos_footline_bool
 \bool_new:N \g__ptxcd_pb_pos_bottom_bool
-\bool_new:N \g__ptxcd_pb_pos_top_bool
-\bool_new:N \g__ptxcd_pb_headline_installed_bool
-\bool_new:N \g__ptxcd_pb_unit_page_bool
-\bool_new:N \g__ptxcd_pb_titlepage_bool
-\bool_new:N \g__ptxcd_pb_in_titlepage_bool
-\bool_new:N \g__ptxcd_pb_in_separatorpage_bool
+\tl_new:N \l__ptxcd_pagenumber_unit_tl
 
 \tl_new:N \g__ptxcd_pb_counter_tl
 
@@ -114,34 +108,14 @@
 
 % What the bar measures. Both have to be usable as an <integer> inside
 % \dimexpr, so they expand to a counter or to plain digits.
-\cs_new:Npn \__ptxcd_pb_current: {\c@framenumber}
-\cs_new:Npn \__ptxcd_pb_total: {\inserttotalframenumber}
+\cs_new:Npn \__ptxcd_pb_current: {\use:c {insert \l__ptxcd_pagenumber_unit_tl number}}
+\cs_new:Nn \__ptxcd_pb_total: {\use:c {inserttotal \l__ptxcd_pagenumber_unit_tl number}}
 
-% Keeps the number in the footline consistent with what the bar measures.
-% Beamer's default `page number in head/foot' template is empty, so BFH slides
-% carry no number unless one is asked for here.
-\cs_new_protected:Npn \__ptxcd_pb_apply_counter: {
-	\tl_if_eq:NnTF \g__ptxcd_pb_counter_tl {none}
-		{\setbeamertemplate{page~number~in~head/foot}[default]}
-		{
-			\tl_if_eq:NnTF \g__ptxcd_pb_counter_tl {current}
-				{
-					\bool_if:NTF \g__ptxcd_pb_unit_page_bool
-						{\setbeamertemplate{page~number~in~head/foot}[pagenumber]}
-						{\setbeamertemplate{page~number~in~head/foot}[framenumber]}
-				}
-				{
-					\bool_if:NTF \g__ptxcd_pb_unit_page_bool
-						{\setbeamertemplate{page~number~in~head/foot}[totalpagenumber]}
-						{\setbeamertemplate{page~number~in~head/foot}[totalframenumber]}
-				}
-		}
-}
 
 \cs_new_protected:Npn \__ptxcd_pb_clear_position: {
 	\bool_gset_false:N \g__ptxcd_pb_pos_footline_bool
 	\bool_gset_false:N \g__ptxcd_pb_pos_bottom_bool
-	\bool_gset_false:N \g__ptxcd_pb_pos_top_bool
+	\setbeamertemplate{headline}{}
 }
 
 % Runtime marker set while the BFH title page is being typeset. This is
@@ -172,14 +146,12 @@
 % The head line is only claimed when it is actually asked for, so that this
 % theme can be combined with BFH-headbar.
 \defbeamertemplate{headline}{BFH-progressbar}{
-	\bool_if:NT \g__ptxcd_pb_pos_top_bool {
-		\__ptxcd_pb_show_current_frame:T {
 			\usebeamertemplate{progress~bar}\par
 			\nointerlineskip
-		}
-	}
 }
 
+\providecommand*{\thepagenumber}{\value{page}}
+\providecommand*{\inserttotalpagenumber}{\beamer@endpageofdocument}
 \keys_define:nn {ptxcd/beamer/outer/progressbar} {
 	position .choice:,
 	position / footline .code:n =
@@ -187,23 +159,18 @@
 	position / bottom .code:n =
 		{\__ptxcd_pb_clear_position: \bool_gset_true:N \g__ptxcd_pb_pos_bottom_bool},
 	position / top .code:n =
-		{\__ptxcd_pb_clear_position: \bool_gset_true:N \g__ptxcd_pb_pos_top_bool
-			\__ptxcd_pb_install_headline:},
+		{\__ptxcd_pb_clear_position:
+			\setbeamertemplate{headline}[BFH-progressbar]
+	},
 	position / none .code:n = {\__ptxcd_pb_clear_position:},
 	position .initial:n = footline,
 
 	unit .choice:,
 	unit / frame .code:n = {
-			\cs_gset:Npn \__ptxcd_pb_current: {\c@framenumber}
-			\cs_gset:Npn \__ptxcd_pb_total: {\inserttotalframenumber}
-			\bool_gset_false:N \g__ptxcd_pb_unit_page_bool
-			\__ptxcd_pb_apply_counter:
-		},
+			\tl_set:Nn \l__ptxcd_pagenumber_unit_tl {frame}
+	},
 	unit / page .code:n = {
-			\cs_gset:Npn \__ptxcd_pb_current: {\c@page}
-			\cs_gset:Npn \__ptxcd_pb_total: {\beamer@endpageofdocument}
-			\bool_gset_true:N \g__ptxcd_pb_unit_page_bool
-			\__ptxcd_pb_apply_counter:
+			\tl_set:Nn \l__ptxcd_pagenumber_unit_tl {page}
 		},
 	unit .initial:n = frame,
 
@@ -214,23 +181,19 @@
 	track .initial:n    = true,
 	track .default:n    = true,
 
-	inset .bool_gset:N = \g__ptxcd_pb_inset_bool,
-	inset .initial:n    = false,
-	inset .default:n    = true,
+	inset .choice:,
+	inset /true .meta:n ={width=\dim_eval:n {\paperwidth-\beamer@leftmargin-\beamer@rightmargin}},
+	inset /false .meta:n ={width=\paperwidth},
+	width .code:n = {\setbeamertemplate{progress~bar}[BFH-progressbar][#1]},
 
 	titlepage .bool_gset:N = \g__ptxcd_pb_titlepage_bool,
 	titlepage .initial:n    = false,
 	titlepage .default:n    = true,
 
 	counter .choice:,
-	counter / none .code:n =
-		{\tl_gset:Nn \g__ptxcd_pb_counter_tl {none} \__ptxcd_pb_apply_counter:},
-	counter / current .code:n =
-		{\tl_gset:Nn \g__ptxcd_pb_counter_tl {current} \__ptxcd_pb_apply_counter:},
-	counter / total .code:n =
-		{\tl_gset:Nn \g__ptxcd_pb_counter_tl {total} \__ptxcd_pb_apply_counter:},
-	counter .initial:n = none,
-	counter .default:n = total,
+	counter / none .code:n = {\setbeamertemplate{page~number~in~head/foot}[default]},
+	counter / current .code:n ={\setbeamertemplate{page~number~in~head/foot}[\l__ptxcd_pagenumber_unit_tl number]},
+	counter / total .code:n = {\setbeamertemplate{page~number~in~head/foot}[total\l__ptxcd_pagenumber_unit_tl number]},
 }
 
 \ProcessKeyOptions[ptxcd/beamer/outer/progressbar]
@@ -287,19 +250,15 @@
 \addtobeamertemplate{footline}
 	{
 		\bool_if:NT \g__ptxcd_pb_pos_footline_bool {
-			\__ptxcd_pb_show_current_frame:T {
 				\rlap{\usebeamertemplate{progress~bar}}
 				\par\nointerlineskip
-			}
 		}
 	}
 	{
 		\bool_if:NT \g__ptxcd_pb_pos_bottom_bool {
-			\__ptxcd_pb_show_current_frame:T {
 				\par\nointerlineskip
 				\rlap{\usebeamertemplate{progress~bar}}
 			}
-		}
 	}
 
 \ExplSyntaxOff
