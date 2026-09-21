@@ -197,7 +197,7 @@
 				wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 			]{title~rule}
 		\end{beamercolorbox}
-		\usebeamertemplate{separator~footline}
+		\usebeamertemplate{title~page~footline}
 	}
 }
 
@@ -239,7 +239,7 @@
 				wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 			]{title~rule.invert}
 		\end{beamercolorbox}
-		\usebeamertemplate{separator~footline}
+		\usebeamertemplate{title~page~footline}
 	}
 }
 
@@ -287,7 +287,7 @@
 				\usebeamertemplate{author~in~title~page}
 			}
 		\end{beamercolorbox}
-		\usebeamertemplate{separator~footline}
+		\usebeamertemplate{title~page~footline}
 	}
 }
 
@@ -338,7 +338,7 @@
 			}
 			}
 		\end{beamercolorbox}
-		\usebeamertemplate{separator~footline}
+		\usebeamertemplate{title~page~footline}
 	}
 }
 
@@ -370,10 +370,32 @@
 	}
 }
 
-\defbeamertemplate*{separator~footline}{BFH}{
+\defbeamertemplate*{separator~footline}{BFH-progressbar}{
 		\ifbeamer@plainframe
 		\vspace*{\fill}
 		\usebeamertemplate{footline}\par
+		\fi
+}
+
+\defbeamertemplate{separator~footline}{BFH}{
+		\ifbeamer@plainframe
+		\vspace*{\fill}
+		\begingroup
+		\setbeamertemplate{progressbar~footline}{}
+		\setbeamertemplate{progressbar~bottom}{}
+		\usebeamertemplate{footline}\par
+		\endgroup
+		\fi
+}
+
+\defbeamertemplate*{title~page~footline}{BFH}{
+		\ifbeamer@plainframe
+		\vspace*{\fill}
+		\begingroup
+		\setbeamertemplate{progressbar~footline}{}
+		\setbeamertemplate{progressbar~bottom}{}
+		\usebeamertemplate{footline}\par
+		\endgroup
 		\fi
 }
 
