@@ -48,6 +48,11 @@
 	tabletNotes .code:n = \PassOptionsToClass{handout}{beamer},
 	paperNotes .code:n = \bool_gset_true:N \g__ptxcd_handoutWithNotes_bool \PassOptionsToClass{handout}{beamer},
 	sidebar .code:n = \PassOptionsToPackage{sidebar=#1}{beamerouterthemeBFH},
+	sidebar .default:n = true,
+	framenumber .code:n = \PassOptionsToPackage{framenumber=#1}{beamerouterthemeBFH},
+	framenumber .default:n = true,
+	pagenumber .code:n = \PassOptionsToPackage{framenumber=#1}{beamerouterthemeBFH},
+	pagenumber .default:n = true,
 }
 \ExplSyntaxOff
 

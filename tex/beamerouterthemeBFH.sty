@@ -36,6 +36,7 @@
 
 \bool_new:N \g__ptxcd_footline_title_bool
 \bool_new:N \g__ptxcd_footline_author_bool
+\tl_new:N \l__ptxcd_pagenumber_unit_tl
 
 \keys_define:nn {ptxcd/beamer/outer} {
 	footline .multichoice:,
@@ -47,7 +48,35 @@
 	sidebar .bool_gset:N = \g__ptxcd_sidebar_bool,
 	sidebar .initial:n = false,
 	sidebar .default:n = true,
-	sidebar .usage:n = load
+	sidebar .usage:n = load,
+	% framenumber-unit used to output the numbers + calculate progress bars
+	framenumber-unit .choice:,
+	framenumber-unit / frame .code:n = {
+			\tl_set:Nn \l__ptxcd_pagenumber_unit_tl {frame}
+	},
+	framenumber-unit / page .code:n = {
+			\tl_set:Nn \l__ptxcd_pagenumber_unit_tl {page}
+		},
+	framenumber-unit .initial:n = frame,
+	% Option interface to adjust the template page number in head/foot
+	show-page-number .choice:,
+	show-page-number / false .code:n = {\setbeamertemplate{page~number~in~head/foot}[default]},
+	show-page-number / current .code:n ={\setbeamertemplate{page~number~in~head/foot}[\l__ptxcd_pagenumber_unit_tl number]},
+	show-page-number / total .code:n = {\setbeamertemplate{page~number~in~head/foot}[total\l__ptxcd_pagenumber_unit_tl number]},
+	%
+	framenumber .choice:,
+  framenumber / current .meta:n = {framenumber-unit=frame,show-page-number=current},
+  framenumber / total  .meta:n = {framenumber-unit=frame,show-page-number=total},
+	framenumber / true .meta:n = {framenumber=current},
+	framenumber / false .meta:n = {show-page-number=false},
+	framenumber .default:n = true
+	%
+	pagenumber .choice:,
+  pagenumber / current .meta:n = {framenumber-unit=page,show-page-number=current},
+  pagenumber / total .meta:n = {framenumber-unit=page,show-page-number=total},
+	pagenumber / true .meta:n = {pagenumber=current},
+	pagenumber / false .meta:n = {show-page-number=false},
+	pagenumber .default:n = true
 }
 
 \ProcessKeyOptions[ptxcd/beamer/outer]
