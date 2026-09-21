@@ -92,7 +92,6 @@
 \bool_new:N \g__ptxcd_pb_track_bool
 \bool_new:N \g__ptxcd_pb_pos_footline_bool
 \bool_new:N \g__ptxcd_pb_pos_bottom_bool
-\tl_new:N \l__ptxcd_pagenumber_unit_tl
 
 \tl_new:N \g__ptxcd_pb_counter_tl
 
@@ -108,7 +107,7 @@
 
 % What the bar measures. Both have to be usable as an <integer> inside
 % \dimexpr, so they expand to a counter or to plain digits.
-\cs_new:Npn \__ptxcd_pb_current: {\use:c {insert \l__ptxcd_pagenumber_unit_tl number}}
+\cs_new:Nn \__ptxcd_pb_current: {\use:c {insert \l__ptxcd_pagenumber_unit_tl number}}
 \cs_new:Nn \__ptxcd_pb_total: {\use:c {inserttotal \l__ptxcd_pagenumber_unit_tl number}}
 
 
@@ -165,14 +164,6 @@
 	position / none .code:n = {\__ptxcd_pb_clear_position:},
 	position .initial:n = footline,
 
-	unit .choice:,
-	unit / frame .code:n = {
-			\tl_set:Nn \l__ptxcd_pagenumber_unit_tl {frame}
-	},
-	unit / page .code:n = {
-			\tl_set:Nn \l__ptxcd_pagenumber_unit_tl {page}
-		},
-	unit .initial:n = frame,
 
 	height .dim_gset:N = \g__ptxcd_pb_height_dim,
 	height .initial:n  = 2pt,
@@ -189,11 +180,6 @@
 	titlepage .bool_gset:N = \g__ptxcd_pb_titlepage_bool,
 	titlepage .initial:n    = false,
 	titlepage .default:n    = true,
-
-	counter .choice:,
-	counter / none .code:n = {\setbeamertemplate{page~number~in~head/foot}[default]},
-	counter / current .code:n ={\setbeamertemplate{page~number~in~head/foot}[\l__ptxcd_pagenumber_unit_tl number]},
-	counter / total .code:n = {\setbeamertemplate{page~number~in~head/foot}[total\l__ptxcd_pagenumber_unit_tl number]},
 }
 
 \ProcessKeyOptions[ptxcd/beamer/outer/progressbar]
