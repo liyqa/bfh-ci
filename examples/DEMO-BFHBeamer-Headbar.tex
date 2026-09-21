@@ -1,0 +1,92 @@
+% DEMO for beamerouterthemeBFH-headbar.sty
+%
+% Compile with pdfLaTeX, LuaLaTeX or XeLaTeX (twice, so that the navigation
+% bar knows about all sections).
+%
+\documentclass{bfhbeamer}
+
+%\useoutertheme{BFH-headbar}
+% Other possibilities:
+%   \useoutertheme[subsection=false]{BFH-headbar}
+%   \useoutertheme[version=false]{BFH-headbar}
+%   \useoutertheme[subline=false]{BFH-headbar}
+%   \useoutertheme[logo,compress]{BFH-headbar}
+%   \useoutertheme[rule=0pt]{BFH-headbar}
+
+\useoutertheme[subsection=false,version=false]{BFH-headbar}
+
+   
+\title{\LaTeX-Beamer using BFH CI}
+\subtitle{Head bar variant}
+\author[M. Muster]{Marcel Muster}
+\institute{Berner Fachhochschule}
+\date{\today}
+\version{0.1}
+\titlegraphic*{\includegraphics{example-image}}%is only used with BFH-graphic and BFH-fullgraphic
+
+
+\begin{document}
+
+\maketitle
+
+%second title variant
+\setbeamertemplate{title page}[BFH-Orange]
+\maketitle
+
+\setbeamertemplate{title page}[BFH-graphic]
+\maketitle
+
+\setbeamertemplate{title page}[BFH-fullgraphic]
+\maketitle
+
+
+\section{Introduction}
+
+\begin{frame}{A first frame}{With a subtitle}
+	The navigation now lives in the head bar instead of the sidebar.
+	\begin{itemize}
+		\item The current section is highlighted in BFH-Orange.
+		\item All other sections stay BFH-Gray.
+		\item The footline is the unmodified BFH one.
+	\end{itemize}
+\end{frame}
+
+\subsection{Motivation}
+
+\begin{frame}{Blocks}
+	\begin{block}{Block with a title}
+		Content.
+	\end{block}
+	\begin{exampleblock}{Example block}
+		Content.
+	\end{exampleblock}
+	\begin{alertblock}{Alert block}
+		Content.
+	\end{alertblock}
+\end{frame}
+
+\subsection{Details}
+
+\begin{frame}{Another frame}
+	Frames of the current subsection appear as filled mini frames.
+\end{frame}
+
+\section{Main Part}
+
+\sectionpage
+
+\begin{frame}{Second section}
+	Section pages are plain frames, so they carry no head bar.
+\end{frame}
+
+\begin{frame}{Still the second section}
+	Text.
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Wrap up}
+	Done.
+\end{frame}
+
+\end{document}
