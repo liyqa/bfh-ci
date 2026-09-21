@@ -187,42 +187,14 @@
 	{\usebeamertemplate{progress~bar}}
 }
 
-% BFH's section, subsection and lecture page commands all render their
-% separator template on a plain frame. Mark those commands while the template
-% (and its embedded footline) is being typeset. Do not use \ifbeamer@plainframe
-% itself: ordinary user-created plain frames use the normal footline machinery.
-\cs_new_eq:NN \__ptxcd_pb_original_sectionpage: \sectionpage
-\cs_new_eq:NN \__ptxcd_pb_original_subsectionpage: \subsectionpage
-\cs_new_eq:NN \__ptxcd_pb_original_lecturepage: \lecturepage
-
-\cs_set_protected:Npn \sectionpage {
-\bool_gset_true:N \g__ptxcd_pb_in_separatorpage_bool
-\__ptxcd_pb_original_sectionpage:
-\bool_gset_false:N \g__ptxcd_pb_in_separatorpage_bool
-}
-\cs_set_protected:Npn \subsectionpage {
-\bool_gset_true:N \g__ptxcd_pb_in_separatorpage_bool
-\__ptxcd_pb_original_subsectionpage:
-\bool_gset_false:N \g__ptxcd_pb_in_separatorpage_bool
-}
-\cs_set_protected:Npn \lecturepage {
-\bool_gset_true:N \g__ptxcd_pb_in_separatorpage_bool
-\__ptxcd_pb_original_lecturepage:
-\bool_gset_false:N \g__ptxcd_pb_in_separatorpage_bool
-}
 
 % The head line is only claimed when it is actually asked for, so that this
 % theme can be combined with BFH-headbar.
-\cs_new_protected:Npn \__ptxcd_pb_install_headline: {
-	\bool_if:NF \g__ptxcd_pb_headline_installed_bool {
-		\bool_gset_true:N \g__ptxcd_pb_headline_installed_bool
-		\defbeamertemplate*{headline}{BFH-progressbar}{
-			\bool_if:NT \g__ptxcd_pb_pos_top_bool {
-				\__ptxcd_pb_show_current_frame:T {
-					\usebeamertemplate{progress~bar}
-					\nointerlineskip
-				}
-			}
+\defbeamertemplate{headline}{BFH-progressbar}{
+	\bool_if:NT \g__ptxcd_pb_pos_top_bool {
+		\__ptxcd_pb_show_current_frame:T {
+			\usebeamertemplate{progress~bar}\par
+			\nointerlineskip
 		}
 	}
 }
@@ -295,45 +267,34 @@
 % <width> * <current> / <total> in 64 bit, so there is no overflow even for
 % long presentations.
 
-\defbeamertemplate*{progress~bar}{BFH-progressbar}{
-	\dim_set:Nn \l__ptxcd_pb_width_dim {
-		\paperwidth
-		\bool_if:NT \g__ptxcd_pb_inset_bool {- \beamer@leftmargin - \beamer@rightmargin}
-	}
+\defbeamertemplate*{progress~bar}{BFH-progressbar}[1][\paperwidth]{
+	\dim_set:Nn \l__ptxcd_pb_width_dim {#1}
 	\dim_set:Nn \l__ptxcd_pb_fill_dim {
-\int_compare:nNnTF {\__ptxcd_pb_total:} > {0}
-{
-\dim_max:nn
-{\c_zero_dim}
-{\dim_min:nn
-{\l__ptxcd_pb_width_dim}
-{\l__ptxcd_pb_width_dim * \__ptxcd_pb_current: / \__ptxcd_pb_total:}}
-}
-{\c_zero_dim}
-}
-% The template is page-relative. \addtobeamertemplate inserts this code
-% before/after the BFH footline box, not inside that box, so no horizontal
-% compensation for the footline's leftskip is required. This also keeps the
-% same geometry for the footline, bottom, and top positions.
-\makebox[0pt][l]{%
-\hbox to \paperwidth {
-\bool_if:NT \g__ptxcd_pb_inset_bool {\kern\beamer@leftmargin}
-{
-\usebeamercolor[fg]{progress~bar}
-\rule[\c_zero_dim]{\l__ptxcd_pb_fill_dim}{\g__ptxcd_pb_height_dim}
-}
-\bool_if:NTF \g__ptxcd_pb_track_bool
-{
-{\usebeamercolor{progress~bar}\color{bg}%
-\rule[\c_zero_dim]
-{\dim_eval:n {\l__ptxcd_pb_width_dim - \l__ptxcd_pb_fill_dim}}
-{\g__ptxcd_pb_height_dim}}
-}
-{\hss}
-\bool_if:NT \g__ptxcd_pb_inset_bool {\kern\beamer@rightmargin}
-}
+		\int_compare:nNnTF {\__ptxcd_pb_total:} > {0}
+		{
+			\dim_min:nn
+			{\l__ptxcd_pb_width_dim}
+			{\l__ptxcd_pb_width_dim * \__ptxcd_pb_current: / \__ptxcd_pb_total:}
+		}
+		{\c_zero_dim}
+	}
+	% The template is page-relative. \addtobeamertemplate inserts this code
+	% before/after the BFH footline box, not inside that box, so no horizontal
+	% compensation for the footline's leftskip is required. This also keeps the
+	% same geometry for the footline, bottom, and top positions.
+	\ifbeamer@plainframe\hspace*{-\beamer@leftmargin}\fi\hbox to \paperwidth {
+		\hskip0pt plus\beamer@leftmargin
+		\makebox[\l__ptxcd_pb_width_dim][l]{
+			\bool_if:NT \g__ptxcd_pb_track_bool {
+				\rlap{\usebeamercolor{progress~bar}\color{bg}
+				\rule{\l__ptxcd_pb_width_dim}{\g__ptxcd_pb_height_dim}}
+			}
+			\usebeamercolor[fg]{progress~bar}
+			\rule{\l__ptxcd_pb_fill_dim}{\g__ptxcd_pb_height_dim}
+		}
+		\hskip0pt plus\beamer@rightmargin
+	}%
 }%
-}
 
 %% ============================================================================
 %% Placement
@@ -346,9 +307,8 @@
 	{
 		\bool_if:NT \g__ptxcd_pb_pos_footline_bool {
 			\__ptxcd_pb_show_current_frame:T {
-				\__ptxcd_pb_use_footline_bar:
+				\rlap{\usebeamertemplate{progress~bar}}
 				\par\nointerlineskip
-				\vskip\g__ptxcd_pb_gap_dim
 			}
 		}
 	}
@@ -356,7 +316,7 @@
 		\bool_if:NT \g__ptxcd_pb_pos_bottom_bool {
 			\__ptxcd_pb_show_current_frame:T {
 				\par\nointerlineskip
-				\__ptxcd_pb_use_footline_bar:
+				\rlap{\usebeamertemplate{progress~bar}}
 			}
 		}
 	}
