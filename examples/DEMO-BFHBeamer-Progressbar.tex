@@ -2,20 +2,17 @@
 %
 % Compile twice: \inserttotalframenumber is only known on the second run.
 %
-\documentclass{bfhbeamer}
+\documentclass[progressbar]{bfhbeamer}
 
-\useoutertheme{BFH-progressbar}
-% Load the theme only ONCE. Options can be given here ...
-%   \useoutertheme[position=bottom]{BFH-progressbar}
-%   \useoutertheme[unit=page,height=3pt]{BFH-progressbar}
-%   \useoutertheme[inset,track=false]{BFH-progressbar}
-%   \useoutertheme[counter=total]{BFH-progressbar}
+% Add values to configure:
+% progressbar={
+%	position=bottom,
+%	height=3pt,
+% inset,
+%	track=false,
+% }
 % ... or changed at any later point with:
-   \BFHProgressbarSetup{position=footline}
-%
-% It also stacks with the head bar theme:
-%   \useoutertheme{BFH-headbar}
-%   \useoutertheme{BFH-progressbar}
+\BFHProgressbarSetup{position=footline}
 
 \title{\LaTeX-Beamer using BFH CI}
 \subtitle{Progress bar variant}
