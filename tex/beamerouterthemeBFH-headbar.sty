@@ -181,9 +181,11 @@
 	version .initial:n    = true,
 	version .default:n    = true,
 
-	logo .bool_gset:N = \g__ptxcd_headbar_logo_bool,
-	logo .initial:n    = false,
-	logo .default:n    = true,
+	icon .choice:,
+	icon / true .code:n = \setbeamertemplate{icon~in~sidebar}[BFH-headbar-logo],
+	icon / false .code:n = \setbeamertemplate{icon~in~sidebar}{},
+	icon / unknown .code:n = \setbeamertemplate{icon~in~sidebar}{\makebox[\beamer@sidebarwidth][c]{#1}},
+	icon .initial:n    = false,
 
 	logoheight .dim_gset:N = \g__ptxcd_headbar_logo_ht_dim,
 	logoheight .initial:n  = .06\paperheight,
@@ -218,6 +220,19 @@
 }
 
 \ExplSyntaxOff
+
+\defbeamertemplate{version~in~head/foot/sidebar}{BFH}{
+  \ifx\insertversion\@empty
+					\else
+						{%
+							\usebeamercolor[fg]{version~in~head/foot}%
+							\usebeamerfont{version~in~head/foot}%
+							\insertversion
+						}%
+	\fi
+}
+
+
 
 \mode<all>
 

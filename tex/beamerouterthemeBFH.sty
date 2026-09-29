@@ -38,6 +38,32 @@
 \bool_new:N \g__ptxcd_footline_author_bool
 \tl_new:N \l__ptxcd_pagenumber_unit_tl
 
+\box_new:N \g__ptxcd_frame_logo_box
+
+\defbeamertemplate{icon~in~head/foot/sidebar}{BFH}[1][logobox_A]{
+		\box_if_empty:NTF \g__ptxcd_frame_logo_box {
+			#1
+		}{
+			\box_use:N \g__ptxcd_frame_logo_box
+		}
+}[action]{
+	\dim_compare:nNnTF {\l__ptxcd_frame_icon_ht_dim} = {\c_zero_dim} {
+		\box_gclear:N  \g__ptxcd_frame_logo_box
+	} {
+		\str_if_eq:nnTF {#1} {logobox_A} {
+			\cs_if_exist:NT \__ptxcd_set_logobox_A:N {
+				\__ptxcd_set_logobox_A:N \g__ptxcd_frame_logo_box
+			}
+		}{
+			\hbox_gset:Nn \g__ptxcd_frame_logo_box {#1}
+		}
+		\box_if_empty:NF \g__ptxcd_frame_logo_box {
+			\box_gresize_to_ht_plus_dp:Nn \g__ptxcd_frame_logo_box {\l__ptxcd_frame_icon_ht_dim}
+		}
+	}
+}
+
+
 \keys_define:nn {ptxcd/beamer/outer} {
 	footline .multichoice:,
 	footline / author .code:n = \bool_gset:Nn
@@ -81,12 +107,29 @@
 	progressbar .tl_gset:N = \g__ptxcd_progressbar_init_options_tl,
 	progressbar .initial:n = ,
 	progressbar .default:n = true,
+	%
+	icon .choice:,
+	icon / true .code:n = \setbeamertemplate{icon~in~head/foot/sidebar}[BFH],
+	icon / false .code:n = \setbeamertemplate{icon~in~head/foot/sidebar}{},
+	icon / unknown .code:n = \setbeamertemplate{icon~in~head/foot/sidebar}[BFH][#1],
+	icon* / unknown .meta:n = {icon=#1,iconheight=0pt},
+	icon .initial:n    = false,
+  iconheight .dim_set:N = \l__ptxcd_frame_icon_ht_dim,
 }
 
 \ProcessKeyOptions[ptxcd/beamer/outer]
 
 \hook_gput_code:nnn {package/beamerouterthemeBFH/after} {sidebar-option} {
-  \bool_if:NT \g__ptxcd_sidebar_bool {\useoutertheme{BFH-sidebar}}
+	\dim_compare:nNnT {\l__ptxcd_frame_icon_ht_dim} = {\c_zero_dim} {
+		\bool_if:NTF \g__ptxcd_sidebar_bool {
+			\dim_set:Nn  \l__ptxcd_frame_icon_ht_dim {.173\paperheight}
+		}{
+			\dim_set:Nn  \l__ptxcd_frame_icon_ht_dim {.006\paperheight}
+		}
+	}
+  \bool_if:NT \g__ptxcd_sidebar_bool {
+		\useoutertheme{BFH-sidebar}
+	}
 }
 
 \ExplSyntaxOff
