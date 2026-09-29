@@ -76,7 +76,6 @@
 
 \bool_new:N \g__ptxcd_headbar_subsection_bool
 \bool_new:N \g__ptxcd_headbar_subline_bool
-\bool_new:N \g__ptxcd_headbar_version_bool
 \bool_new:N \g__ptxcd_headbar_logo_bool
 
 \dim_new:N \g__ptxcd_headbar_logo_ht_dim
@@ -106,8 +105,9 @@
 				- \box_wd:N \g__ptxcd_headbar_logo_box
 			}
 		}%
-		\raisebox{\dim_eval:n {.9ex - .5\box_ht:N \g__ptxcd_headbar_logo_box}}
-			{\box_use:N \g__ptxcd_headbar_logo_box}%
+		\ifbeamertemplateempty{icon~in~head/foot/sidebar}{}{
+			\raisebox{\dim_eval:n {-.5\height+.5\ht\stutbox}}
+			{\usebeamertemplate*{icon in head/foot/sidebar}}}%
 		\kern\dim_eval:n {\beamer@rightmargin - .3cm}%
 	}%
 }
@@ -133,15 +133,6 @@
 	\nointerlineskip
 }
 
-\defbeamertemplate*{version~in~head~foot}{BFH-headbar}{
-  \ifx\insertversion\@empty
-					\else
-						{%
-							\usebeamercolor[fg]{version~in~head/foot}%
-							\usebeamerfont{version~in~head/foot}%
-							\insertversion
-						}%
-}
 
 \defbeamertemplate{subheadline}{BFH-headbar}{
   \bool_lazy_or:nnT {\g__ptxcd_headbar_subsection_bool} {\g__ptxcd_headbar_version_bool} {
@@ -210,14 +201,6 @@
 % not available the box simply stays empty and the navigation uses the full
 % paper width.
 
-\box_new:N \g__ptxcd_headbar_logo_box
-\bool_if:NT \g__ptxcd_headbar_logo_bool {
-	\cs_if_exist:NT \__ptxcd_set_logobox_A:N {
-				\__ptxcd_set_logobox_A:N \g__ptxcd_headbar_logo_box
-  }
-\box_gresize_to_ht:Nn \g__ptxcd_headbar_logo_box
-					{\g__ptxcd_headbar_logo_ht_dim}
-}
 
 \ExplSyntaxOff
 

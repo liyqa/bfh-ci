@@ -63,6 +63,17 @@
 	}
 }
 
+\defbeamertemplate{version~in~head/foot/sidebar}{BFH}{
+  \ifx\insertversion\@empty
+					\else
+						{%
+							\usebeamercolor[fg]{version~in~head/foot}%
+							\usebeamerfont{version~in~head/foot}%
+							\insertversion
+						}%
+	\fi
+}
+
 
 \keys_define:nn {ptxcd/beamer/outer} {
 	footline .multichoice:,
