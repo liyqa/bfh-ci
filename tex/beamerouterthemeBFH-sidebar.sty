@@ -38,17 +38,26 @@
 
 \box_new:N \g__ptxcd_sidebar_logo_box
 
-\defbeamertemplate*{logo~in~sidebar}{BFH-sidebar}{
-	\box_if_empty:NT \g__ptxcd_sidebar_logo_box {
-		\cs_if_exist:NT \__ptxcd_set_logobox_A:N {
-		\__ptxcd_set_logobox_A:N \g__ptxcd_sidebar_logo_box
-		\box_gresize_to_wd:Nn \g__ptxcd_sidebar_logo_box {.06\paperwidth}
-		}
-	}
+\defbeamertemplate{icon~in~sidebar}{BFH-sidebar}{
 	\makebox[\beamer@sidebarwidth][c]{%
 		\box_use:N \g__ptxcd_sidebar_logo_box
 	}
+}[action]{
+	\cs_if_exist:NT \__ptxcd_set_logobox_A:N {
+		\__ptxcd_set_logobox_A:N \g__ptxcd_sidebar_logo_box
+		\box_gresize_to_wd:Nn \g__ptxcd_sidebar_logo_box {.06\paperwidth}
+	}
 }
+
+\keys_define:nn {ptxcd/beamer/outer} {
+	icon .choice:,
+	icon / true .code:n = \setbeamertemplate{icon~in~sidebar}[BFH-sidebar-logo],
+	icon / false .code:n = \setbeamertemplate{icon~in~sidebar}{},
+	icon / unknown .code:n = \setbeamertemplate{icon~in~sidebar}{\makebox[\beamer@sidebarwidth][c]{#1}},
+	icon .initial:n    = false,
+}
+\ProcessKeyOptions[ptxcd/beamer/outer]
+
 \ExplSyntaxOff
 
 \defbeamertemplate*{title in sidebar}{BFH-sidebar}{
@@ -79,6 +88,7 @@
 			\vskip\baselineskip
 			\usebeamertemplate*{title in sidebar}
 			\usebeamertemplate*{author in sidebar}
+			\usebeamertemplate*{icon in sidebar}
 			\usebeamertemplate*{logo in sidebar}
 			\vskip20pt%
 			\insertverticalnavigation{15mm}%
