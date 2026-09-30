@@ -30,13 +30,8 @@
 %%
 \ProvidesPackage{beamerouterthemeBFH}[2026-08-13 v2.2.8 BFH-CI beamer outer theme, CI of Bern University of Applied Sciences]
 
-
 \mode<presentation>
 \ExplSyntaxOn
-
-\bool_new:N \g__ptxcd_footline_title_bool
-\bool_new:N \g__ptxcd_footline_author_bool
-\tl_new:N \l__ptxcd_pagenumber_unit_tl
 
 \box_new:N \g__ptxcd_frame_logo_box
 
@@ -74,13 +69,15 @@
 	\fi
 }
 
+\bool_new:N \l__ptxcd_footline_title_bool
+\bool_new:N \l__ptxcd_footline_author_bool
+\tl_new:N \l__ptxcd_pagenumber_unit_tl
 
 \keys_define:nn {ptxcd/beamer/outer} {
 	footline .multichoice:,
-	footline / author .code:n = \bool_gset:Nn
-	\g__ptxcd_footline_author_bool {#1},
+	footline / author .code:n = \bool_set:Nn \l__ptxcd_footline_author_bool {#1},
 	footline / author .default:n = true,
-	footline / title .code:n = \bool_gset:Nn \g__ptxcd_footline_title_bool {#1},
+	footline / title .code:n = \bool_set:Nn \l__ptxcd_footline_title_bool {#1},
 	footline / title .default:n = true,
 	sidebar .bool_gset:N = \g__ptxcd_sidebar_bool,
 	sidebar .initial:n = false,
@@ -124,6 +121,11 @@
 	progressbar .initial:n = ,
 	progressbar .default:n = true,
 	%
+	compress .choices:nn = {true, false}{\use:c {beamer@compress#1}},
+	compress .default:n    = true,
+	%%%%%%%%%%%%%%%%%%%%
+	% shared options for sidebar + headbar
+	%%%%%%%%%%%%%%%%%%%%
 	icon .choice:,
 	icon / true .code:n = \setbeamertemplate{icon~in~head/foot/sidebar}[BFH],
 	icon / false .code:n = \setbeamertemplate{icon~in~head/foot/sidebar}{},
@@ -131,15 +133,12 @@
 	icon* / unknown .meta:n = {icon=#1,iconheight=0pt},
 	icon .initial:n    = false,
   iconheight .dim_set:N = \l__ptxcd_frame_icon_ht_dim,
-%
+% sidebar + headbar
 	version .choice:,
 	version / true .code:n = \setbeamertemplate{version~in~head/foot/sidebar}[BFH],
 	version / false .code:n = \setbeamertemplate{version~in~head/foot/sidebar}{},
 	version .initial:n    = true,
 	version .default:n    = true,
-%
-	compress .choices:nn = {true, false}{\use:c {beamer@compress#1}},
-	compress .default:n    = true,
 }
 
 \ProcessKeyOptions[ptxcd/beamer/outer]
@@ -151,6 +150,9 @@
 		}{
 			\dim_set:Nn  \l__ptxcd_frame_icon_ht_dim {.006\paperheight}
 		}
+	}
+	\bool_if:NT \g__ptxcd_headbar_bool {
+		\useoutertheme{BFH-headbar}
 	}
   \bool_if:NT \g__ptxcd_sidebar_bool {
 		\useoutertheme{BFH-sidebar}
@@ -215,7 +217,7 @@
 %%
 %% To change settings afterwards use
 %%
-%%   \BFHProgressbarSetup{<options>}
+%%   \BFHBeamerSetup{progressbar={<options>}}
 %%
 %% which takes the same keys and can also be used between specific frames.
 %%
@@ -249,15 +251,6 @@
 %%
 %% Note: \inserttotalframenumber is only known after the first run, so LaTeX
 %% has to be run twice before the bar is correct.
-%% ============================================================================
-%% Options
-%% ============================================================================
-
-\bool_new:N \g__ptxcd_pb_pos_footline_bool
-\bool_new:N \g__ptxcd_pb_pos_bottom_bool
-\tl_new:N \g__ptxcd_pb_counter_tl
-\dim_new:N \l__ptxcd_pb_width_dim
-\dim_new:N \l__ptxcd_pb_fill_dim
 
 % What the bar measures. Both have to be usable as an <integer> inside
 % \dimexpr, so they expand to a counter or to plain digits.
@@ -293,12 +286,12 @@
 	\hbox to \paperwidth {
 		\hskip0pt plus\beamer@leftmargin
 		\makebox[\l__ptxcd_pb_width_dim][l]{
-			\bool_if:NT \g__ptxcd_pb_track_bool {
+			\bool_if:NT \l__ptxcd_pb_track_bool {
 				\rlap{\usebeamercolor{progress~bar}\color{bg}
-				\rule{\l__ptxcd_pb_width_dim}{\g__ptxcd_pb_height_dim}}
+				\rule{\l__ptxcd_pb_width_dim}{\l__ptxcd_pb_height_dim}}
 			}
 			\usebeamercolor[fg]{progress~bar}
-			\rule{\l__ptxcd_pb_fill_dim}{\g__ptxcd_pb_height_dim}
+			\rule{\l__ptxcd_pb_fill_dim}{\l__ptxcd_pb_height_dim}
 		}
 		\hskip0pt plus\beamer@rightmargin
 	}%
@@ -335,6 +328,10 @@
 
 \providecommand*{\thepagenumber}{\value{page}}
 \providecommand*{\inserttotalpagenumber}{\beamer@endpageofdocument}
+
+%% ============================================================================
+%% Progressbar Options
+%% ============================================================================
 \keys_define:nn {ptxcd/beamer/outer/progressbar} {
 	position .choices:nn = {footline, bottom, headline} {
 		\keys_set:nn {ptxcd/beamer/outer/progressbar}{position=none}
@@ -352,13 +349,13 @@
 		\setbeamertemplate{progressbar~headline}{}
 	},
 
-	height .dim_gset:N = \g__ptxcd_pb_height_dim,
+	height .dim_set:N = \l__ptxcd_pb_height_dim,
 	height .initial:n  = 2pt,
 
-	width .dim_gset:N = \g__ptxcd_pb_width_dim,
+	width .dim_set:N = \l__ptxcd_pb_width_dim,
 	width .initial:n  = \paperwidth, 
 
-	track .bool_gset:N = \g__ptxcd_pb_track_bool,
+	track .bool_set:N = \l__ptxcd_pb_track_bool,
 	track .initial:n    = true,
 	track .default:n    = true,
 
@@ -376,8 +373,8 @@
 	\keys_set:nV {ptxcd/beamer/outer/progressbar} \g__ptxcd_progressbar_init_options_tl
 }
 
-\NewDocumentCommand \BFHProgressbarSetup {m} {
-	\keys_set:nn {ptxcd/beamer/outer/progressbar} {#1}
+\NewDocumentCommand \BFHBeamerSetup {O{/outer}m} {
+	\keys_set:nn {ptxcd/beamer#1} {#2}
 }
 
 \ExplSyntaxOff

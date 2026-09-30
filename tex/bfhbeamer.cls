@@ -53,6 +53,7 @@
 	framenumber .default:n = true,
 	pagenumber .code:n = \PassOptionsToPackage{framenumber=#1}{beamerouterthemeBFH},
 	pagenumber .default:n = true,
+%%	icon .code:n = \tl_show:n {#1} \PassOptionsToPackage{icon=#1}{beamerouterthemeBFH-sidebar},
 }
 \ExplSyntaxOff
 

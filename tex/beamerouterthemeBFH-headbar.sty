@@ -44,7 +44,6 @@
 %%   logo       = true|false   show the BFH logo at the right end of the
 %%                             navigation bar; requires the bfhlogo package
 %%                             (default: false)
-%%   logoheight = <dimen>      height of that logo (default: .06\paperheight)
 %%   rule       = <dimen>      thickness of the orange rule below the head bar
 %%                             (default: 1.5pt); use rule=0pt to remove it
 %%   compress   = true|false   put all mini frames of a section into a single
@@ -70,15 +69,6 @@
 
 \ExplSyntaxOn
 
-%% ============================================================================
-%% Options
-%% ============================================================================
-
-\bool_new:N \g__ptxcd_headbar_subsection_bool
-\bool_new:N \g__ptxcd_headbar_subline_bool
-\bool_new:N \g__ptxcd_headbar_logo_bool
-
-\dim_new:N \g__ptxcd_headbar_logo_ht_dim
 
 %% ============================================================================
 %% Navigation entries
@@ -91,7 +81,6 @@
 \defbeamertemplate*{section~in~head/foot~shaded}{BFH-headbar}{%
 	{\usebeamercolor[fg]{section~in~head/foot~shaded}\usebeamerfont{section~in~head/foot~shaded}\insertsectionhead}%
 }
-
 
 \defbeamertemplate*{navigation~in~head/foot}{BFH-headbar}{%
 	% \insertnavigation insets its content by .3cm on both sides; compensate
@@ -147,18 +136,17 @@
 \bool_new:N \g__ptxcd_headbar_version_or_subsection_bool
 
 \defbeamertemplate{subheadline}{BFH-headbar}{
-\bool_if:NT \g__ptxcd_headbar_version_or_subsection_bool
-	 {
-			\rule[-1ex]{0pt}{2.25ex}\strut\makebox[\linewidth]{
-				\usebeamercolor{subsection~in~head/foot}\color{fg}%
-
-				\bool_if:NT \g__ptxcd_headbar_subsection_bool {
-					\usebeamerfont{subsection~in~head/foot}%
-					\usebeamertemplate*{subsection~in~head/foot}%
-				}
-				\hfill
-				\usebeamertemplate*{version~in~head/foot/sidebar}
-			}
+	\bool_if:NT \g__ptxcd_headbar_version_or_subsection_bool {
+		\rule[-1ex]{0pt}{2.25ex}\strut
+		\makebox[\linewidth]{
+		\usebeamercolor{subsection~in~head/foot}\color{fg}%
+		\bool_if:NT \g__ptxcd_headbar_subsection_bool {
+			\usebeamerfont{subsection~in~head/foot}%
+			\usebeamertemplate*{subsection~in~head/foot}%
+		}
+		\hfill	
+		\usebeamertemplate*{version~in~head/foot/sidebar}
+		}
   }
 	\par
 }[action]{
@@ -167,27 +155,33 @@
 	\ifbeamertemplateempty{subsection~in~head/foot} {}{\bool_gset_true:N \g__ptxcd_headbar_version_or_subsection_bool}
 }
 
+%% ============================================================================
+%% Options
+%% to avoid creating booleans to switch templates the templates have to be defined before the options
+%% ============================================================================
 
 
 \keys_define:nn {ptxcd/beamer/outer} {
 	subsection .bool_gset:N = \g__ptxcd_headbar_subsection_bool,
 	subsection .initial:n    = true,
 	subsection .default:n    = true,
-
+%
 	subline .choice:,
-  subline / true .code:n  = \setbeamertemplate{subheadline}[BFH-headbar],
+  subline / true .code:n = \setbeamertemplate{subheadline}[BFH-headbar],
   subline /false .code:n = \setbeamertemplate{subheadline}{},
 	subline .default:n = true,
 	subline .initial:n = true,
-
+%
 	headbar-rule .dim_set:N = \l__ptxcd_headbar_rule_dim,
 	headbar-rule .initial:n  = 1.5pt,
 	headbar/rule .meta:n = {headbar-rule=#1},
-
-
 }
 
 \ProcessKeyOptions[ptxcd/beamer/outer]
+
+\ifbeamertemplateempty{subheadline}{}{
+	\setbeamertemplate{subheadline}[BFH-headbar]
+}
 
 
 \mode<all>
