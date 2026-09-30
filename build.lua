@@ -9,7 +9,7 @@ installfiles = sourcefiles
 docfiledir="."
 typesetexe = "lualatex"
 
-textfiles = {"*.md", "DEPENDS.txt"}
+textfiles = {"*.md"}--, "DEPENDS.txt"}
 
 typesetdemofiles = {"**/DEMO*.tex"}
 docfiles={"**/*.pdf"}
