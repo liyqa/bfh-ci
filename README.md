@@ -127,3 +127,6 @@ BFH-CI uses the translations package to provide translations for specific elemen
   - Rename hkb config file to wrong position in TeX Live
 * v2.2.8 (2026/08/13)
   - adjust default listing colors to use bfhcolors
+* v2.2.9 (2026/09/30)
+  - Add additional beamer features + progress bar
+
