@@ -86,6 +86,11 @@
 	sidebar .initial:n = false,
 	sidebar .default:n = true,
 	sidebar .usage:n = load,
+	%
+	headbar .bool_gset:N = \g__ptxcd_headbar_bool,
+	headbar .initial:n = false,
+	headbar .default:n = true,
+	headbar .usage:n = load,
 	% framenumber-unit used to output the numbers + calculate progress bars
 	framenumber-unit .choice:,
 	framenumber-unit / frame .code:n = {
@@ -126,6 +131,15 @@
 	icon* / unknown .meta:n = {icon=#1,iconheight=0pt},
 	icon .initial:n    = false,
   iconheight .dim_set:N = \l__ptxcd_frame_icon_ht_dim,
+%
+	version .choice:,
+	version / true .code:n = \setbeamertemplate{version~in~head/foot/sidebar}[BFH],
+	version / false .code:n = \setbeamertemplate{version~in~head/foot/sidebar}{},
+	version .initial:n    = true,
+	version .default:n    = true,
+%
+	compress .choices:nn = {true, false}{\use:c {beamer@compress#1}},
+	compress .default:n    = true,
 }
 
 \ProcessKeyOptions[ptxcd/beamer/outer]
@@ -275,7 +289,8 @@
 	% before/after the BFH footline box, not inside that box, so no horizontal
 	% compensation for the footline's leftskip is required. This also keeps the
 	% same geometry for the footline, bottom, and top positions.
-	\ifbeamer@plainframe\hspace*{-\beamer@leftmargin}\fi\hbox to \paperwidth {
+	\ifbeamer@plainframe\hspace*{-\beamer@leftmargin}\fi
+	\hbox to \paperwidth {
 		\hskip0pt plus\beamer@leftmargin
 		\makebox[\l__ptxcd_pb_width_dim][l]{
 			\bool_if:NT \g__ptxcd_pb_track_bool {
