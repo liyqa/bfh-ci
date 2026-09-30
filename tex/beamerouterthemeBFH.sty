@@ -304,49 +304,17 @@
 	}%
 }%
 
-\providecommand*{\thepagenumber}{\value{page}}
-\providecommand*{\inserttotalpagenumber}{\beamer@endpageofdocument}
-\keys_define:nn {ptxcd/beamer/outer/progressbar} {
-	position .choices:nn = {footline, bottom, top} {
-		\keys_set:nn {ptxcd/beamer/outer/progressbar}{position=none}
-		\setbeamertemplate{progressbar~\l_keys_choice_tl}[BFH-progressbar]
-	},
-	position / none .code:n = {
-		\setbeamertemplate{progressbar~footline}{}
-		\setbeamertemplate{progressbar~bottom}{}
-		\setbeamertemplate{progressbar~headline}{}
-	},
-	position .initial:n = footline,
-
-	height .dim_gset:N = \g__ptxcd_pb_height_dim,
-	height .initial:n  = 2pt,
-
-	track .bool_gset:N = \g__ptxcd_pb_track_bool,
-	track .initial:n    = true,
-	track .default:n    = true,
-
-	inset .choice:,
-	inset /true .meta:n ={width=\dim_eval:n {\paperwidth-\beamer@leftmargin-\beamer@rightmargin}},
-	inset /false .meta:n ={width=\paperwidth},
-	width .code:n = {\setbeamertemplate{progressbar}[BFH-progressbar][#1]},
-
-	true .meta:n = {position=footline,width=\paperwidth}, % meta key
-}
-
-\tl_if_blank:VF \g__ptxcd_progressbar_init_options_tl {
-	\keys_set:nV {ptxcd/beamer/outer/progressbar} \g__ptxcd_progressbar_init_options_tl
-}
-
-
-\NewDocumentCommand \BFHProgressbarSetup {m} {
-	\keys_set:nn {ptxcd/beamer/outer/progressbar} {#1}
-}
-
 \ExplSyntaxOff
 
-\defbeamertemplate{progressbar headline}{BFH-progressbar}{
+% Templates have to be defined before the options are processed
+
+\defbeamertemplate{progressbar top}{BFH-progressbar}{
 			\usebeamertemplate{progressbar}\par
 			\nointerlineskip
+}
+
+\defbeamertemplate{progressbar headline}{BFH-progressbar}{
+			\usebeamertemplate{progressbar}
 }
 
 \defbeamertemplate{progressbar footline}{BFH-progressbar}{
@@ -359,9 +327,60 @@
 	\smash{\rlap{\usebeamertemplate{progressbar}}}
 }
 
-\defbeamertemplate*{headline}{BFH-progressbar}{
-			\usebeamertemplate{progressbar~headline}
+\defbeamertemplate{headline}{BFH-progressbar}{
+		\usebeamertemplate{progressbar top}
 }
+
+\ExplSyntaxOn
+
+\providecommand*{\thepagenumber}{\value{page}}
+\providecommand*{\inserttotalpagenumber}{\beamer@endpageofdocument}
+\keys_define:nn {ptxcd/beamer/outer/progressbar} {
+	position .choices:nn = {footline, bottom, headline} {
+		\keys_set:nn {ptxcd/beamer/outer/progressbar}{position=none}
+		\setbeamertemplate{progressbar~\l_keys_choice_tl}[BFH-progressbar]
+	},
+	position / headbar .code:n = {
+		\keys_set:nn {ptxcd/beamer/outer/progressbar}{position=none}
+		\setbeamertemplate{headbar~rule}[BFH-progressbar]
+	},
+	position / top .meta:n = {position= headline},
+	position / none .code:n = {
+		\setbeamertemplate{progressbar~footline}{}
+		\setbeamertemplate{progressbar~bottom}{}
+		\setbeamertemplate{headbar~rule}[BFH]
+		\setbeamertemplate{progressbar~headline}{}
+	},
+
+	height .dim_gset:N = \g__ptxcd_pb_height_dim,
+	height .initial:n  = 2pt,
+
+	width .dim_gset:N = \g__ptxcd_pb_width_dim,
+	width .initial:n  = \paperwidth, 
+
+	track .bool_gset:N = \g__ptxcd_pb_track_bool,
+	track .initial:n    = true,
+	track .default:n    = true,
+
+	inset .choice:,
+	inset /true .meta:n ={width=\dim_eval:n {\paperwidth-\beamer@leftmargin-\beamer@rightmargin}},
+	inset /false .meta:n ={width=\paperwidth},
+
+	true .meta:n = {position=footline},
+	top .meta:n = {position=top},
+	bottom .meta:n = {position=bottom},
+	footline .meta:n = {position=footline},
+}
+
+\tl_if_blank:VF \g__ptxcd_progressbar_init_options_tl {
+	\keys_set:nV {ptxcd/beamer/outer/progressbar} \g__ptxcd_progressbar_init_options_tl
+}
+
+\NewDocumentCommand \BFHProgressbarSetup {m} {
+	\keys_set:nn {ptxcd/beamer/outer/progressbar} {#1}
+}
+
+\ExplSyntaxOff
 
 
 \mode<all>

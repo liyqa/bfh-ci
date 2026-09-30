@@ -112,6 +112,7 @@
 %% ============================================================================
 
 \defbeamertemplate*{headline}{BFH-headbar}{%
+\usebeamertemplate***{progressbar~headline}\par\nointerlineskip
 \begin{beamercolorbox}[
 	leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,
 	vmode]{headline}
@@ -125,34 +126,45 @@
 	\vskip2ex
   \usebeamertemplate{subheadline}
 	\end{beamercolorbox}%
-	\dim_compare:nNnT {\g__ptxcd_headbar_rule_dim} > {\c_zero_dim} {
-		\begin{beamercolorbox}[wd=\paperwidth,ht=\g__ptxcd_headbar_rule_dim,dp=0pt]{headbar~rule}
-		\end{beamercolorbox}%
-	}
+	\par\nointerlineskip
+	\usebeamertemplate{headbar~rule}
+	\par
 	\nointerlineskip
 }
 
+\defbeamertemplate*{headbar~rule}{BFH}{
+	\begin{beamercolorbox}[wd=\paperwidth,ht=\l__ptxcd_headbar_rule_dim,dp=0pt]{headbar~rule}
+	\end{beamercolorbox}%
+}
+
+\defbeamertemplate*{headbar~rule}{BFH-progressbar}{
+	\begingroup
+	\keys_set:nn {ptxcd/beamer/outer/progressbar} {height=\l__ptxcd_headbar_rule_dim}
+	\usebeamertemplate{progressbar}
+	\endgroup
+}
+
+\bool_new:N \g__ptxcd_headbar_version_or_subsection_bool
 
 \defbeamertemplate{subheadline}{BFH-headbar}{
-  \bool_lazy_or:nnT {\g__ptxcd_headbar_subsection_bool} {\g__ptxcd_headbar_version_bool} {
-			\begin{beamercolorbox}[
-					wd=\paperwidth,
-					ht=2.25ex,
-					dp=1ex,
-					leftskip=\beamer@leftmargin,
-					rightskip=\beamer@rightmargin
-				]{subsection~in~head/foot}
-        \leavevmode\usebeamerfont{subheadline}
+\bool_if:NT \g__ptxcd_headbar_version_or_subsection_bool
+	 {
+			\rule[-1ex]{0pt}{2.25ex}\strut\makebox[\linewidth]{
+				\usebeamercolor{subsection~in~head/foot}\color{fg}%
+
 				\bool_if:NT \g__ptxcd_headbar_subsection_bool {
 					\usebeamerfont{subsection~in~head/foot}%
 					\usebeamertemplate*{subsection~in~head/foot}%
 				}
 				\hfill
-				\bool_if:NT \g__ptxcd_headbar_version_bool {
-          \usebeamertemplate***{version~in~head/foot}%
-				}
-			\end{beamercolorbox}%
+				\usebeamertemplate*{version~in~head/foot/sidebar}
+			}
   }
+	\par
+}[action]{
+	\bool_gset_false:N	\g__ptxcd_headbar_version_or_subsection_bool
+	\ifbeamertemplateempty{version~in~head/foot/sidebar} {}{\bool_gset_true:N \g__ptxcd_headbar_version_or_subsection_bool}
+	\ifbeamertemplateempty{subsection~in~head/foot} {}{\bool_gset_true:N \g__ptxcd_headbar_version_or_subsection_bool}
 }
 
 
