@@ -267,6 +267,8 @@
 % <width> * <current> / <total> in 64 bit, so there is no overflow even for
 % long presentations.
 
+\dim_new:N \l__ptxcd_pb_fill_dim
+
 \defbeamertemplate*{progressbar}{BFH-progressbar}[1][\paperwidth]{
 	\dim_set:Nn \l__ptxcd_pb_width_dim {#1}
 	\dim_set:Nn \l__ptxcd_pb_fill_dim {
