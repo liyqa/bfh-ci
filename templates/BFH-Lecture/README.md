@@ -5,6 +5,14 @@ package using the bfhbeamer class. It helps to get started quickly. Problems and
 improvements can be reported via our issue tracker. Any kind of improvement is
 welcome, also other templates that cover a use case based on BFH classes.
 
+## Installing the dependencies
+
+Install a recent LaTeX distribution and the latest version of the LaTeX package
+bfh-ci. How to do this is described in detail in the online manual. Follow the
+instructions for your operating system.
+
+* [latex.ti.bfh.ch](https://latex.ti.bfh.ch)
+
 ## Information about the structure
 
 The "*.tex" is a LaTeX document with a preamble and a LaTeX body with

@@ -1,4 +1,4 @@
-%% This is file `bfhlayout.sty' version 2.2.8 (2026-08-13),
+%% This is file `bfhlayout.sty' version 2.2.9 (2026-09-30),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -29,11 +29,10 @@
 %% ============================================================================
 %%
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bfhlayout}[2026-08-13 v2.2.8 BFH style package (layout)]
+\ProvidesPackage{bfhlayout}[2026-09-30 v2.2.9 BFH style package (layout)]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Process Options created for bfharticle
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\RequirePackage{l3keys2e}
 
 \ExplSyntaxOn
 \int_new:N \g_ptxcd_paper_int
@@ -86,7 +85,7 @@
 	landscape .initial:n = false,
 }
 
-\ProcessKeysOptions{ptxcd/layout}
+\ProcessKeyOptions[ptxcd/layout]
 
 %%
 \bool_if:NT \g_ptxcd_geometry_bool {

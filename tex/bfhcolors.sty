@@ -1,4 +1,4 @@
-%% This is file `bfhcolors.sty' version 2.2.8 (2026-08-13),
+%% This is file `bfhcolors.sty' version 2.2.9 (2026-09-30),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -29,9 +29,8 @@
 %% ============================================================================
 %%
 \RequirePackage{expl3}
-\ProvidesExplPackage{bfhcolors}{2026-08-13}{2.2.8}{color setup for BFH-CI, CI of Bern Universitry of Applied Sciences}
+\ProvidesExplPackage{bfhcolors}{2026-09-30}{2.2.9}{color setup for BFH-CI, CI of Bern Universitry of Applied Sciences}
 
-\RequirePackage{l3keys2e}
 \tl_new:N \g__ptxcd_colormode_tl
 \tl_gset:Nn \g__ptxcd_colormode_tl {4CU}
 
@@ -64,7 +63,7 @@
 	cmyk .meta:n = {colormode = 4CU},
 	gray .meta:n = {colormode= SW},
 }
-\ProcessKeysOptions{ptxcd/colors}
+\ProcessKeyOptions[ptxcd/colors]
 
 \RequirePackage{xcolor}
 

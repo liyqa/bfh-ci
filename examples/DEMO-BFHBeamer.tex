@@ -1,18 +1,12 @@
 \documentclass[
-	ngerman,%globale Übergabe der Hauptsprache
+	german,%globale Übergabe der Hauptsprache
 %	logofile=example-image, %Falls die Logo Dateien nicht vorliegen
 	authorontitle=true,
+	framenumber=true,% Seitenzahl in der Fußzeile
+	%progressbar=top% Progressbar
 	]{bfhbeamer}
 
-
-%\usepackage[main=ngerman]{babel}
-
-% Der folgende Block ist nur bei pdfTeX auf Versionen vor April 2018 notwendig
-\usepackage{iftex}
-\ifPDFTeX
-\usepackage[utf8]{inputenc}%kompatibilität mit TeX Versionen vor April 2018
-\fi
-
+\usepackage[main=german]{babel}
 
 %Makros für Formatierungen der Doku
 %Im Allgemeinen nicht notwendig!
@@ -23,9 +17,6 @@
 \author[M. Peischl]{Marei Peischl}
 \institute{pei\TeX}
 \titlegraphic*{\includegraphics{example-image}}%is only used with BFH-graphic and BFH-fullgraphic
-
-%Activate the output of a frame number:
-%\setbeamertemplate{page number in head/foot}[framenumber]
 
 \begin{document}
 

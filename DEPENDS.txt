@@ -40,6 +40,7 @@ koma-script
 kvdefinekeys
 kvoptions
 kvsetkeys
+l3build
 latexmk
 letltxmacro
 listings

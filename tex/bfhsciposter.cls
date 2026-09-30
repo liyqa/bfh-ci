@@ -1,4 +1,4 @@
-%% This is file `bfhsciposter.cls' version 2.2.8 (2026-08-13),
+%% This is file `bfhsciposter.cls' version 2.2.9 (2026-09-30),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -30,9 +30,8 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplPackage{bfhsciposter}{2026-08-13}{2.2.8}{Scientific poster layout of BFH}
+\ProvidesExplPackage{bfhsciposter}{2026-09-30}{2.2.9}{Scientific poster layout of BFH}
 
-\RequirePackage{l3keys2e}
 \prop_new:N \g_ptxcd_clsopts_prop
 \tl_new:N \g_ptxcd_boxstyle_tl
 \int_new:N \g_ptxcd_paper_int
@@ -118,7 +117,7 @@
 \let\raggedtitle\centering
 \let\raggedfooter\raggedright
 
-\ProcessKeysOptions{ptxcd/poster}
+\ProcessKeyOptions[ptxcd/poster]
 
 \dim_new:N \g_ptxcd_margin_dim
 \bool_if:NTF \g_ptxcd_smalltitle_bool {
@@ -289,7 +288,7 @@
 	You~selected~an~unknown~language~#1.\\
 	The~Variable~#2~does~not~have~a~predefined~value.\\
 	Ensure~to~redefine~#2~to~match~your~language.\\
-	Otherwise~the~ngerman~vaue~#3~will~be~used.
+	Otherwise~the~german~vaue~#3~will~be~used.
 }
 
 \providecommand*\authorandname{

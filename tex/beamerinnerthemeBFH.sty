@@ -1,4 +1,4 @@
-%% This is file `beamerinnerthemeBFH.sty' version 2.2.8 (2026-08-13),
+%% This is file `beamerinnerthemeBFH.sty' version 2.2.9 (2026-09-30),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -28,9 +28,7 @@
 %%
 %% ============================================================================
 %%
-\ProvidesExplPackage{beamerinnerthemeBFH}{2026-08-13}{2.2.8}{BFH-CI beamer inner theme, CI of Bern University of Applied Sciences}
-
-\RequirePackage{l3keys2e}
+\ProvidesExplPackage{beamerinnerthemeBFH}{2026-09-30}{2.2.9}{BFH-CI beamer inner theme, CI of Bern University of Applied Sciences}
 
 \mode<presentation>
 
@@ -46,7 +44,7 @@
 	enforce-title-logo .bool_gset:N = \g_ptxcd_enforce_titlelogo_bool,
 	enforce-title-logo .initial:n = false,
 }
-\ProcessKeysOptions{ptxcd/beamer/inner}
+\ProcessKeyOptions[ptxcd/beamer/inner]
 
 %logo setup & fallback
 \PassOptionsToPackage{variant=C,init-inverted=true,height=\g__ptxcd_logo_height_dim}{bfhlogo}
@@ -199,10 +197,7 @@
 				wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 			]{title~rule}
 		\end{beamercolorbox}
-		\ifbeamer@plainframe
-			\vspace*{\fill}
-			\usebeamertemplate{footline}\par
-		\fi
+		\usebeamertemplate{title~page~footline}
 	}
 }
 
@@ -244,10 +239,7 @@
 				wd=\dim_eval:n {\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi}
 			]{title~rule.invert}
 		\end{beamercolorbox}
-		\ifbeamer@plainframe
-			\vspace*{\fill}
-			\usebeamertemplate{footline}\par
-		\fi
+		\usebeamertemplate{title~page~footline}
 	}
 }
 
@@ -295,10 +287,7 @@
 				\usebeamertemplate{author~in~title~page}
 			}
 		\end{beamercolorbox}
-		\ifbeamer@plainframe
-			\vspace*{\fill}
-			\usebeamertemplate{footline}\par
-		\fi
+		\usebeamertemplate{title~page~footline}
 	}
 }
 
@@ -349,10 +338,7 @@
 			}
 			}
 		\end{beamercolorbox}
-		\ifbeamer@plainframe
-			\vspace*{\fill}
-			\usebeamertemplate{footline}\par
-		\fi
+		\usebeamertemplate{title~page~footline}
 	}
 }
 
@@ -380,18 +366,46 @@
 		\begin{beamercolorbox}[ht=\g__ptxcd_titlerule_dim,wd=\dimexpr\paperwidth\ifbeamer@plainframe\else-\beamer@sidebarwidth\fi\relax]{title~rule}
 		\end{beamercolorbox}
 		\bool_if:NT \l__ptxcd_content_separator_ruled_bool {\vfill}
+		\usebeamertemplate{separator~footline}
+	}
+}
+
+\defbeamertemplate*{separator~footline}{BFH-progressbar}{
 		\ifbeamer@plainframe
 		\vspace*{\fill}
 		\usebeamertemplate{footline}\par
 		\fi
-	}
+}
+
+\defbeamertemplate{separator~footline}{BFH}{
+		\ifbeamer@plainframe
+		\vspace*{\fill}
+		\begingroup
+		\setbeamertemplate{progressbar~footline}{}
+		\setbeamertemplate{progressbar~bottom}{}
+		\usebeamertemplate{footline}\par
+		\endgroup
+		\fi
+}
+
+\defbeamertemplate*{title~page~footline}{BFH}{
+		\ifbeamer@plainframe
+		\vspace*{\fill}
+		\begingroup
+		\setbeamertemplate{progressbar~footline}{}
+		\setbeamertemplate{progressbar~bottom}{}
+		\usebeamertemplate{footline}\par
+		\endgroup
+		\fi
 }
 
 \NewDocumentCommand{\separatorpage}{sm}{
+	\begingroup
 	\IfBooleanTF{#1}
 		{\bool_set_true:N \l__ptxcd_content_separator_ruled_bool}
 		{\bool_set_false:N \l__ptxcd_content_separator_ruled_bool}
 	\__ptxcd_content_separator:n {#2}
+	\endgroup
 }
 
 

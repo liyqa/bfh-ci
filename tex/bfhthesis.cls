@@ -1,4 +1,4 @@
-%% This is file `bfhthesis.cls' version 2.2.8 (2026-08-13),
+%% This is file `bfhthesis.cls' version 2.2.9 (2026-09-30),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -30,9 +30,8 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplClass{bfhthesis}{2026-08-13}{2.2.8}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
+\ProvidesExplClass{bfhthesis}{2026-09-30}{2.2.9}{Theses using Corporate Design of BFH (BFH-CI), CI of Bern University of Applied Sciences}
 
-\RequirePackage{l3keys2e}
 \RequirePackage{bfhcolors}
 
 \AddToHook{begindocument/before}{\RequirePackage{hyperref}}
@@ -64,7 +63,7 @@
 	unknown .code:n = {\prop_gput:NVn \g_ptxcd_unknown_clsopts_prop \l_keys_key_tl {#1}},
 }
 
-\ProcessKeysOptions{ptxcd/pub}
+\ProcessKeyOptions[ptxcd/pub]
 
 \prop_map_inline:Nn \g_ptxcd_clsopts_prop {
 	\tl_if_empty:nTF {#2}
