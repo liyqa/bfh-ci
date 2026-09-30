@@ -2,7 +2,7 @@
 
 Copyright (C) Marei Peischl <marei@peitex.de> & Andreas Habegger <andreas.habegger@bfh.ch>, 2021--2026
 
-bfh-ci 2026-08-13 v2.2.8
+bfh-ci 2026-09-30 v2.2.9
 
 ***************************************************************************
 

@@ -1,4 +1,4 @@
-%% This is file `bfhpub.cls' version 2.2.8 (2026-08-13),
+%% This is file `bfhpub.cls' version 2.2.9 (2026-09-30),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -30,7 +30,7 @@
 %%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesExplClass{bfhpub}{2026-08-13}{2.2.8}{Publications using Corporate Design of BFH (BFH-CI)}
+\ProvidesExplClass{bfhpub}{2026-09-30}{2.2.9}{Publications using Corporate Design of BFH (BFH-CI)}
 
 
 \str_const:Nn \c__ptxcd_base_str {pub}

@@ -1,4 +1,4 @@
-%% This is file `bfhbeamer.cls' version 2.2.8 (2026-08-13),
+%% This is file `bfhbeamer.cls' version 2.2.9 (2026-09-30),
 %% it is part of
 %% BFH-CI -- Corporate Design for Bern University of Applied Sciences
 %% ----------------------------------------------------------------------------
@@ -29,7 +29,7 @@
 %% ============================================================================
 %%
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{bfhbeamer}[2026-08-13 v2.2.8 BFH-CI beamer layout, CI of Bern University of Applied Sciences]
+\ProvidesClass{bfhbeamer}[2026-09-30 v2.2.9 BFH-CI beamer layout, CI of Bern University of Applied Sciences]
 
 \PassOptionsToPackage{table}{xcolor}
 
