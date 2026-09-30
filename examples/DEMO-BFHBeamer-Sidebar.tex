@@ -1,21 +1,12 @@
 \documentclass[
-	ngerman,%globale Übergabe der Hauptsprache
-%	aspectratio=169,%Beamer eigene Option zum Umschalten des Formates
+	german,%globale Übergabe der Hauptsprache
 %	logofile=example-image, %Falls die Logo Dateien nicht vorliegen
+	sidebar=true,
+	framenumber=true,% Seitenzahl in der Fußzeile
+	icon=true,% show Logo in Sidebar - could be replaced with different content usng this option
 	]{bfhbeamer}
 
-%will also be acessible via option sidebar=true/false	
-\useoutertheme{BFH-sidebar}
-
-
-\usepackage[main=ngerman]{babel}
-
-% Der folgende Block ist nur bei pdfTeX auf Versionen vor April 2018 notwendig
-\usepackage{iftex}
-\ifPDFTeX
-\usepackage[utf8]{inputenc}%kompatibilität mit TeX Versionen vor April 2018
-\fi
-
+\usepackage[main=german]{babel}
 
 %Makros für Formatierungen der Doku
 %Im Allgemeinen nicht notwendig!
@@ -26,9 +17,6 @@
 \author[M. Peischl]{Marei Peischl}
 \institute{pei\TeX}
 \titlegraphic*{\includegraphics{example-image}}%is only used with BFH-graphic and BFH-fullgraphic
-
-%Activate the output of a frame number:
-\setbeamertemplate{page number in head/foot}[framenumber]
 
 \begin{document}
 

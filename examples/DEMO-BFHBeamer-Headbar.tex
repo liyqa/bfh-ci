@@ -3,18 +3,15 @@
 % Compile with pdfLaTeX, LuaLaTeX or XeLaTeX (twice, so that the navigation
 % bar knows about all sections).
 %
-\documentclass{bfhbeamer}
-
-%\useoutertheme{BFH-headbar}
-% Other possibilities:
-%   \useoutertheme[subsection=false]{BFH-headbar}
-%   \useoutertheme[version=false]{BFH-headbar}
-%   \useoutertheme[subline=false]{BFH-headbar}
-%   \useoutertheme[logo,compress]{BFH-headbar}
-%   \useoutertheme[rule=0pt]{BFH-headbar}
-
-\useoutertheme[subsection=false,version=false]{BFH-headbar}
-
+\documentclass[
+	% headbar specific options
+	headbar,
+%	subsection=false,
+%	version=false
+%	subline=false,
+%	rule=0pt,
+%	progressbar={track,top}
+]{bfhbeamer}
    
 \title{\LaTeX-Beamer using BFH CI}
 \subtitle{Head bar variant}

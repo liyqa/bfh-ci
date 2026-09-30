@@ -31,7 +31,6 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{bfhbeamer}[2026-08-13 v2.2.8 BFH-CI beamer layout, CI of Bern University of Applied Sciences]
 
-\RequirePackage{l3keys2e}
 \PassOptionsToPackage{table}{xcolor}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -48,13 +47,20 @@
 	printNotes .code:n = \bool_gset_true:N \g__ptxcd_handoutWithNotes_bool \PassOptionsToPackage{beamer-notes=true}{handoutWithNotes},
 	tabletNotes .code:n = \PassOptionsToClass{handout}{beamer},
 	paperNotes .code:n = \bool_gset_true:N \g__ptxcd_handoutWithNotes_bool \PassOptionsToClass{handout}{beamer},
+	sidebar .code:n = \PassOptionsToPackage{sidebar=#1}{beamerouterthemeBFH},
+	sidebar .default:n = true,
+	framenumber .code:n = \PassOptionsToPackage{framenumber=#1}{beamerouterthemeBFH},
+	framenumber .default:n = true,
+	pagenumber .code:n = \PassOptionsToPackage{framenumber=#1}{beamerouterthemeBFH},
+	pagenumber .default:n = true,
+%%	icon .code:n = \tl_show:n {#1} \PassOptionsToPackage{icon=#1}{beamerouterthemeBFH-sidebar},
 }
 \ExplSyntaxOff
 
 \PassOptionsToClass{aspectratio=169}{beamer}
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{beamer}}
-\ProcessKeysOptions{ptxcd/beamer}
+\ProcessKeyOptions[ptxcd/beamer]
 \ProcessOptions\relax
 
 \ExplSyntaxOn

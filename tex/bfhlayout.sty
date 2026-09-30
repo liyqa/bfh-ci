@@ -33,7 +33,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Process Options created for bfharticle
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\RequirePackage{l3keys2e}
 
 \ExplSyntaxOn
 \int_new:N \g_ptxcd_paper_int
@@ -86,7 +85,7 @@
 	landscape .initial:n = false,
 }
 
-\ProcessKeysOptions{ptxcd/layout}
+\ProcessKeyOptions[ptxcd/layout]
 
 %%
 \bool_if:NT \g_ptxcd_geometry_bool {

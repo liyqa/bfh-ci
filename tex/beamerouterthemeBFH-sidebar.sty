@@ -34,23 +34,6 @@
 \useoutertheme{BFH}
 \useoutertheme[height=0pt,width=20mm,right]{sidebar}
 
-\ExplSyntaxOn
-
-\box_new:N \g__ptxcd_sidebar_logo_box
-
-\defbeamertemplate*{logo~in~sidebar}{BFH-sidebar}{
-	\box_if_empty:NT \g__ptxcd_sidebar_logo_box {
-		\cs_if_exist:NT \__ptxcd_set_logobox_A:N {
-		\__ptxcd_set_logobox_A:N \g__ptxcd_sidebar_logo_box
-		\box_gresize_to_wd:Nn \g__ptxcd_sidebar_logo_box {.06\paperwidth}
-		}
-	}
-	\makebox[\beamer@sidebarwidth][c]{%
-		\box_use:N \g__ptxcd_sidebar_logo_box
-	}
-}
-\ExplSyntaxOff
-
 \defbeamertemplate*{title in sidebar}{BFH-sidebar}{
 	{\usebeamerfont{title in sidebar}%
 			\vskip1.5em%
@@ -79,6 +62,11 @@
 			\vskip\baselineskip
 			\usebeamertemplate*{title in sidebar}
 			\usebeamertemplate*{author in sidebar}
+			\ifbeamertemplateempty{icon in head/foot/sidebar}{}{
+				\makebox[\beamer@sidebarwidth][c]{%
+					\usebeamertemplate*{icon in head/foot/sidebar}
+				}
+			}
 			\usebeamertemplate*{logo in sidebar}
 			\vskip20pt%
 			\insertverticalnavigation{15mm}%
@@ -95,7 +83,7 @@
 	\ifx\insertversion\@empty
 	\else
 		\hskip3pt%
-		\insertversion\par
+		\usebeamertemplate{version in head/foot/sidebar}\par
 		\vskip1.25em%
 	\fi
 }

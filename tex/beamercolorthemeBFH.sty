@@ -45,7 +45,10 @@
 \mode<presentation>
 
 \setbeamercolor{structure}{fg=BFH-Gray}
+
 \setbeamercolor{sidebar}{fg=BFH-Orange,bg=white}
+\setbeamercolor{palette sidebar primary}{parent=sidebar}
+\setbeamercolor{palette sidebar secondary}{use=structure,fg=structure.fg}
 
 \setbeamercolor{author in sidebar}{fg=BFH-Gray}
 \setbeamercolor{title in sidebar}{fg=BFH-Gray}
@@ -58,11 +61,16 @@
 
 \setbeamercolor{BFH}{parent=BFH-Gray}
 
-\setbeamercolor{section in sidebar shaded}{fg=BFH-Gray}
-\setbeamercolor{subsection in sidebar shaded}{fg=BFH-Gray}
+\setbeamercolor{section in sidebar shaded}{parent=palette sidebar secondary}
+\setbeamercolor{subsection in sidebar shaded}{parent=palette sidebar secondary}
 \setbeamercolor{section in sidebar}{fg=BFH-Gray,bg=BFH-Orange}
-\setbeamercolor{subsection in sidebar}{fg=BFH-Gray,bg=BFH-Orange}
+\setbeamercolor{subsection in sidebar}{parent=section in sidebar}
 
+\setbeamercolor{headline}{parent=palette sidebar secondary}
+\setbeamercolor{section in head/foot}{parent=palette sidebar primary}
+\setbeamercolor{section in head/foot shaded}{parent=palette primary}
+\setbeamercolor{subsection in head/foot}{parent=section in head/foot}
+\setbeamercolor{subsection in head/foot shaded}{parent=section in head/foot}
 
 \setbeamercolor{version in sidebar}{fg=BFH-Gray}
 \setbeamercolor{frametitle}{fg=BFH-Gray}
@@ -85,6 +93,8 @@
 \setbeamercolor{section page}{bg=BFH-Gray,fg=white}
 \setbeamercolor{section rule}{bg=BFH-Orange}
 
+\setbeamercolor{headbar rule}{parent=section rule}
+
 \setbeamercolor{footline}{bg=,fg=BFH-Gray}
 
 %% % Block
@@ -104,6 +114,8 @@
 
 %% % Alert Textk
 \setbeamercolor{alerted text}{fg=BFH-DarkPurple}
+
+\setbeamercolor{progress bar}{use=BFH,fg=BFH.fg,bg=BFH-Gray!20}
 
 \mode<all>
 

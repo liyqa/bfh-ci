@@ -32,7 +32,6 @@
 \RequirePackage{expl3}
 \ProvidesExplClass{bfhpub}{2026-08-13}{2.2.8}{Publications using Corporate Design of BFH (BFH-CI)}
 
-\RequirePackage{l3keys2e}
 
 \str_const:Nn \c__ptxcd_base_str {pub}
 \tl_new:N \g_ptxcd_pub_class_tl
@@ -63,7 +62,7 @@
 	unknown .code:n = {\prop_gput:NVn \g_ptxcd_unknown_clsopts_prop \l_keys_key_tl {#1}},
 }
 
-\ProcessKeysOptions{ptxcd/pub}
+\ProcessKeyOptions[ptxcd/pub]
 
 \prop_map_inline:Nn \g_ptxcd_clsopts_prop {
 	\tl_if_empty:nTF {#2}
