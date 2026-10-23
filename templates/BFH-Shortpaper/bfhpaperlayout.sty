@@ -1,0 +1,258 @@
+%% bfhpaperlayout.sty
+%% Layout helpers for IMRaD papers typeset with the bfhpub class (BFH CI).
+%% The same document body works in one- and two-column mode; only the class
+%% option (onecolumn / twocolumn) changes.
+%%
+%% User interface
+%%   \begin{paperfrontmatter} ... \end{paperfrontmatter}
+%%       Title (\maketitle), the body of the environment (normally the
+%%       abstract) and \ornamentrule, full text width in both layouts.
+%%   \begin{abstract} ... \end{abstract}   (standard environment, restyled)
+%%   \ornamentrule                          separator, width = \linewidth-based
+%%   \begin{widetable}[<placement>] ... \end{widetable}
+%%       Table spanning the full text width.
+%%         two-column, placement without h/H -> table* float (top/bottom)
+%%         two-column, placement with h or H -> in-flow strip (cuted)
+%%         one-column                        -> ordinary table float
+%%   \begin{paperbibliography}[<mode>] \printbibliography \end{paperbibliography}
+%%       Bibliography layout in two-column mode (one-column: no effect).
+%%         columns   -> stays in the two columns (default)
+%%         wide      -> full width; starts a new page (\onecolumn), may run
+%%                      over several pages; two-column mode is restored after
+%%         widehere  -> full width directly below the current text (strip);
+%%                      only for SHORT lists: cannot break across pages
+%%
+%% Customisation
+%%   \setkomafont{paperabstract}{...}, \setkomafont{paperabstracttitle}{...}
+%%   \setlength{\paperabstractindent}{...}      left/right indent of abstract
+%%   \setlength{\paperfrontmatterskip}{...}     space after the front matter
+%%   \renewcommand{\ornamentrulewidthfactor}{.85}  fraction of \linewidth
+%%   \setlength{\ornamentrulewidth}{...}        fixed width (overrides factor)
+%%   \setlength{\ornamentruleskip}{...}         space above/below the rule
+%%   \colorlet{ornamentrule}{...}               default: BFH-Orange
+%%   \renewcommand{\ornamentruledesign}{...}    the drawing itself
+%%   \renewcommand{\widetabledefaultplacement}{tb}
+%%   \renewcommand{\paperbibliographydefault}{columns}
+\NeedsTeXFormat{LaTeX2e}[2021/11/15]
+\ProvidesPackage{bfhpaperlayout}[2026/09/29 v0.1 IMRaD paper layout helpers for bfhpub]
+
+\RequirePackage{tikz}
+\RequirePackage{cuted}    % strip: full-width, non-floating material in 2-col
+\RequirePackage{stfloats} % allows [b] for table*/figure* (same bundle as cuted)
+
+% Bug fix for cuted v2.0 (2021/10/04): in \check@floats the float box (##1)
+% and the dimension register (#1) are swapped, which gives
+%   ! You can't use `\char"..' after \advance
+% when a strip is output while a column float is still pending.
+% The fix is applied only if the installed definition is exactly the buggy
+% one, so a corrected future cuted release is left untouched.
+% Reference copy of the buggy definition (token-identical to cuted.sty).
+\def\paper@cuted@buggy#1{%
+    \begingroup
+        \global#1\z@
+        \def\@elt##1{%
+            \setbox\@tempboxa\vbox{\copy #1\vskip\floatsep}%
+            \global\advance##1 by\ht\@tempboxa
+            }%
+        \ifx\@toplist\@empty \else \@toplist \fi
+        \ifx\@botlist\@empty \else \@botlist \fi
+    \endgroup
+    }
+\ifx\check@floats\paper@cuted@buggy
+  \def\check@floats#1{% #1 = dimen register, ##1 = float box
+    \begingroup
+      \global#1\z@
+      \def\@elt##1{%
+        \setbox\@tempboxa\vbox{\copy##1\vskip\floatsep}%
+        \global\advance#1 by\ht\@tempboxa
+      }%
+      \ifx\@toplist\@empty\else\@toplist\fi
+      \ifx\@botlist\@empty\else\@botlist\fi
+    \endgroup
+  }
+  \PackageInfo{bfhpaperlayout}{Applied fix for cuted's \string\check@floats}
+\fi
+\let\paper@cuted@buggy\relax
+
+\@ifundefined{KOMAClassName}{%
+  \PackageError{bfhpaperlayout}{A KOMA-Script based class (bfhpub) is required}{}%
+}{}
+
+%----------------------------------------------------------------------------
+% Front matter: title + abstract + separator, full text width
+%----------------------------------------------------------------------------
+\newlength{\paperfrontmatterskip}
+\setlength{\paperfrontmatterskip}{1.5\baselineskip}
+
+% Material given to \twocolumn[...] is set in a \textwidth-wide box and
+% placed at the top of the page. \@twocolumnfalse is set locally so that any
+% class code that asks "am I in two-column mode?" (KOMA's \maketitle,
+% abstract, ...) takes its one-column branch inside that box.
+\NewDocumentEnvironment{paperfrontmatter}{+b}{%
+  \if@twocolumn
+    \twocolumn[{\@twocolumnfalse\paper@frontmatter{#1}}]%
+  \else
+    \paper@frontmatter{#1}%
+    % One-column: the title block is ordinary text, not a float, so a
+    % [t] float issued early would be placed at the top of this page,
+    % i.e. above the title. KOMA's own \maketitle prevents this, but a
+    % custom CI title (bfhpub) may not. \suppressfloats[t] is the
+    % documented LaTeX interface: no top floats on the current page.
+    \suppressfloats[t]%
+  \fi
+}{}
+
+\newcommand\paper@frontmatter[1]{%
+  \maketitle
+  #1\par
+  \ornamentrule
+  \vspace{\paperfrontmatterskip}%
+}
+
+%----------------------------------------------------------------------------
+% Abstract: still the standard `abstract' environment, but with the same
+% appearance in both layouts (KOMA would otherwise switch between a
+% quotation and an unnumbered section depending on the column mode).
+%----------------------------------------------------------------------------
+\newlength{\paperabstractindent}
+\setlength{\paperabstractindent}{0pt}
+\newkomafont{paperabstract}{\normalfont\small\bfseries}
+\newkomafont{paperabstracttitle}{\normalfont\small\bfseries\color{BFH-Orange}}
+
+\RenewDocumentEnvironment{abstract}{}{%
+  \par\addvspace{\medskipamount}%
+  \list{}{%
+    \leftmargin\paperabstractindent
+    \rightmargin\leftmargin
+    \listparindent\z@ \itemindent\z@ \parsep\z@
+    \topsep\z@ \partopsep\z@
+  }%
+  \item\relax
+  \usekomafont{paperabstract}%
+  \ifx\abstractname\@empty\else
+    {\usekomafont{paperabstracttitle}\abstractname\,---\,}%
+  \fi
+  \ignorespaces
+}{%
+  \endlist
+}
+
+%----------------------------------------------------------------------------
+% Ornamental separator
+%----------------------------------------------------------------------------
+% Width: by default a fraction of the *current* \linewidth (so the rule fits
+% the full-width front matter as well as a single column). Setting
+% \ornamentrulewidth to a non-zero length overrides the fraction.
+\newcommand\ornamentrulewidthfactor{.85}
+\newlength{\ornamentrulewidth}
+\setlength{\ornamentrulewidth}{0pt}
+\newlength{\ornamentruleskip}
+\setlength{\ornamentruleskip}{\medskipamount}
+\colorlet{ornamentrule}{BFH-Orange}
+
+% The drawing. Available inside: \ornamentrule@w (total width, a length).
+\newcommand\ornamentruledesign{%
+  \begin{tikzpicture}[baseline=-.5ex, line width=.6pt, draw=ornamentrule]
+    \draw (-.5\ornamentrule@w,0) -- (-3.5mm,0);
+    \draw[fill=white] (0,2.4mm) -- (2.4mm,0) -- (0,-2.4mm) -- (-2.4mm,0) -- cycle;
+    \fill[ornamentrule] (0,1mm) -- (1mm,0) -- (0,-1mm) -- (-1mm,0) -- cycle;
+    \draw (3.5mm,0) -- (.5\ornamentrule@w,0);
+  \end{tikzpicture}%
+}
+
+\newlength\ornamentrule@w
+\NewDocumentCommand\ornamentrule{}{%
+  \par\addvspace{\ornamentruleskip}%
+  \ifdim\ornamentrulewidth=\z@
+    \setlength\ornamentrule@w{\ornamentrulewidthfactor\linewidth}%
+  \else
+    \setlength\ornamentrule@w{\ornamentrulewidth}%
+  \fi
+  {\centering\nointerlineskip\ornamentruledesign\par}%
+  \addvspace{\ornamentruleskip}%
+}
+
+%----------------------------------------------------------------------------
+% Full-width tables
+%----------------------------------------------------------------------------
+\newcommand\widetabledefaultplacement{tb}
+\setlength{\stripsep}{\intextsep}
+
+\newif\ifpaper@here
+\newcommand\paper@wt@env{}
+
+% In-flow variant: cuted's strip + table caption type, so that \caption and
+% \label work exactly as in a float.
+\newenvironment{paper@widestrip}{%
+  \par
+  \begin{strip}%
+    \def\@captype{table}%
+    \centering
+}{%
+  \end{strip}%
+}
+
+\NewDocumentEnvironment{widetable}{O{\widetabledefaultplacement}}{%
+  \edef\paper@wt@pos{#1}%
+  \paper@heretrue
+  \expandafter\in@\expandafter h\expandafter{\paper@wt@pos}%
+  \ifin@\else
+    \expandafter\in@\expandafter H\expandafter{\paper@wt@pos}%
+    \ifin@\else\paper@herefalse\fi
+  \fi
+  \if@twocolumn
+    \ifpaper@here
+      \def\paper@wt@env{paper@widestrip}%
+      \begin{paper@widestrip}%
+    \else
+      \def\paper@wt@env{table*}%
+      \expanded{\noexpand\begin{table*}[\paper@wt@pos]}%
+      \centering
+    \fi
+  \else
+    \def\paper@wt@env{table}%
+    \ifpaper@here
+      \begin{table}[!htbp]%
+    \else
+      \expanded{\noexpand\begin{table}[\paper@wt@pos]}%
+    \fi
+    \centering
+  \fi
+}{%
+  \expandafter\end\expandafter{\paper@wt@env}%
+}
+
+%----------------------------------------------------------------------------
+% Bibliography: in the columns or across the full text width
+%----------------------------------------------------------------------------
+\newcommand\paperbibliographydefault{columns}
+\def\paper@bib@columns{columns}
+\def\paper@bib@wide{wide}
+\def\paper@bib@widehere{widehere}
+
+\NewDocumentEnvironment{paperbibliography}{O{\paperbibliographydefault}}{%
+  \edef\paper@bib@mode{#1}%
+  \ifx\paper@bib@mode\paper@bib@columns\else
+  \ifx\paper@bib@mode\paper@bib@wide\else
+  \ifx\paper@bib@mode\paper@bib@widehere\else
+    \PackageError{bfhpaperlayout}{Unknown paperbibliography mode
+      `\paper@bib@mode'}{Use columns, wide or widehere.}%
+    \let\paper@bib@mode\paper@bib@columns
+  \fi\fi\fi
+  \if@twocolumn\else\let\paper@bib@mode\paper@bib@columns\fi
+  \par
+  \ifx\paper@bib@mode\paper@bib@wide
+    \onecolumn
+  \else\ifx\paper@bib@mode\paper@bib@widehere
+    \begin{strip}%
+  \fi\fi
+}{%
+  \par
+  \ifx\paper@bib@mode\paper@bib@wide
+    \twocolumn% restores the layout for anything that follows
+  \else\ifx\paper@bib@mode\paper@bib@widehere
+    \end{strip}%
+  \fi\fi
+}
+
+\endinput

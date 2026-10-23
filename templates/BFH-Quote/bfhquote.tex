@@ -1,0 +1,124 @@
+% !TeX program = lualatex
+% BFH-CI quotation template
+% Compile with LuaLaTeX, e.g. `latexmk` (uses .latexmkrc) or `lualatex bfhquote`.
+%
+% The quotation positions live in a separate Lua data file
+% (positions-quote_*.lua), loaded with \QuoteLoadItems. The package
+% quotetable.sty generates all table rows from it and calculates
+%   line amount = Quantity * UnitPrice, subtotal, VAT and total.
+%
+% Item fields:          Description, Quantity, Unit, UnitPrice [, Category]
+% Category definition:  { Category = "<key>", Title = "<heading>" }
+% See README.md for details.
+
+% The language option sets the language of the letter and of the table
+% headings (english, ngerman, nswissgerman, french, italian, ...).
+\documentclass[english]{scrartcl}
+
+\usepackage{bfhletter}
+\usepackage[english]{babel}
+\usepackage{microtype}
+
+% bfhletter itself loads geometry and applies the BFH letter geometry at the
+% beginning of the letter. Do not load geometry again.
+%
+% The BFH letter layout enables the first-page footer mechanism because of
+% its page-number setup. Disable that mechanism here so an empty first footer
+% does not reduce the first-page page goal and unnecessarily move the
+% signature to page 2.
+\KOMAoptions{firstfoot=false}
+\setplength{sigbeforevskip}{0.5\baselineskip}
+\KOMAoptions{foldmarks=false}
+
+% Load your sender/address data from the companion .lco file.
+\LoadLetterOption{BFH_upn}
+
+% ---------------------------------------------------------------------------
+% Quote configuration — EDIT THESE VALUES
+% ---------------------------------------------------------------------------
+\newcommand{\QuoteNumber}{Q-20??-xxx}
+\newcommand{\QuoteDate}{\today}
+\newcommand{\QuoteValidUntil}{30 days from quote date}
+\newcommand{\QuoteCurrency}{CHF}
+\newcommand{\QuoteVatRate}{8.1}          % percent
+\newcommand{\QuotePaymentTerms}{30 days net}
+\newcommand{\QuoteIntro}{Thank you for your enquiry. We are pleased to submit the following quotation.}
+\newcommand{\QuoteClosing}{We look forward to hearing from you.}
+
+% ---------------------------------------------------------------------------
+% Customer — EDIT THESE VALUES
+% ---------------------------------------------------------------------------
+\newcommand{\CustomerName}{Some Name}
+\newcommand{\CustomerId}{, Some Postfix} % appended to the name, may be empty
+\newcommand{\CustomerInstitute}{Some Institut}
+\newcommand{\CustomerStreet}{Street No}
+\newcommand{\CustomerPostCodeCity}{ZIP City}
+\newcommand{\CustomerCountry}{Switzerland}
+\newcommand{\CustomerEmail}{name@example.com}
+
+% ---------------------------------------------------------------------------
+% Quote positions
+% ---------------------------------------------------------------------------
+\usepackage{quotetable}
+
+% Choose the data file of this quote:
+%   positions-quote_01.lua  flat list (1, 2, 3, ...)
+%   positions-quote_02.lua  grouped by categories (1, 1.1, 1.2, 2, ...)
+\QuoteLoadItems{positions-quote_02.lua}
+
+% Optional table colours (defaults follow the BFH colours):
+% \colorlet{QuoteTableHead}{BFH-MediumBlue!35}  % header row
+% \colorlet{QuoteTableFill}{BFH-MediumBlue!7}   % position rows
+% \colorlet{QuoteGroupFill}{BFH-MediumBlue!20}  % category heading rows
+% \colorlet{QuoteTotalFill}{BFH-MediumBlue!15}  % total row
+
+% ---------------------------------------------------------------------------
+% Letter
+% ---------------------------------------------------------------------------
+\begin{document}
+
+\begin{letter}{%
+  \CustomerName\CustomerId\\
+  \CustomerInstitute\\
+  \CustomerStreet\\
+  \CustomerPostCodeCity\\
+  \CustomerCountry
+}
+
+\setkomavar{subject}{Quotation \QuoteNumber}
+\setkomavar{date}{\QuoteDate}
+
+\opening{Dear \CustomerName,}
+
+\QuoteIntro
+
+\medskip
+
+\textbf{Quotation details}
+
+\smallskip
+\begin{tabular}{@{}ll@{}}
+  Quote number: & \QuoteNumber \\
+  Date: & \QuoteDate \\
+  Valid until: & \QuoteValidUntil \\
+\end{tabular}
+
+\medskip
+
+\QuoteTable
+
+\medskip
+
+\textbf{Payment terms:} \QuotePaymentTerms
+
+\smallskip
+\textbf{Notes:} Prices are shown in \QuoteCurrency. VAT is calculated on the subtotal at the rate stated above.
+
+\medskip
+
+\QuoteClosing
+
+\closing{Kind regards}
+
+\end{letter}
+\end{document}

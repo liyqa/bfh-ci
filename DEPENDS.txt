@@ -8,6 +8,7 @@ babel
 biber
 biblatex
 biblatex-apa
+biblatex-ieee
 bigintcalc
 bitset
 blindtext
@@ -24,9 +25,11 @@ etexcmds
 etoolbox
 float
 fontawesome
+fontaxes
 fontspec
 fp
 gettitlestring
+geometry
 glossaries
 glossaries-extra
 graphics
@@ -36,6 +39,7 @@ hyperref
 iftex
 infwarerr
 intcalc
+kastrup
 koma-script
 kvdefinekeys
 kvoptions
@@ -47,12 +51,17 @@ listings
 listingsutf8
 ltxcmds
 luatex
+luacode
+luatexbase
 lua-uni-algos
+logreq
 microtype
 mfirstuc
 multirow
 mwe
+newtx
 nunito
+ninecolors
 parskip
 pdfcol
 pdfescape
@@ -63,10 +72,12 @@ refcount
 rerunfilecheck
 siunitx
 stringenc
+sttools
 substr
 supertabular
 sourceserif
 svg
+tabularray
 tcolorbox
 textcase
 textpos
@@ -77,6 +88,7 @@ translations
 transparent
 translator
 trimspaces
+txfonts
 uniquecounter
 url
 wrapfig

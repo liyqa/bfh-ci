@@ -1,63 +1,100 @@
-# About this template
+# BFH Lecture Template
 
-This is a template for creating lecture presentations based on the bfh-ci
-package using the bfhbeamer class. It helps to get started quickly. Problems and
-improvements can be reported via our issue tracker. Any kind of improvement is
-welcome, also other templates that cover a use case based on BFH classes.
+A template for lecture slides in the BFH corporate design, based on the
+`bfhbeamer` class of bfh-ci with the sidebar theme. From one source file it
+builds the slides, several handout variants and a reader in article form.
 
-## Installing the dependencies
+Installation and the general use of latexmk are described in the general
+README of the BFH LaTeX templates; this file covers only what is specific to
+this template.
 
-Install a recent LaTeX distribution and the latest version of the LaTeX package
-bfh-ci. How to do this is described in detail in the online manual. Follow the
-instructions for your operating system.
+## Files
 
-* [latex.ti.bfh.ch](https://latex.ti.bfh.ch)
+| File | Purpose |
+| --- | --- |
+| `bfhlecture.tex` | A lecture: preamble and example slides. |
+| `variables.sty` | Settings shared by all lectures of a course: course title, author, institute, title picture. |
+| `Makefile` | Builds the output variants (see below). |
+| `.latexmkrc` | latexmk configuration (see the general README). |
 
-## Information about the structure
+## Organising a course
 
-The "*.tex" is a LaTeX document with a preamble and a LaTeX body with
-placeholder text. We recommend that you use this example as a quick introduction
-to writing short reports, such as a lab report.
+Use one `.tex` file per lecture and keep the course-wide data in
+`variables.sty`, which every lecture loads with `\usepackage{variables}`:
 
-## Extra properties to controll the build process
+- in `variables.sty`: `\title` (course), `\author`, `\institute`,
+  `\titlegraphic*{...}`
+- in each lecture file: `\subtitle`, `\lecture[<short>]{<title>}{<label>}` and
+  `\version`
 
-The beamer class accepts different inputs to produce diffenrent outputs:
+Name the lecture files with a common prefix, e.g. `lecture01.tex`,
+`lecture02.tex`; this lets the Makefile build a single lecture (see below).
 
-> There is also a `Makefile` in this directory which contains the targets below.
-> Run `make slides` for example to produce the slide output (first bullet point).
+Pictures are searched in `lectures/`, `pictures/` and `figures/`
+(`\graphicspath`). SVG files in `images/` are converted to PDF by the Makefile
+with `cairosvg` before each build.
 
-* Build beamer presentation mode (slides) of FILE.tex. If there is no *.tex file
-  passed to the command all tex files will be processed.
+## Output variants
 
-   ```bash
-    latexmk -lualatex -pv -usepretex="\PassOptionsToClass{final}{bfhbeamer}" -jobname="%A-slides" FILE.tex
-   ```
+| Variant | `make` target | Class option | Output file |
+| --- | --- | --- | --- |
+| Slides for presenting, with overlays | `make slides` | `final` | `<file>-slides.pdf` |
+| Printable handout with space for notes | `make handouts` | `paperNotes` | `<file>-print.pdf` |
+| Handout for tablets, no notes area | `make tablet` | `tabletNotes` | `<file>-tablet.pdf` |
+| Printable handout including the `\note` texts | `make notes` | `printNotes` | `<file>-notes.pdf` |
+| Reader in article layout (A4) | `make article` | `beamerarticle` | `<file>-reader.pdf` |
 
-* Build beamer handout mode (optimized for tablet use) of FILE.tex. If there is
-  no *.tex file passed to the command all tex files will be processed.
+`make` alone builds all variants. The PDFs end up in `_build/`.
 
-   ```bash
-    latexmk -lualatex -pv -usepretex="\PassOptionsToClass{tabletNotes}{bfhbeamer}" -jobname="%A-tablet" FILE.tex
-   ```
+**One lecture only:** add the file name without `.tex` after the target,
+e.g. `make slides lecture01`. This works for names matching `LECTURE_PREFIX`
+(default `lecture% bt% mt%`). For other names, set the prefix:
+`make slides bfhlecture LECTURE_PREFIX=bfh%`. Without a file name, all `.tex`
+files in the directory are built.
 
-* Build beamer handout mode (optimized for printout use) of FILE.tex. If there
-  is no *.tex file passed to the command all tex files will be processed.
+**Without make**, the same variants are built with latexmk, e.g. the slides of
+one file:
 
-   ```bash
-    latexmk -lualatex -pv -usepretex="\PassOptionsToClass{paperNotes}{bfhbeamer}" -jobname="%A-print" FILE.tex
-   ```
+```bash
+latexmk -lualatex -usepretex="\PassOptionsToClass{final}{bfhbeamer}" -jobname="%A-slides" lecture01.tex
+```
 
-* Build beamer handout with notes -- include the content of the note environment
-  within a frame or outside a frame environment. If there is no *.tex file
-  passed to the command all tex files will be processed.
+Replace `final` and the suffix `slides` with the option and suffix from the
+table for the other variants.
 
-   ```bash
-   latexmk -lualatex -CF -usepretex="\PassOptionsToClass{printNotes}{bfhbeamer}" -jobname="%A-notes"
-   ```
+**Cleaning:** `make clean` / `make mrproper` run `latexmk -c` / `latexmk -C`
+(mrproper also deletes editor backup files `*~`); `make distclean` removes
+`_build/` and `_output/`.
 
-* Build beamer in article mode (optimized as a reader) of FILE.tex. If there is
-  no *.tex file passed to the command all tex files will be processed.
+## Writing slides
 
-   ```bash
-    latexmk -lualatex -pv -usepretex="\PassOptionsToClass{type=beamerarticle}{bfhbeamer}" -jobname="%A-reader" FILE.tex
-   ```
+- **Title page:** `\maketitle` in a `plain` frame. Choose the layout with
+  `\setbeamertemplate{title page}[...]`: `BFH-graphic` and `BFH-fullgraphic`
+  (with the title picture), `BFH-Orange`, or the default. The template shows
+  three variants; keep the one you want.
+- **Sections:** `\section` and `\subsection` structure the sidebar; with
+  `\sectionpage` a separator slide is inserted.
+- **Notes for the lecturer:** `\note{...}` after a frame. The text appears only
+  in the `notes` variant.
+- **Overlays in handouts:** handouts are built without animation. Use the
+  `handout` overlay specification to control what appears there, e.g.
+  `\only<3-|handout:0>{...}` shows content from slide 3 on in the
+  presentation but not in handouts.
+- **Tables:** `bfhTabular` from `\LoadBFHModule{tabular}`; colours can be set
+  locally with `\colorlet{BFH-table}{...}` and `\colorlet{BFH-tablehead}{...}`.
+- **Frame numbers** are shown (`page number in head/foot` set to
+  `framenumber`).
+
+## Languages
+
+The main language is English (class option `english`); German (`ngerman`) and
+French are loaded as well. For German slides, change the class option to
+`ngerman` and use `\usepackage[french,english,main=ngerman]{babel}`. French
+changes the layout of lists (see bfh-ci issue
+[#166](https://gitlab.ti.bfh.ch/bfh-latex/bfh-ci/-/issues/166)); uncomment
+`\frenchsetup{StandardLists=true}` to keep the standard lists.
+
+## Feedback
+
+Report problems and suggestions via the bfh-ci issue tracker:
+<https://gitlab.ti.bfh.ch/bfh-latex/bfh-ci/-/issues>

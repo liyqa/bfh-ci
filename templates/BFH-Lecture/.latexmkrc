@@ -54,7 +54,7 @@ set_tex_cmds( '--shell-escape %O %S' );
 ##
 ## Set default TeX file
 ##
-#@default_files = ('reportTitle.tex');
+#@default_files = ('bfhlecture.tex');
 
 ##
 ## Latexmk build properties

@@ -1,0 +1,168 @@
+%============================ MAIN DOCUMENT ================================
+% Switch layout by changing ONE class option: twocolumn <-> onecolumn.
+\providecommand\paperlayout{twocolumn}
+%\providecommand\paperlayout{onecolumn}
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[
+   fontsize=10.5pt,
+   invert-title=true,
+   titlepage=false,
+   titleimage-ratio=13,
+   class=article,
+   \paperlayout,
+]{bfhpub}
+%-----------------  Base packages  -----------------------------------------
+\usepackage[french,ngerman,main=english]{babel}
+\usepackage[babel,german=quotes]{csquotes}
+\usepackage{blindtext}  % placeholder text only
+
+\usepackage{geometry}
+\geometry{a4paper, top=3cm, bottom=4cm, outer=2.5cm, inner=3cm}
+
+\usepackage{newtxtext,newtxmath}
+
+\usepackage[
+   colorlinks
+  ,linkcolor=.
+  ,filecolor=BFH-MediumGreen
+  ,urlcolor=BFH-MediumBlue
+  ,citecolor=.
+  ,pdfusetitle
+]{hyperref}
+
+\usepackage[backend=biber, style=ieee, sorting=none]{biblatex}
+\addbibresource{sample.bib}
+
+\usepackage{microtype}
+
+\LoadBFHModule{boxes}
+\usepackage{tabularray}
+\LoadBFHModule{tabular}
+\LoadBFHModule{rules}
+
+% Layout helpers: front matter, abstract, \ornamentrule, widetable.
+% (Replaces dblfloatfix: stfloats is loaded instead, see the notes.)
+\usepackage{bfhpaperlayout}
+
+\newcommand*{\code}[1]{\enquote{\texttt{#1}}}
+
+%-----------------  Page style & headings  ---------------------------------
+\ihead*{\csname @title\endcsname}
+\chead*{}
+\ohead*{\csname @subtitle\endcsname}
+
+\renewcommand*{\sectionformat}{}
+\renewcommand*{\subsectionformat}{}
+\renewcommand*{\subsubsectionformat}{}
+
+\setlength{\parskip}{0pt}   % paragraphs are marked by indentation
+
+\RedeclareSectionCommand[beforeskip=2ex,   afterskip=0.8ex]{section}
+\RedeclareSectionCommand[beforeskip=1.6ex, afterskip=0.4ex]{subsection}
+\RedeclareSectionCommand[beforeskip=1.6ex, afterskip=0.2ex]{subsubsection}
+
+\colorlet{BFH-Title}{white}
+
+%-----------------  Metadata  ----------------------------------------------
+\title{Some Title}
+\subtitle{A Short Paper Template}
+\author{Me, myself and I}
+\subject{Some subject}
+\institution{Bern University of Applied Sciences}
+\department{School of Engineering and Computer Science}
+\institute{Master of Science in Engineering}
+\version{1.0.0}
+
+%===========================================================================
+\begin{document}
+
+\begin{paperfrontmatter}
+  \begin{abstract}
+    \blindtext[1]
+  \end{abstract}
+\end{paperfrontmatter}
+
+\section{Introduction}
+\blindtext[1] Special relativity~\cite{einstein} and quantum
+mechanics~\cite{dirac} are classic examples.
+
+\section{Methods}
+\blindtext[1]
+
+This is a text with an inline CLI command \code{gcc -o hello -Wall hello.c}
+and some inline C code \code{\#define MY\_CONST 1234}.
+
+% An ordinary single-column table: one column wide in 2-col mode.
+\begin{table}[tb]
+  \centering
+  \caption{Toolchain used in the lab.}
+  \label{tab:tools}
+  \begin{bfhTblr}{colspec={Q[l]X[l]}, width=\linewidth,
+                  row{1}={font=\bfseries, bg=BFH-tablehead, fg=white}}
+    Tool & Version \\
+    GCC  & 14.2 \\
+    GDB  & 15.1 \\
+  \end{bfhTblr}
+\end{table}
+
+\blindtext[1] See Table~\ref{tab:tools}.
+
+\section{Results}
+\blindtext[1]
+
+\begin{bfhNoteBox}
+  A note box.
+\end{bfhNoteBox}
+
+% Full-width, IN-FLOW table ([h]): appears exactly here in 2-col mode.
+\begin{widetable}[h]
+  \caption{Representative STM32 families and target applications.}
+  \label{tab:portfolio}
+  \begin{bfhTblr}{
+      width = \linewidth,
+      colspec = {Q[l,wd=18mm] Q[l,wd=34mm] X[2,l] X[3,l]},
+      row{1}  = {font=\bfseries, bg=BFH-tablehead, fg=white},
+      row{2-Z} = {valign=m},
+    }
+    AAAAA   & BBBBBB  &  CCCCCC & DDDDDD \\
+    222222  & kkkkkkkk            & llllllllll
+            & 21321 213 2132   213jk 21lj  kjkjk l \\
+    333333  & kkkkkkkk            & llllllllll
+            & 21321 213 2132   213jk 21lj  kjkjk l \\
+    444444  & kkkkkkkk            & llllllllll
+            & 21321 213 2132   213jk 21lj  kjkjk l \\
+    555555  & kkkkkkkk            & llllllllll
+            & 21321 213 2132   213jk 21lj  kjkjk l \\
+  \end{bfhTblr}
+\end{widetable}
+
+Table~\ref{tab:portfolio} summarises the portfolio~\cite{latexcompanion}.
+\blindtext[1]
+
+\section{Discussion}
+\blindtext[2]
+
+% Full-width FLOATING table (default [tb]): top of next page or bottom of
+% this one in 2-col mode.
+\begin{widetable}
+  \caption{Floating full-width table.}
+  \label{tab:float}
+  \begin{bfhTblr}{width=\linewidth, colspec={X[l]X[l]X[l]X[l]},
+                  row{1}={font=\bfseries, bg=BFH-tablehead, fg=white}}
+    A & B & C & D \\
+    1 & 2 & 3 & 4 \\
+  \end{bfhTblr}
+\end{widetable}
+
+\blindtext[1] See Table~\ref{tab:float}.
+
+\section{Conclusion}
+\blindtext[1]~\cite{knuth:acp,knuth:fa}
+
+% columns (default) | wide (new page, full width) | widehere (short lists)
+\begin{paperbibliography}[columns]
+  \printbibliography
+\end{paperbibliography}
+
+
+\end{document}

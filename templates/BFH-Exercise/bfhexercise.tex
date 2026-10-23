@@ -4,7 +4,8 @@
 \documentclass[
 	invert-title=true,
 	titlepage=false,
-	titleimage-ratio=13
+	titleimage-ratio=13,
+	parskip=half-		% paragraphs separated by half a line
 ]{bfhpub}				% KOMA-script report
 %---------------------------------------------------------------------------
 % Documents paths
@@ -24,14 +25,13 @@
 \geometry{
    a4paper, % Papierformat
    top=3cm, bottom=4cm, % Rand oben/unten
-   outer=2.5cm, inner=3cm % aussen/inne
+   outer=2.5cm, inner=3cm % aussen/innen
 }
 %---------------------------------------------------------------------------
 % Hyperref Package (Create links in a pdf)
 %---------------------------------------------------------------------------
 \usepackage[
-   hidelinks
-  ,colorlinks
+   colorlinks
   ,linkcolor=.
   ,filecolor=BFH-MediumGreen
   ,urlcolor=BFH-MediumBlue
@@ -54,8 +54,6 @@
 \ohead*{\csname@subtitle\endcsname{}}
 
 \setcounter{secnumdepth}{0}
-\setlength{\parskip}{0pt}
-\setlength{\parindent}{0pt}
 
 \colorlet{BFH-Title}{white}
 

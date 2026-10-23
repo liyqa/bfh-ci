@@ -13,12 +13,6 @@
 
 \useoutertheme{BFH-sidebar}
 
-% Der folgende Block ist nur bei pdfTeX auf Versionen vor April 2018 notwendig
-\usepackage{iftex}
-\ifPDFTeX
-\usepackage[utf8]{inputenc} %kompatibilität mit TeX Versionen vor April 2018
-\fi
-
 %Activate the output of a frame number:
 \setbeamertemplate{page number in head/foot}[framenumber]
 \setbeamertemplate{section page}[true]
@@ -46,7 +40,7 @@
 %---------------------------------------------------------------------------
 \subtitle{Some sub title\\Hello World}
 
-\lecture[SAMPLE]{\LaTeX Sample Lecture}{sample-lecture-label}
+\lecture[SAMPLE]{\LaTeX{} Sample Lecture}{sample-lecture-label}
 
 \version{1.0.0}
 
@@ -78,9 +72,9 @@
   \only<2>{
   \begin{itemize}
     \item The \texttt{\#include} command occurs before the program starts, and loads libraries that contain the functions you need. In this example, \texttt{stdio.h} lets us use the \texttt{printf()} and \texttt{getchar()} functions.
-    \item The \texttt{int main()} command tells the compiler that the program is running the function called ``main'' and that it will return an integer when it is finished. All-most all C programs run a ``main'' function.
+    \item The \texttt{int main()} command tells the compiler that the program is running the function called ``main'' and that it will return an integer when it is finished. Almost all C programs run a ``main'' function.
     \item The \texttt{\{\}} indicate that everything inside them is part of the function. In this case, they denote that everything inside is a part of the ``main'' function.
-    \item The \texttt{printf()} function displays the contents of the parentheses on the user's screen. The quotes ensure that the string inside is printed literally. The \textbackslash~n sequence tells the compiler to move the cursor to the next line.
+    \item The \texttt{printf()} function displays the contents of the parentheses on the user's screen. The quotes ensure that the string inside is printed literally. The \texttt{\textbackslash n} sequence tells the compiler to move the cursor to the next line.
   \end{itemize}
   }
   \only<3-|handout:0>{
@@ -105,7 +99,7 @@
   \textbf{Solution.}\nopagebreak\vspace{2in}
 \end{frame}
 %%%---------------------------------------
-\section{An other section}
+\section{Another section}
 \sectionpage
 %%%---------------------------------------
 \begin{frame}\frametitle{The box env }
@@ -170,7 +164,7 @@
 
 \end{frame}
 %%%---------------------------------------
-\section{An other section}
+\section{Another section}
 \sectionpage
 %%%---------------------------------------
 \begin{frame}\frametitle{The box env }
@@ -199,7 +193,7 @@
  Fusce interdum fringilla euismod. Suspendisse non mauris a ligula varius tincidunt ut non eros. Pellentesque at mauris sed nisl semper porta varius quis sem. Maecenas eget fringilla lorem. Nam neque mauris, ultricies vitae sem vitae, volutpat dictum nunc. Etiam vel laoreet neque, sed cursus diam. Integer finibus lacus justo, pulvinar posuere eros volutpat id. Etiam eget interdum lorem. Pellentesque aliquam erat rhoncus dolor rutrum molestie. 
 }
 %%%---------------------------------------
-\section{An other section}
+\section{Another section}
 \sectionpage
 %%%---------------------------------------
 \begin{frame}\frametitle{The box env }

@@ -29,11 +29,8 @@
 \usepackage{blindtext}  %% For placeholder text only
 %---------------------------------------------------------------------------
 \usepackage{geometry}
-\geometry{
-   a4paper, % Papierformat
-   top=3cm, bottom=4cm, % Rand oben/unten
-   outer=2.5cm, inner=3cm % aussen/inne
-}
+\geometry{a4paper, top=3cm, bottom=4cm, outer=2.5cm, inner=3cm}
+
 %---------------------------------------------------------------------------
 \usepackage[
   backend=biber,
@@ -45,10 +42,9 @@
 % Hyperref Package (Create links in a pdf)
 %---------------------------------------------------------------------------
 \usepackage[
-   hidelinks
-  ,colorlinks
+   colorlinks
   ,linkcolor=.
-  ,filecolor=.BFH-MediumGreen
+  ,filecolor=BFH-MediumGreen
   ,urlcolor=BFH-MediumBlue
   ,citecolor=.
   ,plainpages=false
@@ -62,11 +58,16 @@
 
 \ohead*{\csname@author\endcsname{}}
 \chead*{}
-\ihead*{\csname@title\endcsname{}\title}
+\ihead*{\csname@title\endcsname{}}
 
 \setcounter{secnumdepth}{0}
 
-\LoadBFHModule{boxes,terminal}
+\RedeclareSectionCommand[beforeskip=2ex,   afterskip=0.8ex]{section}
+\RedeclareSectionCommand[beforeskip=1.6ex, afterskip=0.4ex]{subsection}
+\RedeclareSectionCommand[beforeskip=1.6ex, afterskip=0.2ex]{subsubsection}
+
+\LoadBFHModule{boxes}
+\LoadBFHModule{terminal}
 
 \begin{document}
 %----------------  BFH tile page   -----------------------------------------

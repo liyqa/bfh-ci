@@ -4,12 +4,13 @@
 
 \subsection{Tabular}
 
-\begin{tabular}[h]{l|l|l}
-  \centering
+\begin{center}
+  \begin{tabular}{l|l|l}
 	Measure & Data & Unit \\ \hline
 	1      & 2	  & 3  \\
 	4      & 5	  & 6
-\end{tabular}
+  \end{tabular}
+\end{center}
 
 % Example for a Table in BFH-Style with a simple Design
 \begin{table}[ht]
@@ -17,11 +18,11 @@
    \begin{bfhTabular}{lll}
       Stadtteil & Anzahl Personen & Ausländische
       Bevölkerung\\\hline
-      Innere Stadt & \num{3748} & \SI{17.9}{\percent}\\\hline
-      Länggasse-Felsenau & \num{17976} & \SI{17.1}{\percent}\\\hline
-      Mattenhof-Weissenbühl & \num{26895} & \SI{22.4}{\percent}\\\hline
-      Kirchenfeld-Schlosshalde & \num{23384} & \SI{13.4}{\percent}\\\hline
-      Breitenrain-Lorraine & \num{24082} & \SI{19.4}{\percent}
+      Innere Stadt & \num{3748} & \qty{17.9}{\percent}\\\hline
+      Länggasse-Felsenau & \num{17976} & \qty{17.1}{\percent}\\\hline
+      Mattenhof-Weissenbühl & \num{26895} & \qty{22.4}{\percent}\\\hline
+      Kirchenfeld-Schlosshalde & \num{23384} & \qty{13.4}{\percent}\\\hline
+      Breitenrain-Lorraine & \num{24082} & \qty{19.4}{\percent}
    \end{bfhTabular}
    \caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
 	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
@@ -35,11 +36,11 @@
    \begin{bfhTabular}{lll}
       Stadtteil & Anzahl Personen & Ausländische
       Bevölkerung\\\hline
-      Innere Stadt & \num{3748} & \SI{17.9}{\percent}\\\hline
-      Länggasse-Felsenau & \num{17976} & \SI{17.1}{\percent}\\\hline
-      Mattenhof-Weissenbühl & \num{26895} & \SI{22.4}{\percent}\\\hline
-      Kirchenfeld-Schlosshalde & \num{23384} & \SI{13.4}{\percent}\\\hline
-      Breitenrain-Lorraine & \num{24082} & \SI{19.4}{\percent}
+      Innere Stadt & \num{3748} & \qty{17.9}{\percent}\\\hline
+      Länggasse-Felsenau & \num{17976} & \qty{17.1}{\percent}\\\hline
+      Mattenhof-Weissenbühl & \num{26895} & \qty{22.4}{\percent}\\\hline
+      Kirchenfeld-Schlosshalde & \num{23384} & \qty{13.4}{\percent}\\\hline
+      Breitenrain-Lorraine & \num{24082} & \qty{19.4}{\percent}
    \end{bfhTabular}
    \caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
 	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
@@ -53,11 +54,11 @@
    \begin{bfhTabular}{lll}
       Stadtteil & Anzahl Personen & Ausländische
       Bevölkerung\\\hline
-      Innere Stadt & \num{3748} & \SI{17.9}{\percent}\\\hline
-      Länggasse-Felsenau & \num{17976} & \SI{17.1}{\percent}\\\hline
-      Mattenhof-Weissenbühl & \num{26895} & \SI{22.4}{\percent}\\\hline
-      Kirchenfeld-Schlosshalde & \num{23384} & \SI{13.4}{\percent}\\\hline
-      Breitenrain-Lorraine & \num{24082} & \SI{19.4}{\percent}
+      Innere Stadt & \num{3748} & \qty{17.9}{\percent}\\\hline
+      Länggasse-Felsenau & \num{17976} & \qty{17.1}{\percent}\\\hline
+      Mattenhof-Weissenbühl & \num{26895} & \qty{22.4}{\percent}\\\hline
+      Kirchenfeld-Schlosshalde & \num{23384} & \qty{13.4}{\percent}\\\hline
+      Breitenrain-Lorraine & \num{24082} & \qty{19.4}{\percent}
    \end{bfhTabular}
    \caption{Anzahl Personen, ausländischer Bevölkerungsanteil und Arbeitslosenquote pro
 	Stadtteil Ende 2005 (Statistikdienste der Stadt Bern, 2006)}
@@ -88,7 +89,6 @@
 
 \hline \hline
 \endlastfoot
-\centering
 
 One & abcdef ghjijklmn & 123.456778 \\
 One & abcdef ghjijklmn & 123.456778 \\
@@ -312,7 +312,7 @@ It is also possible to nest such environment and/or enumerate.
 
 \subsection{Multi column environment}
 Split a part of a document in multiple columns is not so easy with WYSIWYG tools.
-Whit multicols \LaTeX\ package$\cdots$ well you may know.
+With the multicol \LaTeX\ package$\cdots$ well you may know.
 
 \begin{multicols}{3}
 \begin{itemize}
@@ -376,7 +376,7 @@ Whit multicols \LaTeX\ package$\cdots$ well you may know.
 \begin{figure}[h!]
   \centering
   \includegraphics[width=.8\textwidth]{bg-masthead}
-  \caption{An example of including a PDF figure.}
+  \caption{An example of including a JPEG picture.}
   \label{fig:expl_master}
 \end{figure}
 
@@ -389,7 +389,7 @@ Whit multicols \LaTeX\ package$\cdots$ well you may know.
 \clearpage
 
 \subsubsection{Use Subfigures}
-These subfigures requires the package \texttt{subcaption}.
+These subfigures require the package \texttt{subcaption}.
 
 \begin{figure}[h!]
      \centering
@@ -403,7 +403,7 @@ These subfigures requires the package \texttt{subcaption}.
      \begin{subfigure}[b]{0.3\textwidth}
          \centering
          \includegraphics[width=\textwidth]{placeholder}
-         \caption{$y=3sinx$}
+         \caption{$y=3\sin x$}
          \label{fig:three sin x}
      \end{subfigure}
      \hfill
@@ -426,14 +426,14 @@ Terms like generate\index{generate} and some\index{others} will
 also show up.
 
 \section{Example Text With Glossary}
-This \Gls{zynq} introduction summary has been written for bachelor students due to the introduction workshop in the ``Embedded Systems'' course at Bern University of Applied Sciences. The topic \Gls{soc} is introduced by using Xilinx' \Gls{apsoc} platform \Gls{zynq}. The subsequent summery is a brief introduction only. It is based on several tutorials in the field of \Gls{soc} such as the \Gls{zbook} or Xilinx' \Gls{apsoc} manual. We think the script provides a good introduction and helps getting the overall picture of the \Gls{soc} basics. In addition we reference to our wiki tutorials that provide lots of information on how to get started with the \Gls{zboard}.\\
+This \Gls{zynq} introduction summary has been written for bachelor students due to the introduction workshop in the ``Embedded Systems'' course at Bern University of Applied Sciences. The topic \Gls{soc} is introduced by using Xilinx' \Gls{apsoc} platform \Gls{zynq}. The subsequent summary is a brief introduction only. It is based on several tutorials in the field of \Gls{soc} such as the \Gls{zbook} or Xilinx' \Gls{apsoc} manual. We think the script provides a good introduction and helps getting the overall picture of the \Gls{soc} basics. In addition we reference to our wiki tutorials that provide lots of information on how to get started with the \Gls{zboard}.\\
 
 Hey folks let's do an \Gls{asic} design and develop some awesome \Gls{rtos}! Yea \Gls{arm} is nice but we can do better, can we?
 
 \section{Example Text With Citations}
 %% Text with citations
 
-This document is an example of \Gls{BibTeX} using in bibliography management. Three items 
+This document is an example of using \Gls{BibTeX} for bibliography management. Three items 
 are cited: The \LaTeX\ Companion book \cite{latexcompanion}, the Einstein
 journal paper \cite{einstein}, and the Donald Knuth's website \cite{knuthwebsite}. 
 The \LaTeX\ related items are \cite{latexcompanion,knuthwebsite}.
