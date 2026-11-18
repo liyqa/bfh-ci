@@ -263,23 +263,20 @@
 %% ============================================================================
 %
 % Drawn from two abutting rules rather than with TikZ, which keeps the theme
-% free of further dependencies. \dimexpr keeps the intermediate result of
-% <width> * <current> / <total> in 64 bit, so there is no overflow even for
-% long presentations.
+% free of further dependencies.
 
 \dim_new:N \l__ptxcd_pb_fill_dim
+\dim_new:N \l__ptxcd_segment_dim
 
-\defbeamertemplate*{progressbar}{BFH-progressbar}[1][\paperwidth]{
-	\dim_set:Nn \l__ptxcd_pb_width_dim {#1}
-	\dim_set:Nn \l__ptxcd_pb_fill_dim {
-		\int_compare:nNnTF {\__ptxcd_pb_total:} > {0}
-		{
-			\dim_min:nn
-			{\l__ptxcd_pb_width_dim}
-			{\l__ptxcd_pb_width_dim * \__ptxcd_pb_current: / \__ptxcd_pb_total:}
-		}
-		{\c_zero_dim}
-	}
+\cs_new:Nn \__ptxcd_calc_progressbar:nn {
+	\int_compare:nNnTF {#2} > {0} {
+    \dim_set:Nn \l__ptxcd_segment_dim {\dim_eval:n {#1 / #2}}
+  }{
+    \dim_zero:N \l__ptxcd_segment_dim
+  }
+}
+
+\defbeamertemplate{progressbar}{BFH-progressbar}[1][\paperwidth]{
 	% The template is page-relative. \addtobeamertemplate inserts this code
 	% before/after the BFH footline box, not inside that box, so no horizontal
 	% compensation for the footline's leftskip is required. This also keeps the
@@ -287,43 +284,64 @@
 	\ifbeamer@plainframe\hspace*{-\beamer@leftmargin}\fi
 	\hbox to \paperwidth {
 		\hskip0pt plus\beamer@leftmargin
-		\makebox[\l__ptxcd_pb_width_dim][l]{
+		\makebox[#1][l]{
 			\bool_if:NT \l__ptxcd_pb_track_bool {
 				\rlap{\usebeamercolor{progress~bar}\color{bg}
-				\rule{\l__ptxcd_pb_width_dim}{\l__ptxcd_pb_height_dim}}
+				\rule{#1}{\l__ptxcd_pb_height_dim}}
 			}
-			\usebeamercolor[fg]{progress~bar}
-			\rule{\l__ptxcd_pb_fill_dim}{\l__ptxcd_pb_height_dim}
+      \dim_set:Nn \l__ptxcd_pb_fill_dim {
+        \dim_min:nn
+          {#1}
+          {\__ptxcd_pb_current: \l__ptxcd_segment_dim }
+      }
+      \dim_compare:nNnF {\l__ptxcd_pb_fill_dim} = {\c_zero_dim} {
+        \usebeamercolor[fg]{progress~bar}
+        \rule{\l__ptxcd_pb_fill_dim}{\l__ptxcd_pb_height_dim}
+      }
 		}
 		\hskip0pt plus\beamer@rightmargin
-	}%
-}%
+	}
+}[action]{
+  \AddToHook{begindocument/end}{
+    \__ptxcd_calc_progressbar:nn {#1} {\__ptxcd_pb_total:}
+  }
+}
 
 \ExplSyntaxOff
 
 % Templates have to be defined before the options are processed
 
-\defbeamertemplate{progressbar top}{BFH-progressbar}{
+\defbeamertemplate{progressbar top}{BFH-progressbar}{%
 			\usebeamertemplate{progressbar}\par
 			\nointerlineskip
+}[action]{%
+  \setbeamertemplate{progressbar}[BFH-progressbar]%
 }
 
 \defbeamertemplate{progressbar headline}{BFH-progressbar}{
 			\usebeamertemplate{progressbar}
+}[action]{%
+  \setbeamertemplate{progressbar}[BFH-progressbar]%
 }
 
 \defbeamertemplate{progressbar footline}{BFH-progressbar}{
 	\raisebox{-\height}[0pt][0pt]{\rlap{\usebeamertemplate{progressbar}}}
 	\par\nointerlineskip
+}[action]{%
+  \setbeamertemplate{progressbar}[BFH-progressbar]%
 }
 
 \defbeamertemplate{progressbar bottom}{BFH-progressbar}{
 	\par\nointerlineskip
 	\smash{\rlap{\usebeamertemplate{progressbar}}}
+}[action]{%
+  \setbeamertemplate{progressbar}[BFH-progressbar]%
 }
 
 \defbeamertemplate{headline}{BFH-progressbar}{
 		\usebeamertemplate{progressbar top}
+}[action]{%
+  \setbeamertemplate{progressbar}[BFH-progressbar]%
 }
 
 \ExplSyntaxOn
@@ -355,7 +373,7 @@
 	height .initial:n  = 2pt,
 
 	width .dim_set:N = \l__ptxcd_pb_width_dim,
-	width .initial:n  = \paperwidth, 
+	width .initial:n  = \paperwidth,
 
 	track .bool_set:N = \l__ptxcd_pb_track_bool,
 	track .initial:n    = true,
